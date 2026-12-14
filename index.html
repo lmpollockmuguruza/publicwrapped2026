@@ -14,7 +14,7 @@
    PICTURE the index itself, big titles on hairline rules, generated covers that draw themselves, the year as a 12-column band, a crate view; a black Wrapped story on top
    COLOUR concrete grey ground, near-black ink, hairlines, one signal orange used only for state and "yours"
    TYPE   Schibsted Grotesk at medium weight, tight, for the interface; Newsreader for people's own words, so the human voice is set in a different hand
-   LAYOUT laptop: title + Borges's words + why we made this, you, picker, year, wall, playlist, form. phone: everything stacks; the year scrolls sideways */
+   LAYOUT laptop: title + Borges's words + why we made this, photo, picker, year, map, piece (and its sound), wall, playlist, thanks. phone: everything stacks; the year scrolls sideways */
 :root{color-scheme:light dark;--bg:light-dark(#e9e8e3,#121211);--ink:light-dark(#111110,#e9e8e3);--mute:light-dark(#66655f,#9a9992);--rule:light-dark(#111110,#3a3a37);--soft:light-dark(#dcdbd5,#1c1c1a);--sig:#ff4a12}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -39,7 +39,6 @@ footer .logo{font-size:13px!important;padding:5px 6px 4px 8px;color:var(--ink)}
 nav{display:flex;gap:6px;flex-wrap:wrap}
 nav a,nav button{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:none;text-decoration:none;font-size:15px;cursor:pointer;white-space:nowrap}
 nav a:hover{background:var(--soft)}
-nav #meBtn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font-size:15px;text-decoration:none;white-space:nowrap}
 .btn.ghost{background:none;color:var(--ink)}
 .linkbtn{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--mute);font-size:15px;min-height:44px}
@@ -76,10 +75,6 @@ body.why-on .why-scrim{opacity:1;pointer-events:auto}
 .side{display:flex;flex-direction:column;gap:14px;align-items:flex-end;text-align:right}
 .note{color:var(--mute);font-size:14px;margin:0}
 .acts{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center}
-.you{border-top:1px solid var(--rule);padding-top:28px;padding-bottom:32px}
-.you .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px 48px;align-items:center}
-.you h2{font-size:clamp(28px,3.2vw,42px);line-height:1.02;margin:0;font-weight:560;text-wrap:balance}
-.you p{margin:8px 0 16px;color:var(--mute)}
 .shelf{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end;align-items:flex-end}
 .shelf a{display:block;width:84px;text-decoration:none;font-size:13px;line-height:1.25}
 .shelf .cv{margin:0 0 6px}
@@ -117,7 +112,6 @@ body.why-on .why-scrim{opacity:1;pointer-events:auto}
 .tl .later{background:repeating-linear-gradient(135deg,transparent 0 8px,color-mix(in srgb,var(--rule) 7%,transparent) 8px 9px)}
 .tile{display:block;text-decoration:none;font-size:13px;line-height:1.25}
 .tile .cv{margin:0 0 6px}
-.tile.mine .cv{outline:2px solid var(--sig);outline-offset:2px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .figs div{padding:18px 16px 16px 0;border-right:1px solid var(--rule)}
 .figs div+div{padding-left:16px}
@@ -153,7 +147,6 @@ body.why-on .why-scrim{opacity:1;pointer-events:auto}
 .row:hover::before{opacity:1}
 .row:hover .by,.row:hover .cat,.row:hover .meta{color:color-mix(in srgb,var(--bg) 62%,var(--ink))}
 .row:hover .cat b,.row:hover .meta i,.row:hover .find{color:var(--bg)}
-.row:hover .yours{color:var(--sig)}
 .row:hover .find:hover{color:var(--sig)}
 .row .cv{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .row:hover .cv{transform:scale(1.06) rotate(-1deg)}
@@ -294,43 +287,15 @@ body.why-on .why-scrim{opacity:1;pointer-events:auto}
 .add{margin-top:clamp(56px,8vw,110px);background:var(--ink);color:var(--bg);padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(48px,6vw,90px)}
 .add .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px)}
 .add h2{font-size:clamp(36px,4.6vw,60px);line-height:1;margin:0;font-weight:560;text-wrap:balance}
-.add .intro p{font-size:17px;max-width:40ch;opacity:.8}
-.add form{display:grid;gap:22px}
-.add label,.add .lab{display:block;font-size:14px;margin-bottom:8px;opacity:.75}
-.add input[type=text],.add select,.add textarea{width:100%;font:16px/1.4 "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;color:var(--bg);background:transparent;border:0;border-bottom:1px solid color-mix(in srgb,var(--bg) 55%,transparent);padding:10px 0;border-radius:0}
-.add select{appearance:none;cursor:pointer}
-.add select option{color:#111}
-.add textarea{min-height:110px;resize:vertical}
-.add input::placeholder,.add textarea::placeholder{color:var(--bg);opacity:.4}
-.add input[type=file]{font:15px "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;color:var(--bg);width:100%}
-.add input[type=file]::file-selector-button{font:inherit;min-height:40px;padding:0 14px;margin-right:12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--bg) 55%,transparent);background:none;color:var(--bg);cursor:pointer}
-.three{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.6fr);gap:18px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 .made{display:flex;gap:8px;flex-wrap:wrap}
-.made button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--bg) 55%,transparent);background:none;color:var(--bg);cursor:pointer;font-size:15px}
-.made button[aria-pressed=true]{background:var(--sig);border-color:var(--sig);color:#111}
 .snote.now,.snote.now small{color:#111}
-.anon{display:flex!important;align-items:center;gap:10px;font-size:15px;margin:0!important}
-.anon input{width:20px;height:20px;accent-color:var(--sig)}
 .send{justify-self:start;min-height:48px;padding:0 26px;border-radius:999px;border:0;background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;font-size:16px}
-.err{color:var(--sig);font-size:14px;min-height:1.2em;margin:0}
 .small{font-size:13px;opacity:.6;margin:0}
-.sub{font-size:22px;font-weight:560;margin:12px 0 0;padding-top:22px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
 footer{padding-top:clamp(56px,8vw,120px);padding-bottom:clamp(14px,2vw,24px);font-size:14px;color:var(--mute)}
 footer .made{margin:0 0 clamp(14px,2vw,22px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .bigmark{display:block;width:100%;height:auto;color:var(--sig);overflow:visible}
 .bigmark.tall{display:none}
 @media(max-width:600px){.bigmark.wide{display:none}.bigmark.tall{display:block}}
-/* who are you */
-.whoM{position:fixed;inset:0;z-index:30;background:color-mix(in srgb,#000 55%,transparent);display:none;align-items:center;justify-content:center;padding:16px}
-.whoM.on{display:flex}
-.whoBox{background:var(--bg);color:var(--ink);width:min(600px,100%);max-height:100%;overflow:auto;padding:clamp(24px,4vw,40px);border:1px solid var(--rule)}
-.whoBox h2{font-size:clamp(34px,5vw,52px);line-height:1;margin:0 0 8px;font-weight:560}
-.whoBox p{margin:0 0 20px;color:var(--mute)}
-.whoBox label{display:block;font-size:14px;color:var(--mute);margin:24px 0 6px}
-.whoRow{display:flex;gap:10px;flex-wrap:wrap}
-.whoRow input{flex:1 1 220px;font:16px/1.4 "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--rule);padding:10px 0;border-radius:0}
-.whoBox .small2{font-size:13px;color:var(--mute);margin:18px 0 0}
 /* story */
 .story{position:fixed;inset:0;z-index:20;background:#0b0b0a;color:#eeede8;display:none;flex-direction:column;--soft:#1f1f1d;--ink:#eeede8;--bg:#0b0b0a}
 .story.on{display:flex}
@@ -348,8 +313,6 @@ footer .made{margin:0 0 clamp(14px,2vw,22px);display:flex;justify-content:space-
 .slide .mid{font-size:clamp(34px,6vw,78px);line-height:1;font-weight:560;margin:0;text-wrap:balance;max-width:16ch}
 .slide .q{font-family:Newsreader,Georgia,serif;font-optical-sizing:auto;font-size:clamp(24px,3.6vw,46px);line-height:1.2;margin:0;max-width:30ch;text-wrap:pretty;font-weight:400;letter-spacing:-.005em}
 .slide .who{margin-top:22px;color:#9a9992;font-size:16px}
-.slide .reveal{margin-top:28px;align-self:flex-start;min-height:52px;padding:0 24px;border-radius:999px;border:1px dashed #ffffff66;background:none;color:#eeede8;font-size:17px;cursor:pointer}
-.slide .named{margin-top:24px;font-size:clamp(40px,8vw,104px);line-height:.95;font-weight:560;color:var(--sig)}
 .scv{width:clamp(90px,11vw,140px);margin:0 0 22px}
 .scv .cv{margin:0}
 .tally{display:grid;gap:10px;margin-top:26px;max-width:720px}
@@ -360,8 +323,8 @@ footer .made{margin:0 0 clamp(14px,2vw,22px);display:flex;justify-content:space-
 .slide .cta{margin-top:30px;align-self:flex-start;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:#eeede8;color:#111;font-weight:600;cursor:pointer;font-size:16px}
 .stepnav{display:flex;justify-content:space-between;padding:0 max(5vw,16px) 22px}
 .stepnav button{background:none;border:1px solid #ffffff44;color:#eeede8;border-radius:999px;min-height:44px;min-width:44px;padding:0 16px;cursor:pointer}
-@media(max-width:820px){.row{grid-template-columns:96px minmax(0,1fr);gap:14px 18px}.row>:nth-child(3){grid-column:1/-1}.row .cv{margin-bottom:8px}.cat{font-size:13px}.add .in,.pick .in,.you .in{grid-template-columns:minmax(0,1fr)}.shelf{justify-content:flex-start}}
-@media(max-width:600px){.lede{grid-template-columns:minmax(0,1fr)}.side{align-items:flex-start;text-align:left}.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.three>div:first-child{grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}.figs div:nth-child(2n){border-right:0}.figs div{padding-left:0!important}.words{font-size:18px}.res{grid-template-columns:88px minmax(0,1fr);gap:16px}.res>.cv{grid-row:auto}.res .words,.res .acts{grid-column:1/-1}.pl>div{grid-template-columns:2.2em minmax(0,1fr)}.pl .c{grid-column:2;text-align:left}.shelf a{width:72px}}
+@media(max-width:820px){.row{grid-template-columns:96px minmax(0,1fr);gap:14px 18px}.row>:nth-child(3){grid-column:1/-1}.row .cv{margin-bottom:8px}.cat{font-size:13px}.add .in,.pick .in{grid-template-columns:minmax(0,1fr)}.shelf{justify-content:flex-start}}
+@media(max-width:600px){.lede{grid-template-columns:minmax(0,1fr)}.side{align-items:flex-start;text-align:left}.figs div:nth-child(2n){border-right:0}.figs div{padding-left:0!important}.words{font-size:18px}.res{grid-template-columns:88px minmax(0,1fr);gap:16px}.res>.cv{grid-row:auto}.res .words,.res .acts{grid-column:1/-1}.pl>div{grid-template-columns:2.2em minmax(0,1fr)}.pl .c{grid-column:2;text-align:left}.shelf a{width:72px}}
 @media(max-width:600px){.photo img{aspect-ratio:4/3}.crate{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}}
 
 /* the opening */
@@ -391,17 +354,6 @@ footer .made{margin:0 0 clamp(14px,2vw,22px);display:flex;justify-content:space-
 .i-play{margin-top:34px;align-self:flex-start;--ink:#eeede8}
 .intro .art{height:min(56vh,560px)}
 .intro .artcap{display:none}
-.i-pick{position:relative;z-index:3;margin-top:30px;width:min(560px,100%)}
-.i-sel{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:8px 0;border:0;border-bottom:1px solid var(--ink);background:none;color:var(--mute);cursor:pointer;font-size:clamp(22px,2.6vw,30px);font-weight:560;letter-spacing:-.025em;text-align:left}
-.i-sel.set{color:var(--ink)}
-.i-sel i{width:12px;height:12px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-4px);transition:transform .2s;flex:none}
-.i-sel[aria-expanded=true] i{transform:rotate(-135deg)}
-.i-list{position:absolute;left:0;right:0;top:100%;z-index:2;background:#0b0b0a;border:1px solid var(--rule);border-top:0;max-height:min(46vh,360px);overflow:auto}
-.i-list button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 16px;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);font-size:18px;text-align:left;cursor:pointer}
-.i-list button:hover,.i-list button:focus-visible{background:#eeede8;color:#111;outline:none}
-.i-list small{font-size:12px;color:var(--mute)}
-.i-list button:hover small{color:#555}
-.i-list .none{color:var(--mute);border-bottom:0}
 .intro.bare .i-top{visibility:hidden}
 .i-welcome{display:grid;place-items:center;text-align:center;font-size:clamp(48px,9vw,132px);line-height:1;font-weight:560}
 .i-welcome>span{grid-area:1/1;opacity:0}
@@ -418,15 +370,6 @@ footer .made{margin:0 0 clamp(14px,2vw,22px);display:flex;justify-content:space-
 [data-accent=all] .i-welcome .ch-wr{--to:var(--c2);animation:tint 1s ease 7.8s forwards}
 @media(prefers-reduced-motion:reduce){[data-accent=all] .i-welcome .stay .logo{animation:none;color:var(--c1);border-color:var(--c4)}[data-accent=all] .i-welcome .ch-yr{animation:none;color:var(--c3)}[data-accent=all] .i-welcome .ch-wr{animation:none;color:var(--c2)}}
 .intro.bare .i-stage{align-items:stretch}
-.i-type{max-width:22ch}
-.i-type #iTyped{display:inline;opacity:1;animation:none;white-space:pre-wrap}
-.i-type .caret{display:inline-block;opacity:1;animation:blink 1s steps(1) infinite}
-/* the quotation marks arrive last, once the words are down */
-.i-type .qm{display:none;opacity:1;animation:none}
-.i-type .qm.on{display:inline;animation:qin .45s ease-out both}
-@keyframes qin{from{opacity:0}to{opacity:1}}
-.caret{display:inline-block;width:.06em;height:.9em;margin-left:.04em;background:var(--sig);vertical-align:-.08em;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
 .i-by{opacity:0;transition:opacity 1.2s}
 .i-by.on{opacity:1}
 .i-stage.in>.i-by{animation:none}
@@ -442,9 +385,9 @@ footer .made{margin:0 0 clamp(14px,2vw,22px);display:flex;justify-content:space-
 :root[data-accent=peach]{--sig:#e9993f;--on-sig:#111}
 :root[data-accent=blue]{--sig:#91c7fa;--on-sig:#111}
 :root[data-accent=all]{--sig:var(--c1);--on-sig:#111}
-[data-accent=all] :is(main>section,.row,.ct,.tile,.snote,.sp,.cas,.fo,.pl>div,.pill,.chip,.figs>div,nav>a,.made>button,.shelf>a,.aisle,.tally>div,.i-welcome>span,.stack,.slide,.acPop>button,.smap>div,.pk,.res):nth-child(4n+2){--sig:var(--c2)}
-[data-accent=all] :is(main>section,.row,.ct,.tile,.snote,.sp,.cas,.fo,.pl>div,.pill,.chip,.figs>div,nav>a,.made>button,.shelf>a,.aisle,.tally>div,.i-welcome>span,.stack,.slide,.acPop>button,.smap>div,.pk,.res):nth-child(4n+3){--sig:var(--c3)}
-[data-accent=all] :is(main>section,.row,.ct,.tile,.snote,.sp,.cas,.fo,.pl>div,.pill,.chip,.figs>div,nav>a,.made>button,.shelf>a,.aisle,.tally>div,.i-welcome>span,.stack,.slide,.acPop>button,.smap>div,.pk,.res):nth-child(4n+4){--sig:var(--c4)}
+[data-accent=all] :is(main>section,.row,.ct,.tile,.snote,.sp,.cas,.fo,.pl>div,.pill,.chip,.figs>div,nav>a,.made>button,.shelf>a,.aisle,.tally>div,.i-welcome>span,.stack,.slide,.acPop>button,.smap>div,.pk,.res,.pin,.maside li,.bq,.again li):nth-child(4n+2){--sig:var(--c2)}
+[data-accent=all] :is(main>section,.row,.ct,.tile,.snote,.sp,.cas,.fo,.pl>div,.pill,.chip,.figs>div,nav>a,.made>button,.shelf>a,.aisle,.tally>div,.i-welcome>span,.stack,.slide,.acPop>button,.smap>div,.pk,.res,.pin,.maside li,.bq,.again li):nth-child(4n+3){--sig:var(--c3)}
+[data-accent=all] :is(main>section,.row,.ct,.tile,.snote,.sp,.cas,.fo,.pl>div,.pill,.chip,.figs>div,nav>a,.made>button,.shelf>a,.aisle,.tally>div,.i-welcome>span,.stack,.slide,.acPop>button,.smap>div,.pk,.res,.pin,.maside li,.bq,.again li):nth-child(4n+4){--sig:var(--c4)}
 [data-accent=all] .bigmark rect{stroke:var(--c4)}
 [data-accent=all] .bigmark .m-pub{fill:var(--c1)}
 [data-accent=all] .bigmark .m-wr tspan:first-child{fill:var(--c2)}
@@ -489,7 +432,6 @@ body.nav-away nav{counter-reset:n}
 body.nav-away nav a{gap:0}
 body.nav-away nav a::before{counter-increment:n;content:counter(n,decimal-leading-zero);width:2.4em;flex:none;font-size:14px;font-weight:400;color:var(--mute);letter-spacing:0;font-variant-numeric:tabular-nums}
 body.nav-away nav a:first-child{border-top:2px solid var(--rule)}
-body.nav-away nav #meBtn{margin-top:20px;border-radius:999px;justify-content:center;font-size:16px;min-height:48px;border:1px solid var(--ink)}
 body.nav-away nav .theme{margin-top:14px;align-self:flex-start}
 body.nav-away nav .theme button{min-height:32px;padding:0 12px;font-size:14px;width:auto;border:0;border-radius:999px;font-weight:400;letter-spacing:0}
 body.nav-away nav .accent{margin-top:14px;align-self:stretch}
@@ -517,7 +459,6 @@ nav::before{content:"PUBLIC Wrapped 2026";position:absolute;top:22px;left:20px;f
 nav a{gap:0}
 nav a::before{counter-increment:n;content:counter(n,decimal-leading-zero);width:2.4em;flex:none;font-size:14px;font-weight:400;color:var(--mute);letter-spacing:0;font-variant-numeric:tabular-nums}
 nav a:first-child{border-top:2px solid var(--rule)}
-nav #meBtn{margin-top:22px;border-radius:999px;justify-content:center;font-size:16px;min-height:48px;border:1px solid var(--ink)}
 .scrim{display:block;position:fixed;inset:0;z-index:11;background:color-mix(in srgb,#000 45%,transparent);opacity:0;pointer-events:none;transition:opacity .25s}
 body.menu .scrim{opacity:1;pointer-events:auto}
 body.menu .top{z-index:15}
@@ -569,8 +510,6 @@ body{-webkit-tap-highlight-color:transparent}
 .pl .s{font-size:18px;line-height:1.3}
 .pl .s span{display:block;font-size:15px}
 .pl .c{margin-top:2px}
-.add .intro p{font-size:16px}
-.sub{font-size:19px}
 .slide{padding-bottom:2vh}
 }
 
@@ -623,10 +562,137 @@ body{transition:background-color .3s,color .3s}
 .snote.now{background:var(--sig);color:#111;transition:none}
 .snote.now small{color:#111;transition:none}
 @media(max-width:820px){.lis{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.play{width:112px;height:112px}.score{grid-template-columns:repeat(2,minmax(0,1fr))}.art{height:min(70vh,460px)}
+@media(max-width:600px){.play{width:112px;height:112px}.art{height:min(70vh,460px)}
 }
 @media(prefers-reduced-motion:reduce){.play::before,.play::after{animation:none!important}.snote{transition:none}body{transition:none}}
 @media(prefers-reduced-motion:reduce){.row.new{animation:none}.bars i.now b{transition:none}.cv .sh{opacity:1;transform:none;transition:none}.row .cv,.ct .cv{transition:none}}
+/* ---------- 2026: the real answers ---------- */
+/* their words, and where nobody said, our reading */
+.words+.words{margin-top:12px}
+.words.inf{font-style:italic;color:var(--mute);font-size:18px}
+.words.inf::before{content:"Our reading";display:block;font:500 11px/1.5 "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;font-style:normal;margin-bottom:4px}
+.row:hover .words.inf{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.facts{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px;max-width:58ch;font-size:15px;line-height:1.45}
+.facts li{padding-left:20px;position:relative}
+.facts li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;background:var(--sig)}
+.res .words.inf{font-size:17px}
+/* the year: each pick as a slice of its cover, so a busy month stays readable */
+.tl .tile{font-size:12.5px}
+.tl .tile .cv{aspect-ratio:3/1;overflow:hidden;margin-bottom:5px}
+.tl .tile .cv svg{height:100%}
+.tl .tile span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tl .tile:hover span{color:var(--sig)}
+.tl>div{gap:10px}
+/* the story opens in a blaze of everyone's words */
+.shead,.stepnav{position:relative;z-index:3}
+.story.blazing .bars,.story.blazing .slide,.story.blazing #prev{visibility:hidden}
+.blaze{position:absolute;inset:0;z-index:2;overflow:hidden;cursor:pointer;transition:opacity .6s}
+.blaze.out{opacity:0;pointer-events:none}
+.bq{position:absolute;margin:0;max-width:min(17ch,88vw);font-family:Newsreader,Georgia,serif;font-optical-sizing:auto;font-weight:400;line-height:1.06;letter-spacing:-.012em;color:#eeede8;opacity:0;transform:translateY(12px) scale(.98);transition:opacity .3s ease-out,transform .7s cubic-bezier(.2,.7,.2,1),filter .7s;text-wrap:balance;pointer-events:none}
+.bq.on{opacity:1;transform:none}
+.bq.off{opacity:0;transform:translateY(-8px);filter:blur(3px);transition:opacity .8s,transform .8s,filter .8s}
+.bq.hue{color:var(--sig)}
+.bq small{display:block;margin-top:.7em;font:400 14px/1.3 "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;color:#9a9992;letter-spacing:0}
+.bq.last{max-width:min(13ch,92vw);text-align:center}
+.bq.last small{margin-top:.9em}
+/* story slides made from the answers */
+.tally div{grid-template-columns:11em minmax(0,1fr) 2em}
+.again{list-style:none;margin:6px 0 0;padding:0;max-width:820px;border-top:1px solid #ffffff33}
+.again li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px solid #ffffff33;font-size:clamp(20px,2.6vw,32px);line-height:1.1}
+.again li b{font-weight:560;letter-spacing:-.02em}
+.again li span{font-size:15px;color:#9a9992;text-align:right;flex:none;max-width:45%}
+.again li:first-child b{color:var(--sig)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);margin-top:26px;max-width:980px}
+.pair>div{border-top:2px solid var(--sig);padding-top:16px}
+.pair .q{font-size:clamp(20px,2.6vw,32px)}
+.slide .acts{margin-top:30px}
+.slide .acts .cta{margin-top:0}
+.slide .cta.ghost{background:none;color:#eeede8;border:1px solid #ffffff66}
+#sndT[aria-pressed=false]{border-color:#ffffff44;color:#9a9992}
+/* the opening: a quiet way in without sound */
+.i-late{opacity:0;pointer-events:none;transition:opacity .7s}
+.i-late.on{opacity:1;pointer-events:auto}
+/* the map */
+.mapbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:0 0 14px}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:0 clamp(24px,3vw,44px);align-items:start}
+.map{position:relative;margin:0;height:clamp(420px,64vh,640px);border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);overflow:hidden;background:var(--bg);touch-action:pan-y}
+.map canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pins{position:absolute;inset:0}
+.pin{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;cursor:pointer;color:var(--ink);z-index:1}
+.pin[hidden]{display:none}
+.pin::before{content:"";position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%}
+.pin i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 2.5px var(--bg);transition:transform .2s}
+.pin.trip i{left:-10px;top:-11px;width:20px;height:18px;border-radius:0;box-shadow:none;background:var(--bg);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.pin.trip i::before{content:"";position:absolute;left:3.5px;top:4.5px;right:3.5px;bottom:2px;background:var(--sig);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.pin.cl i{left:-16px;top:-16px;width:32px;height:32px;background:color-mix(in srgb,var(--bg) 70%,transparent);border:2px solid var(--sig);box-shadow:none}
+.pin.cl i::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--sig)}
+.plab{position:absolute;white-space:nowrap;font-size:13px;line-height:20px;height:22px;padding:0 9px;background:var(--bg);color:var(--ink);border:1px solid color-mix(in srgb,var(--rule) 55%,transparent);border-radius:999px;transition:opacity .2s,background .15s,color .15s}
+.plab em{font-style:normal;color:var(--mute);margin-left:5px;font-variant-numeric:tabular-nums}
+.pin.cl .plab{font-weight:600}
+.pin.r .plab{left:12px;top:-11px}
+.pin.l .plab{right:12px;top:-11px}
+.pin.t .plab{left:0;top:-34px;transform:translateX(-50%)}
+.pin.b .plab{left:0;top:12px;transform:translateX(-50%)}
+.pin.cl.r .plab{left:20px}.pin.cl.l .plab{right:20px}
+.pin.hid .plab{opacity:0;pointer-events:none}
+.pin.hid{z-index:0}
+.pin:hover,.pin:focus-visible,.pin.hot,.pin.on{z-index:3}
+.pin:hover .plab,.pin:focus-visible .plab,.pin.hot .plab,.pin.on .plab{opacity:1;pointer-events:auto;border-color:var(--ink)}
+.pin.hid:hover .plab,.pin.hid:focus-visible .plab,.pin.hid.hot .plab,.pin.hid.on .plab{left:12px;top:-11px;right:auto;transform:none}
+.pin.on .plab,.pin.hot .plab{background:var(--ink);color:var(--bg)}
+.pin.on .plab em,.pin.hot .plab em{color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+.pin:hover i,.pin.on i,.pin.hot i{transform:scale(1.3)}
+.pin:focus-visible{outline:none}
+.pin:focus-visible i{outline:2px solid var(--sig);outline-offset:3px}
+.key{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sig);margin:0 7px 0 0;vertical-align:-1px}
+.key.trip{border-radius:0;width:12px;height:11px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.artcap .key:not(:first-child){margin-left:16px}
+.maside{border-top:2px solid var(--rule);max-height:clamp(420px,64vh,640px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.maside h3{font-size:14px;font-weight:400;color:var(--mute);margin:16px 0 4px}
+.maside ol{list-style:none;margin:0;padding:0}
+.maside li button{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:10px;align-items:baseline;width:100%;min-height:44px;padding:9px 0;border:0;border-bottom:1px solid color-mix(in srgb,var(--rule) 30%,transparent);background:none;text-align:left;cursor:pointer;font-size:15px;color:var(--ink)}
+.maside li b{font-weight:560;font-size:17px;letter-spacing:-.015em;line-height:1.2}
+.maside li span{color:var(--mute);font-size:13px}
+.maside li .n{font-variant-numeric:tabular-nums}
+.maside li button:hover b,.maside li button:focus-visible b{color:var(--sig)}
+.mcard{padding-top:10px}
+.mcard .linkbtn{min-height:36px;font-size:14px}
+.mcard>.k{color:var(--mute);font-size:14px;margin:8px 0 2px}
+.mcard h3.w{font-size:clamp(28px,3vw,38px);line-height:1.02;margin:0 0 4px;font-weight:560;color:var(--ink)}
+.mcard .ci{padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--rule) 30%,transparent)}
+.mcard .ci .k{color:var(--mute);font-size:13px;margin:0 0 4px}
+.mcard .ci h4{margin:0 0 8px;font-size:19px;line-height:1.15;font-weight:560;letter-spacing:-.02em}
+.mcard .words{font-size:17px}
+.mcard .facts{font-size:14px}
+.mcard .find{display:inline-block;margin-top:10px;font-size:14px}
+@media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}.maside{max-height:none;margin-top:22px;overflow:visible}.map{height:min(66vh,520px)}}
+@media(max-width:600px){.map{height:min(62vh,440px)}.plab{font-size:12px}.artcap .key:not(:first-child){margin-left:10px}}
+/* the sound, now under the piece */
+.lis{margin-top:28px}
+.lis .smap{margin-top:0}
+.scoreBox{margin-top:26px;border-top:1px solid var(--rule)}
+.scoreBox summary{cursor:pointer;padding:14px 0;font-size:15px;color:var(--mute);list-style:none;min-height:44px}
+.scoreBox summary::-webkit-details-marker{display:none}
+.scoreBox summary::before{content:"+";display:inline-block;width:1.3em;color:var(--ink);font-weight:600}
+.scoreBox[open] summary::before{content:"–"}
+.scoreBox summary:hover{color:var(--ink)}
+.score{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
+.snote{min-height:78px;padding:9px 10px 8px;gap:6px}
+.snote b{font-size:22px}
+.snote span{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:600px){.score{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}.snote{min-height:64px}.snote b{font-size:18px}.snote span{font-size:11.5px}}
+/* thanks, where the form used to be */
+.thanks p{font-size:17px;max-width:44ch;opacity:.85;margin:18px 0 0}
+.thanks h2{margin:0}
+.thanks .thx-q{font-family:Newsreader,Georgia,serif;font-optical-sizing:auto;font-size:clamp(44px,6.4vw,92px);line-height:.98;opacity:1;margin:0;letter-spacing:-.015em;max-width:none}
+.thanks .thx-by{font-size:14px;opacity:.6;margin:12px 0 26px;padding-bottom:26px;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent);max-width:none}
+.thanks .thx-by::before{content:"";display:inline-block;width:22px;height:3px;background:var(--sig);vertical-align:middle;margin-right:10px}
+.thanks .acts{margin-top:28px}
+.thanks .linkbtn{color:var(--bg);opacity:.75}
+.thanks .linkbtn:hover{opacity:1;color:var(--bg)}
+@media(max-width:600px){.tally div{grid-template-columns:9em minmax(0,1fr) 1.6em;font-size:14px;gap:10px}.pair{grid-template-columns:minmax(0,1fr)}.again li{font-size:19px}.again li span{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.bq,.blaze{transition:none}.pin i,.plab{transition:none}}
+.story:focus{outline:none}
 </style>
 </head>
 <body>
@@ -637,12 +703,10 @@ body{transition:background-color .3s,color .3s}
     <nav aria-label="Sections" id="nav">
       <a href="#pick">Pick for me</a>
       <a href="#year">The year</a>
+      <a href="#map">The map</a>
       <a href="#piece">The piece</a>
       <a href="#wall">The wall</a>
       <a href="#playlist">Playlist</a>
-      <a href="#listen">Listen</a>
-      <a href="#add">Add yours</a>
-      <button type="button" id="meBtn">Who are you?</button>
       <div class="view theme" role="group" aria-label="Colour theme"><button type="button" data-th="light" aria-pressed="false">Light</button><button type="button" data-th="dark" aria-pressed="false">Dark</button></div>
       <div class="accent" id="accent">
         <button type="button" class="acBtn" id="acBtn" aria-expanded="false" aria-controls="acPop" aria-label="Accent colour"><i></i></button>
@@ -692,10 +756,9 @@ body{transition:background-color .3s,color .3s}
           <button type="button" class="linkbtn whyBtn" id="whyBtn" aria-haspopup="dialog" aria-controls="why">Why we made this →</button>
         </div>
         <div class="side">
-          <p class="note">Entries marked <span class="fake">made-up example</span> are fake, just to show how it works.<br>Submissions close 10 December · reveal 17 December</p>
+          <p class="note" id="heroNote"></p>
           <div class="acts">
             <button type="button" class="btn" id="playAll">Play the 2026 story</button>
-            <button type="button" class="btn ghost" id="playGuess">Who picked this?</button>
             <button type="button" class="linkbtn" id="replay">Watch the opening again</button>
           </div>
         </div>
@@ -708,10 +771,6 @@ body{transition:background-color .3s,color .3s}
       <div class="pic" tabindex="0" aria-label="The PUBLIC team. Hover, tap or press Enter to see all 50 of us drawn by hand."><img src="public.png" alt="The PUBLIC team" onerror="this.closest('section').remove()"></div>
       <figcaption><span>PUBLIC</span><span>2026</span></figcaption>
     </figure>
-  </section>
-
-  <section class="band you" id="you" hidden>
-    <div class="in" id="youIn"></div>
   </section>
 
   <section class="band pick" id="pick" aria-label="Pick something for me">
@@ -733,9 +792,27 @@ body{transition:background-color .3s,color .3s}
     </div>
   </section>
 
+  <section class="band sec" id="map">
+    <div class="in">
+      <div class="sec-h"><h2 class="w">Where it took us</h2><p id="mapNote"></p></div>
+      <div class="mapbar"><div class="view" id="mapSw" role="group" aria-label="Map view"><button type="button" data-mv="world" aria-pressed="false">The world</button><button type="button" data-mv="europe" aria-pressed="true">Europe</button><button type="button" data-mv="london" aria-pressed="false">London</button></div></div>
+      <div class="mapgrid">
+        <div class="mapcol">
+          <figure class="map" id="mapFig">
+            <canvas id="mapCv" aria-hidden="true"></canvas>
+            <div class="pins" id="mapPins" role="group" aria-label="Places on the map"></div>
+          </figure>
+          <div class="artcap"><span><i class="key trip"></i>A trip <i class="key"></i>A night out, a gallery, a gig</span><span>Land from Natural Earth. The Thames drawn by hand.</span></div>
+        </div>
+        <aside class="maside" id="mapAside" aria-live="polite"></aside>
+      </div>
+      <span id="mapProbe" style="position:absolute;width:0;height:0;overflow:hidden;color:var(--ink);background:var(--bg)" aria-hidden="true"></span>
+    </div>
+  </section>
+
   <section class="band sec" id="piece">
     <div class="in">
-      <div class="sec-h"><h2 class="w">Our year, one piece</h2><p>Every pick adds a shape in the language of its cover: films are slabs and frames, books are spines, music is discs and rings. Hover a shape to see whose it is.</p></div>
+      <div class="sec-h"><h2 class="w">Our year, one piece</h2><p>All 90 things, one shape each, in the language of its cover: films are slabs and frames, books are spines, music is discs and rings, places are peaks. Press Listen and each one plays its note as it lights up.</p></div>
       <div id="artWrap">
       <figure class="art" id="artFig">
         <canvas id="artCv" role="img" aria-label="A slowly changing composition made of one shape per pick"></canvas>
@@ -744,6 +821,17 @@ body{transition:background-color .3s,color .3s}
       <div class="artcap"><span id="artCapL"></span><span id="artCapR"></span></div>
       <span id="artProbe" style="position:absolute;width:0;height:0;overflow:hidden;color:var(--ink);background:var(--bg);border:0 solid var(--sig)" aria-hidden="true"></span>
       </div>
+      <div class="lis">
+        <div>
+          <div class="listen">
+            <button type="button" class="play" id="sPlay" aria-pressed="false">Listen</button>
+            <div class="vol"><label for="sVol">Volume</label><input type="range" id="sVol" min="0" max="100" value="70"></div>
+          </div>
+          <p class="status" id="sStatus" role="status">Nothing plays until you press Listen. Each thing is one note; what it did to us sets the key, the pace, the space and the brightness.</p>
+        </div>
+        <dl class="smap" id="sMap"></dl>
+      </div>
+      <details class="scoreBox"><summary>The score: one note for each of the 90</summary><div class="score" id="sScore"></div></details>
     </div>
   </section>
 
@@ -766,54 +854,19 @@ body{transition:background-color .3s,color .3s}
     </div>
   </section>
 
-  <section class="band sec" id="listen">
+  <section class="band add thanks" id="thanks">
     <div class="in">
-      <div class="sec-h"><h2 class="w">Listen to our year</h2><p>Each pick is one note. The feelings people chose set the key, the pace, the space and the brightness.</p></div>
-      <div class="lis">
-        <div>
-          <div class="listen">
-            <button type="button" class="play" id="sPlay" aria-pressed="false">Listen</button>
-            <div class="vol"><label for="sVol">Volume</label><input type="range" id="sVol" min="0" max="100" value="70"></div>
-          </div>
-          <p class="status" id="sStatus" role="status">Nothing plays until you press Listen.</p>
-          <dl class="smap" id="sMap"></dl>
-        </div>
-        <div class="score" id="sScore" aria-label="The score: one note per pick"></div>
+      <div>
+        <h2 class="w">That's everyone's 2026</h2>
+        <p>Seventeen forms came back, one of them filled in by three people together, with ninety things on them. Some came with paragraphs, some with a single word, and a few with nothing at all.</p>
+        <p>There are no names here, on purpose. It's what we carried out of the year together, not a scoreboard of who watched what.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="band add" id="add">
-    <div class="in">
-      <div class="intro">
-        <h2 class="w">Add something that stayed with you</h2>
-        <p>Up to six things, any medium. One line on what it did to you matters more than what it was. Your own words, please, not a model's.</p>
-        <p class="small">No photo? Every pick gets its own generated cover. In this example, new picks only stay in this browser tab.</p>
+      <div>
+        <p class="thx-q">“It's never over.”</p>
+        <p class="thx-by">on Some Kind of Heaven</p>
+        <p>Where someone said what a thing did to them, their words are on the wall as they wrote them, give or take a typo. Where nobody said, you'll find <i>Our reading</i>: a line from us based on what the thing is, so nothing was left out.</p>
+        <div class="acts"><button type="button" class="send" id="playAgain">Play the story again</button><button type="button" class="linkbtn" data-why>Why we made this</button></div>
       </div>
-      <form id="form" novalidate>
-        <div class="three">
-          <div><label for="f-title">Title</label><input type="text" id="f-title" placeholder="Blindness" autocomplete="off"></div>
-          <div><label for="f-medium">Medium</label><select id="f-medium"></select></div>
-          <div><label for="f-year">Year</label><input type="text" id="f-year" inputmode="numeric" placeholder="1995" maxlength="4"></div>
-        </div>
-        <div class="two">
-          <div><label for="f-by">By (director, author, artist)</label><input type="text" id="f-by" placeholder="José Saramago" autocomplete="off"></div>
-          <div><label for="f-month">When did it find you?</label><select id="f-month"></select></div>
-        </div>
-        <div><label for="f-photo">A photo of yours (optional): the ticket, the copy on your nightstand, the night itself</label><input type="file" id="f-photo" accept="image/*"></div>
-        <div><label for="f-words">What did it do to you?</label><textarea id="f-words" placeholder="It made me feel… think… notice…"></textarea></div>
-        <div><span class="lab" id="made-l">It made me</span><div class="made" id="made" role="group" aria-labelledby="made-l"></div></div>
-        <div><label for="f-pass">Who at PUBLIC should experience this? (optional)</label><input type="text" id="f-pass" placeholder="Anyone who has ever rushed a book" autocomplete="off"></div>
-        <p class="sub w">Your song for the playlist (optional, once is enough)</p>
-        <div class="two">
-          <div><label for="f-song">Song</label><input type="text" id="f-song" autocomplete="off"></div>
-          <div><label for="f-artist">Artist</label><input type="text" id="f-artist" autocomplete="off"></div>
-        </div>
-        <div><label for="f-name">Your name</label><input type="text" id="f-name" placeholder="First name and initial" autocomplete="off"></div>
-        <label class="anon" for="f-anon"><input type="checkbox" id="f-anon"> Post without my name</label>
-        <p class="err" id="err" role="status"></p>
-        <button class="send" type="submit">Add to the wall</button>
-      </form>
     </div>
   </section>
 </main>
@@ -824,77 +877,178 @@ body{transition:background-color .3s,color .3s}
   <svg class="bigmark tall" role="img" aria-label="PUBLIC Wrapped 2026"><rect fill="none" stroke="currentColor"/><text class="m-pub" font-family="Poppins,Arial,sans-serif" font-weight="600" fill="currentColor">PUBLIC</text><text class="m-wr" font-family="Schibsted Grotesk,Arial,sans-serif" fill="currentColor"><tspan font-weight="800">Wrapped</tspan><tspan font-weight="300"> 2026</tspan></text></svg>
 </footer>
 
-<div class="whoM" id="whoM" role="dialog" aria-modal="true" aria-labelledby="whoT">
-  <div class="whoBox">
-    <h2 class="w" id="whoT">Who are you?</h2>
-    <p>So we can show you what you've added.</p>
-    <div class="pills" id="whoList"></div>
-    <form id="whoForm">
-      <label for="whoNew">Not on the list yet?</label>
-      <div class="whoRow"><input type="text" id="whoNew" placeholder="First name and initial" autocomplete="off"><button class="btn" type="submit">That's me</button></div>
-    </form>
-    <button type="button" class="linkbtn" id="whoSkip">Just looking</button>
-    <p class="small2">In the shared version, this can come from your login instead.</p>
-  </div>
-</div>
-
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="PUBLIC Wrapped 2026, the opening">
   <div class="i-top"><span class="logo">PUBLIC</span><span id="iStep"></span></div>
   <div class="i-stage" id="iStage"></div>
   <div class="i-foot" id="iFoot"></div>
 </div>
 
-<div class="story" id="story" role="dialog" aria-modal="true" aria-label="PUBLIC Wrapped story">
+<div class="story" id="story" tabindex="-1" role="dialog" aria-modal="true" aria-label="PUBLIC Wrapped story">
   <div class="bars" id="bars"></div>
-  <div class="shead"><span id="stitle">PUBLIC Wrapped 2026</span><span class="shead-r"><button type="button" id="sndT" hidden>Sound on</button><button type="button" id="closeStory">Close</button></span></div>
+  <div class="shead"><span id="stitle">PUBLIC Wrapped 2026</span><span class="shead-r"><button type="button" id="sndT" aria-pressed="false">Sound off</button><button type="button" id="closeStory">Close</button></span></div>
   <div class="slide w" id="slide" aria-live="polite"></div>
   <div class="stepnav"><button type="button" id="prev" aria-label="Previous">←</button><button type="button" id="next" aria-label="Next">→</button></div>
 </div>
 
 <script>
 {
-const MEDIA=['Film','Book','Music','Show','Game','Exhibition','Night out','Podcast','Theatre','Other'];
-const WANT=[['feel','feel something'],['think','think'],['laugh','laugh'],['slow down','slow down'],['remember','remember something'],['connect','feel close to people'],['learn','learn something new'],['feel inspired','feel inspired']];
-const MADE=WANT.map(w=>w[0]);
-const TIME=[['any','any amount of time'],['minutes','a few minutes'],['evening','an evening'],['weeks','a few weeks'],['out','a night or day out']];
+/* ---------- the answers: every entry from the form, anonymous by design ----------
+   One entry per thing. Words are people's own, lightly tidied (typos, punctuation).
+   made: what it did to them, read from their words. Where nobody said, `note` gives our reading,
+   from what the thing is. month: when it found them (0 = January), only if it was in 2026. */
+const FORMS=17; // forms that came back; one was filled in by three people together
+const PLACES={
+ tokyo:{name:'Tokyo',sub:'Japan',lat:35.6762,lon:139.6503,trip:1},
+ delhi:{name:'Delhi',sub:'India',lat:28.6139,lon:77.209,trip:1},
+ naples:{name:'Naples',sub:'Italy',lat:40.8518,lon:14.2681,trip:1},
+ berlin:{name:'Berlin',sub:'Germany',lat:52.52,lon:13.405,trip:1},
+ paris:{name:'Paris',sub:'France',lat:48.8566,lon:2.3522,trip:1},
+ lakes:{name:'The Lake District',sub:'England',lat:54.4609,lon:-3.0886,trip:1},
+ sansebastian:{name:'San Sebastián',sub:'Spain',lat:43.3183,lon:-1.9812,trip:1},
+ malta:{name:'Malta',sub:'The megalithic temples',lat:35.8277,lon:14.442,trip:1},
+ alps:{name:'The Alps',sub:'France & Switzerland',lat:45.9237,lon:6.8694,trip:1},
+ silverstone:{name:'Silverstone',sub:'Northamptonshire',lat:52.0786,lon:-1.0169},
+ tate:{name:'Tate Modern',sub:'Bankside',lat:51.5076,lon:-0.0994},
+ courtauld:{name:'The Courtauld',sub:'Somerset House',lat:51.5113,lon:-0.1171},
+ va:{name:'V&A',sub:'South Kensington',lat:51.4966,lon:-0.1722},
+ canal:{name:'London Canal Museum',sub:"King's Cross",lat:51.5345,lon:-0.1205},
+ rfh:{name:'Royal Festival Hall',sub:'Southbank',lat:51.5055,lon:-0.1166},
+ electric:{name:'Electric Brixton',sub:'Brixton',lat:51.4618,lon:-0.1149},
+ o2brixton:{name:'O2 Academy Brixton',sub:'Brixton',lat:51.4651,lon:-0.1146},
+ absurd:{name:'Absurd City',sub:'White City',lat:51.5076,lon:-0.2215},
+ spurs:{name:'Tottenham Hotspur Stadium',sub:'Tottenham',lat:51.6043,lon:-0.0664}
+};
+let picks=[
+ {title:'Beam Cottage',medium:'Music',by:'Johnny Flynn & Lillie Flynn',year:'2026',month:10,place:'rfh',again:'live twice: Royal Festival Hall, then Union Chapel',words:"Johnny Flynn's new album is a collaboration with his sister Lillie. It celebrates their relationship as siblings and the music they grew up making and listening to, and it is a work of art. For anyone who knows Johnny Flynn for his acting, this tops it all! I went to see them live at the Royal Festival Hall, I'm going again to see them at Union Chapel on the 4th, and it was great.",made:['close','inspired']},
+ {title:'The Road',medium:'Book',by:'Cormac McCarthy',year:'2006',words:"It's a modern classic, but it just sticks in your head. The book is so bleak and so grey and touches on all humans' greatest fears, but it also asks what is innate to human nature, and whether someone who grows up in a world void of goodness can still be good and pure. Raises lots of questions about faith too, and our drive to survive.",made:['think','uneasy']},
+ {title:'La Bola Negra',medium:'Film',by:'Javier Calvo & Javier Ambrossi',year:'2026',month:10,words:"Literally no words for this one. Left me speechless, and cried a little while watching it.",made:['cry']},
+ {title:'Sidewalls (Medianeras)',medium:'Film',by:'Gustavo Taretto',year:'2011',month:11,words:"An absolute must for anyone who has ever felt like winter's too long and spring should come sooner.",made:['close','calm']},
+ {title:'NAZA',medium:'Film',by:'Yuval Abraham & Rachel Szor',year:'2026',month:10,words:"Such a sad film, in so many ways. The best way I could describe it is as a horror film with no sound.",made:['world','uneasy']},
+ {title:"A Summer's Tale",medium:'Film',by:'Éric Rohmer',year:'1996',month:7,words:"A very interesting and very French take on summer love where nothing happens, yet you almost grow emotionally attached to the characters and what they decide to say or do with each other.",made:['calm','escape']},
+ {title:'Offside',medium:'Film',by:'Jafar Panahi',year:'2006',month:6,words:"One of the best films I have ever seen. It made me laugh so much while also teaching me about an insanely sad reality that makes absolutely no sense.",made:['laugh','world']},
+ {title:'Y Tu Mamá También',medium:'Film',by:'Alfonso Cuarón',year:'2001',month:5,again:'rewatched after a few years',words:"Rewatched it after a few years, and I finally understood it. The tension between friends, the innocence, the growing up, and most importantly, growing apart. For a weird reason, it felt really comforting.",made:['remember','close']},
+ {title:'Blindness',medium:'Book',by:'José Saramago',year:'1995',month:7,when:'August to December',words:"Read over the last five months of the year. In a weird way, it made me more appreciative of differences with people.",made:['close','think']},
+ {title:'The Baron in the Trees',medium:'Book',by:'Italo Calvino',year:'1957',month:5,when:'the end of spring, into summer',words:"Always read it in a park, often basking in the sun, and the story was just so imaginative (a kid who jumps on a tree and never ever comes back down), so reminiscent of magical realism yet still its own kind of thing, that I loved it. It touches on so many things, like loneliness, alienation, courage and identity, that it makes you think too!",made:['escape','think']},
+ {title:'Salman Toor: Someone Like You',medium:'Exhibition',by:'The Courtauld Gallery',year:'2026',month:11,place:'courtauld',url:'https://courtauld.ac.uk/whats-on/exh-salman-toor-someone-like-you/',words:"Just went now in December, and it is such a good exhibition. Such a good artist, with such a way of painting the world as it is right now (intertwined with technology, lonely and socially restrictive) that is really inspiring. It's just 20 paintings, but totally worth it.",made:['inspired','think']},
+ {title:'Tarek Atoui: Hold',medium:'Exhibition',by:'Tate Modern, Turbine Hall',year:'2026',month:10,place:'tate',url:'https://www.tate.org.uk/whats-on/tate-modern/tarek-atoui',again:'three times in a month',words:"This really cool exhibition in the Turbine Hall, on over winter until April 2027, has a bunch of items floating in the big hall playing noises that, together, sound like songs. It felt really calming, and I have already gone three times in the past month. You can sit on the floor or listen to it from the stairs.",made:['calm']},
+ {title:'The harpist outside Tate Modern',medium:'Live',by:'Bankside, some days',year:'',place:'tate',time:'minutes',words:"There's this guy who plays a harp outside the Tate Modern sometimes that is just so dreamy. It's a very soothing and comforting melody, and I don't think he even has a way to take donations, but I really recommend trying to catch him if you can.",made:['calm']},
+ {title:'Marty Supreme + The Smashing Machine',medium:'Film',by:'Josh Safdie, then Benny Safdie',year:'2025',words:"A double bill. Came out the year before, but I saw these in 2026!! They really attest to the wonder of the Safdie brothers, and why they should make films together.",made:['inspired']},
+ {title:"All That's Left of You",medium:'Film',by:'Cherien Dabis',year:'2025',words:"Made me sob, and understand the sociological and generational impacts of a geopolitical conflict from the inside out (as much as one can). Would recommend to everyone!!",made:['cry','world']},
+ {title:'The Strokes',medium:'Music',by:'',year:'',words:"Rediscovered The Strokes!! Made for great playlists as I got more and more into running over the year.",made:['move','remember']},
+ {title:'My Brilliant Friend',medium:'Book',by:'Elena Ferrante',year:'2011',words:"Finished the four-part series this year, and haven't related to anything more: female friendships, career choices, family dynamics and girlhood.",made:['close']},
+ {title:'The Invite',medium:'Film',by:'Olivia Wilde',year:'2026',month:6,words:"It was refreshing to see a character-driven film that hit all the notes (humour, awkwardness, vulnerability). I felt as though I was watching a great piece of theatre. A great solo watch!",made:['laugh','close']},
+ {title:'The Loneliness of Sonia and Sunny',medium:'Book',by:'Kiran Desai',year:'2025',month:8,words:"I devoured this ~600 page book in a matter of days. It echoed so much of the loneliness of moving from home, starting afresh, feeling split between the version of yourself in your current life and your home self. The book carries some clichés of the “immigrant” genre, but I could overlook the tropes because Sunny and Sonia are very imperfect people, hence extremely human and familiar in their decisions. Highly recommend it for anyone looking to read more Indian English literature.",made:['close','world']},
+ {title:'The Finest Hotel in Kabul',medium:'Book',by:'Lyse Doucet',year:'2025',month:9,words:"A great example of writing history: breaking down complex, “big historical” events through how political decisions are experienced by ordinary people. A great companion piece to another book set in Kabul, Shadow City by Taran Khan. So many of the cultural anecdotes felt familiar, given the historical links between North India and Afghanistan.",made:['world']},
+ {title:'Salman Toor: Someone Like You',medium:'Exhibition',by:'The Courtauld Gallery',year:'2026',month:9,place:'courtauld',url:'https://courtauld.ac.uk/whats-on/exh-salman-toor-someone-like-you/',words:"Extremely vivid use of colour and light. His paintings are utterly modern while so steeped in historical Impressionist references. I had a lot of fun just people watching. It's held in a small space, so you get the luxury of really engaging with each painting without being in a rush.",made:['inspired','calm']},
+ {title:'Green Book',medium:'Film',by:'Peter Farrelly',year:'2018',again:'five or more times',words:"I watched it five or more times. It makes me believe in change through individual and collective effort, and makes me admire the people who go through hell to prove others wrong and move the needle.",made:['inspired']},
+ {title:'Red Room',medium:'Music',by:'Hiatus Kaiyote',year:'2021',words:"This music makes me dream and gives me such peaceful, good vibes. It helps me think better when I need to be creative.",made:['calm','inspired']},
+ {title:'The Creative Act: A Way of Being',medium:'Book',by:'Rick Rubin',year:'2023',words:"A great manual of random thoughts about creativity from the master of creativity. I love it because it gives substance to a way of living that isn't afraid of being judged as different or weird, but beautiful in its uniqueness and expression.",made:['inspired']},
+ {title:'Agency Is Eating the World',medium:'Essay',by:'Gian Segato',year:'2025',url:'https://giansegato.com/essays/agency-is-eating-the-world',words:"Gave words to a feeling I had: that agentic AI will ultimately give more power to those with strong agency and willpower, letting them change things and have an impact at a faster pace.",made:['think']},
+ {title:'Berlin on May Day',medium:'Place',by:'Germany',year:'2026',month:4,place:'berlin',words:"The whole city comes out as a big village, the internet connection doesn't work, and music plays in every street. A feeling of freedom, and gratitude for life.",made:['escape','close']},
+ {title:'Sirāt',medium:'Film',by:'Oliver Laxe',year:'2025',month:2,words:"The eternal cycle is real!!",made:['think','uneasy']},
+ {title:'Exit 8',medium:'Film',by:'Genki Kawamura',year:'2025',month:3,words:"We are in control of the eternal cycle, even if we don't want to be.",made:['think','uneasy']},
+ {title:'A Bride for Rip Van Winkle',medium:'Film',by:'Shunji Iwai',year:'2016',month:4,words:"Human connection is so important, and the small kindnesses in life are everything!",made:['close']},
+ {title:'The Secret Agent',medium:'Film',by:'Kleber Mendonça Filho',year:'2025',month:5,words:"Memory, history and remembering are so important!! I love history, and everyone else should too!",made:['world','remember']},
+ {title:'Some Kind of Heaven',medium:'Film',by:'Lance Oppenheim',year:'2020',month:10,words:"It's never over.",made:['think']},
+ {title:'U',medium:'Music',by:'underscores',year:'2026',month:2,note:"No words came with this one. It's underscores' third album, a lean, bright dance-pop record, so it's under get moving.",made:['move']},
+ {title:'the greatest album of all time',medium:'Music',by:'Sophia Stel',year:'2026',month:9,note:"No words came with this one, though the title says plenty. Sophia Stel has said her debut is about believing in yourself and believing in love, so it's under feel inspired.",made:['inspired']},
+ {title:'Cloud 9',medium:'Music',by:'Megan Moroney',year:'2026',month:4,words:"This opened me up to country music, and made me realise that imagined boundaries on fun are thieves of joy.",made:['move','inspired']},
+ {title:'Tiffany Day at Electric Brixton',medium:'Live',by:'Tiffany Day',year:'2026',month:11,place:'electric',words:"Dancing will save the world, we all just need a little party.",made:['move']},
+ {title:'choke enough',medium:'Music',by:'Oklou',year:'2025',when:'since February 2025',note:"No words, but it's been on since February 2025. Oklou's debut is hazy, weightless synth-pop, so it's under slow down.",made:['calm']},
+ {title:'The Vegetarian',medium:'Book',by:'Han Kang',year:'2007',month:0,words:"Autonomy can be radical, and also no one wants to listen to women, ever.",made:['world','uneasy']},
+ {title:'Nausea',medium:'Book',by:'Jean-Paul Sartre',year:'1938',month:9,words:"Everyone experiences the same emotions and feelings throughout history, and I think this is what will always connect me the most to humanity.",made:['think','close']},
+ {title:'Greenfield lesbian bar Last Ditch faces mask-rule backlash',medium:'Essay',by:'Annalisa Quinn, The Boston Globe',year:'2026',month:8,url:'https://www.bostonglobe.com/2026/09/22/magazine/greenfield-last-ditch-bar-backlash/',words:"People truly live very different lives, and journalism is incredible.",made:['world']},
+ {title:'You Can See Everything',medium:'Film',by:'Nathan Fielder & Lance Oppenheim',year:'2026',month:10,words:"I don't even know.",made:['uneasy','think']},
+ {title:'San Sebastián',medium:'Place',by:'Spain',year:'2026',month:8,place:'sansebastian',words:"Full.",made:['escape']},
+ {title:"Frenchman's Creek",medium:'Book',by:'Daphne du Maurier',year:'1941',when:'reading it right now',words:"I'm in my Daphne du Maurier era. A must read for any romantic Kernowphiles: wild and whimsical. Also a fun drinking game: take a shot every time Dona's “ringlets fall over her face”.",made:['escape','laugh']},
+ {title:'London Canal Museum',medium:'Exhibition',by:"King's Cross",year:'',place:'canal',url:'https://www.canalmuseum.org.uk',words:"You should all visit the London Canal Museum.",facts:["It's London's only museum dedicated to inland waterways.","You can take a 50-minute guided boat trip through the 206-year-old tunnel beneath Islington to King's Cross.","The building went up around 1863 as a commercial ice warehouse, and you can control the webcam down in the 42ft ice well yourself.","It was built for Carlo Gatti, the Swiss entrepreneur who helped popularise ice cream in Britain. His first shipment of Norwegian ice, in 1857, weighed 400 tons.","There's a life-sized model horse in a reconstructed stable. The horses that lived upstairs never pulled canal boats: they pulled ice deliveries.","There's a rare working Wickham tractor that used to pull barges, a map of the London waterways that were never built (and the ones that have disappeared), and a 1930s film explaining how locks work."],made:['world']},
+ {title:'Dark',medium:'TV',by:'Baran bo Odar & Jantje Friese',year:'2017',again:'every year since the pandemic',words:"I watched it in the pandemic and have watched it every year since. It's sooo good: time travel, and the best ending of any TV show ever. It makes you think, and it's just emotional, scary, mental, fun, depressing and epic.",made:['uneasy','think']},
+ {title:"Choosin' Texas",medium:'Music',by:'Ella Langley',year:'2025',words:"It's just a bop.",made:['move']},
+ {title:'Before the Coffee Gets Cold',medium:'Book',by:'Toshikazu Kawaguchi',year:'2015',words:"The whole series. Time travel, lost loves, closure. It's soooo good.",made:['remember','cry']},
+ {title:'This Past Weekend',medium:'Podcast',by:'Theo Von',year:'',words:"This guy is jokes.",made:['laugh']},
+ {title:'Absurd City',medium:'Event',by:'Wake The Tiger, White City',year:'2026',place:'absurd',words:"An immersive experience that opened in White City this year, a sister to Wake The Tiger in Bristol. Dystopian fun!",made:['escape','laugh']},
+ {title:'Naples',medium:'Place',by:'Italy',year:'2026',month:2,place:'naples',again:'too many times to count',words:"I've been too many times to count. It's got a road with Christmas decorations open all year, and it's where pizza was invented. Do you need to know more?",made:['escape']},
+ {title:'The Invite',medium:'Film',by:'Olivia Wilde',year:'2026',words:"Made me feel uncomfortable.",made:['uneasy','laugh']},
+ {title:'Michael',medium:'Film',by:'Antoine Fuqua',year:'2026',words:"Pretty cool movie, good tunes.",made:['move','remember']},
+ {title:'People Watching',medium:'Music',by:'Sam Fender',year:'2025',words:"Made me feel fired up.",made:['move']},
+ {title:'Born in the U.S.A.',medium:'Music',by:'Bruce Springsteen',year:'1984',words:"Made me feel blue collar.",made:['move','close']},
+ {title:'The Suburbs',medium:'Music',by:'Arcade Fire',year:'2010',words:"Made me feel nostalgic.",made:['remember']},
+ {title:'Stoner',medium:'Book',by:'John Williams',year:'1965',words:"Made me feel sad, but gave me perspective.",made:['cry','think']},
+ {title:'Delhi',medium:'Place',by:'India',year:'2026',month:2,place:'delhi',words:"An amazing first visit to this country: incredible food, markets, culture.",made:['escape','world']},
+ {title:'England: A Natural History',medium:'Book',by:'John Lewis-Stempel',year:'',words:"For anyone who enjoys nature writing: read John Lewis-Stempel. This is one of the two I particularly enjoy.",made:['calm','escape']},
+ {title:'Nightwalking',medium:'Book',by:'John Lewis-Stempel',year:'2022',words:"The other one: he documents his habit of walking at night through the English countryside, in different seasons.",made:['calm']},
+ {title:'La Vie: A Year in Rural France',medium:'Book',by:'John Lewis-Stempel',year:'2023',words:"For an escape: his year moving to a rural village in France. I listened to it as an audiobook whilst driving through France, and have convinced myself that buying a vineyard and a truffle wood is the only viable way of living.",made:['escape']},
+ {title:'Sunrise on the Reaping',medium:'Film',by:'Francis Lawrence',year:'2026',month:10,words:"Made me think about how the things we enjoyed when we were younger (I was a BIG Hunger Games fan) can still stick with you when you're older. I wasn't expecting to enjoy the film so much, but it was great!",made:['remember']},
+ {title:'David Guetta at Silverstone',medium:'Live',by:'British Grand Prix, opening night',year:'2026',month:6,place:'silverstone',words:"Made me think about how many bangers the 2010s had!",made:['move','remember']},
+ {title:'This Music May Contain Hope',medium:'Music',by:'RAYE',year:'2026',month:2,words:"Such an amazing album. I love how classical elements are brought into more modern sounds.",made:['inspired']},
+ {title:"Romesh Ranganathan's podcast",medium:'Podcast',by:'Romesh Ranganathan',year:'',when:'all year',words:"Made me think that sometimes in life you just need a bit of a giggle.",made:['laugh']},
+ {title:'The Lake District',medium:'Place',by:'England',year:'2026',month:6,place:'lakes',words:"Reminded me climbing mountains is lots of fun!!",made:['move','escape']},
+ {title:'Paris',medium:'Place',by:'France',year:'2026',month:4,place:'paris',words:"Took my Grandma for her 80th. She has only been abroad twice in her life, and it reminded me to be very grateful for the travel I have been able to do, and have planned.",made:['close']},
+ {title:'The Mentalist',medium:'TV',by:'Bruno Heller, CBS',year:'2008',month:7,words:"All-knowing.",made:['escape']},
+ {title:'EKC Guided Listening Adventure 001',medium:'Music',by:'Ekcle',year:'2020',words:"Pure bliss.",made:['calm']},
+ {title:'Paranormal Activity',medium:'Event',by:'Felix Barrett, on stage',year:'2025',words:"Enthralled.",made:['uneasy']},
+ {title:'Tokyo',medium:'Place',by:'Japan',year:'2026',month:1,place:'tokyo',words:"Free & convenient.",made:['escape']},
+ {title:'Minions & Monsters',medium:'Film',by:'Illumination',year:'2026',words:"Full of whimsical joy.",made:['laugh']},
+ {title:'La Bola Negra',medium:'Film',by:'Javier Calvo & Javier Ambrossi',year:'2026',month:10,words:"An emotional punch.",made:['cry']},
+ {title:'Rumours',medium:'Music',by:'Fleetwood Mac',year:'1977',words:"A great album, which gave me age 67 in my Spotify Wrapped.",made:['remember','laugh']},
+ {title:'Norwegian Wood',medium:'Book',by:'Haruki Murakami',year:'1987',month:9,words:"Toru sucks. The women in this story are top tier. Essentially just a book filled with rage and sadness. Not one to read when winter is coming.",made:['cry']},
+ {title:'Dish',medium:'Podcast',by:'Waitrose',year:'',when:'every week',words:"Makes me think of food, and feel grateful that I have a Waitrose close by.",made:['calm','laugh']},
+ {title:'Open studios',medium:'Event',by:'the people of the villages',year:'2026',when:'various months, in various cities and villages',words:"People are very talented, and I wish I could mould clay.",made:['inspired']},
+ {title:'San Sebastián',medium:'Place',by:'Spain',year:'2026',month:8,place:'sansebastian',words:"Made me feel that the Spanish live a happier life, with all that sunshine vitamin and Basque cheesecake.",made:['escape']},
+ {title:'Slow Horses',medium:'TV',by:'Apple TV',year:'2022',month:6,when:'over the summer',words:"Binged it over the summer. Just very funny and bingeable, ridiculous and unrealistic but in a fun way. Also, Gary Oldman's character is 10/10.",made:['laugh','escape']},
+ {title:'Bad Bunny',medium:'Live',by:'Tottenham Hotspur Stadium',year:'2026',month:5,place:'spurs',words:"An appreciation for one's roots and culture, and also just a super fun event.",made:['move','world']},
+ {title:'Breasts and Eggs',medium:'Book',by:'Mieko Kawakami',year:'2019',month:8,words:"A really interesting illustration of what it means to be a woman, and how it materialises even in the most mundane daily experiences.",made:['world','think']},
+ {title:'Schiaparelli: Fashion Becomes Art',medium:'Exhibition',by:'V&A South Kensington',year:'2026',month:5,place:'va',words:"Went with my mom, who has a jewellery business and is very into fashion, so it was a lovely thing to do together.",made:['close','inspired']},
+ {title:'The Megalithic Temples of Malta',medium:'Place',by:'Malta',year:'',age:'3600 BC',month:8,place:'malta',words:"Put life into perspective, and made me feel part of something much bigger.",made:['think']},
+ {title:'Everything Everywhere All at Once',medium:'Film',by:'Daniel Kwan & Daniel Scheinert',year:'2022',words:"Made me appreciate the life I've built, and not wish things were different.",made:['think','cry']},
+ {title:'You Can See Everything',medium:'Film',by:'Nathan Fielder & Lance Oppenheim',year:'2026',words:"Made me feel conflicted and intrigued.",made:['uneasy','think']},
+ {title:'The Odyssey',medium:'Film',by:'Christopher Nolan',year:'2026',words:"Made me reflect on the state of the world.",made:['think','world']},
+ {title:'The Hunger',medium:'Music',by:'Kiki Rockwell',year:'',words:"Made me reflect on my relationship with my body.",made:['think']},
+ {title:'Hamnet (the soundtrack)',medium:'Music',by:'Max Richter',year:'2025',words:"Listened on repeat.",note:"Max Richter's score is for a film about grief, so it's under have a good cry.",made:['cry','calm']},
+ {title:'Tomorrow, and Tomorrow, and Tomorrow',medium:'Book',by:'Gabrielle Zevin',year:'2022',note:"No words came with this one. It's a novel about two friends making video games together across thirty years, so it's under feel close to people.",made:['close']},
+ {title:'What Does a Consultant Do?',medium:'Video',by:'Good Work, on YouTube',year:'',note:"No words came with this one. Good Work make deliberately lo-fi comedy about business, and this is about a job a few of us know well, so: laugh.",made:['laugh']},
+ {title:'Ashnikko',medium:'Live',by:'O2 Academy Brixton',year:'2026',place:'o2brixton',note:"No words came with this one. An Ashnikko show is loud, theatrical and made for jumping, so it's under get moving.",made:['move']},
+ {title:'The French & Swiss mountains',medium:'Place',by:'France & Switzerland',year:'2026',place:'alps',note:"No words, just mountains. They're under escape for a while.",made:['escape','calm']}
+];
+/* the playlist: one song each, no names */
+const SONGS=[['Too Cool To Be Careless','PAWSA'],['The End Has No End','The Strokes'],['Them Changes','Thundercat'],["Funkier Than a Mosquito's Tweeter",'Nina Simone'],['All Good Things (Come to an End)','Nelly Furtado'],["Choosin' Texas",'Ella Langley'],["Every 1's a Winner",'Hot Chocolate'],['Click Clack Symphony','RAYE & Hans Zimmer'],['Recall (TikTok Version)','gabriawll'],['The Chain','Fleetwood Mac'],['Party 4 U','Charli XCX'],['!Franchesckaar!','Charli XCX'],['Bangarang','Skrillex']];
+/* the opening blaze: lines lifted from the answers, slow at first, then faster and faster */
+const BLAZE=[['La Bola Negra','Literally no words for this one.'],['Tiffany Day at Electric Brixton','Dancing will save the world, we all just need a little party.'],['Norwegian Wood','Toru sucks. The women in this story are top tier.'],['NAZA','A horror film with no sound.'],['Cloud 9','Imagined boundaries on fun are thieves of joy.'],['Sirāt','The eternal cycle is real!!'],['Born in the U.S.A.','Made me feel blue collar.'],['Slow Horses',"Gary Oldman's character is 10/10."],['The harpist outside Tate Modern','Just so dreamy.'],['Beam Cottage','This tops it all!'],['Absurd City','Dystopian fun!'],['Open studios','I wish I could mould clay.'],['EKC Guided Listening Adventure 001','Pure bliss.'],["All That's Left of You",'Made me sob.'],['This Past Weekend','This guy is jokes.'],['San Sebastián','Basque cheesecake.'],['The Mentalist','All-knowing.'],['Minions & Monsters','Full of whimsical joy.'],["Romesh Ranganathan's podcast",'A bit of a giggle.'],["Choosin' Texas","It's just a bop."],['Paranormal Activity','Enthralled.'],['Tokyo','Free & convenient.'],['People Watching','Fired up.'],['The Suburbs','Made me feel nostalgic.'],['La Bola Negra','An emotional punch.'],['You Can See Everything',"I don't even know."],['Berlin on May Day','Freedom, and gratitude for life.'],['The Lake District','Climbing mountains is lots of fun!!'],['A Bride for Rip Van Winkle','Human connection is so important.'],['La Vie: A Year in Rural France','The only viable way of living.'],['Greenfield lesbian bar Last Ditch faces mask-rule backlash','Journalism is incredible.'],['The Invite','Uncomfortable.'],['Stoner','Perspective.'],['Naples','Do you need to know more?']];
+/* what it did to us: key, “I want to…”, “it made us…” */
+const FEEL=[['close','feel close to people','feel close to people'],['laugh','laugh','laugh'],['cry','have a good cry','cry'],['think','think about life','think'],['world','understand the world','understand the world'],['inspired','feel inspired','feel inspired'],['calm','slow down','slow down'],['escape','escape for a while','escape'],['move','get moving','move'],['remember','feel nostalgic','feel nostalgic'],['uneasy','be unsettled','feel uneasy']];
+const FL=Object.fromEntries(FEEL.map(f=>[f[0],f]));
+const TIME=[['any','any amount of time'],['minutes','under an hour'],['evening','an evening'],['out','a day or night out'],['weeks','a few weeks'],['away','a few days away']];
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const NOW=10; // November (0-based): later months are still to come
-const timeOf=m=>({Film:'evening',Show:'evening',Theatre:'out',Music:'minutes',Podcast:'minutes',Book:'weeks',Game:'weeks',Exhibition:'out','Night out':'out'}[m]||'any');
-const plural={Film:'films',Book:'books',Music:'music',Show:'shows',Game:'games',Exhibition:'exhibitions','Night out':'nights out',Podcast:'podcasts',Theatre:'plays',Other:'other'};
-let picks=[
- /* made-up examples, so the page shows what it looks like with people in it */
- {title:'Whiplash',medium:'Film',by:'Damien Chazelle',year:'2014',month:0,words:"The drummer in me was furious the whole way through. Then I went home and practised for six hours.",made:['feel','feel inspired'],who:'Ringo',song:"Octopus's Garden",artist:'The Beatles',fake:true},
- {title:'A Tuesday jazz night at the Vortex',medium:'Night out',by:'',year:'',month:4,words:'Went for one drink. Stayed for the drummer. Obviously.',made:['connect','feel inspired'],who:'Ringo',fake:true},
- {title:'Be Here Now',medium:'Book',by:'Ram Dass',year:'1971',month:1,words:'Read it slowly. Then read it again, more slowly. Still not finished, and I think that is the point.',made:['slow down','think'],who:'George',song:'Dhun (Fast Teental)',artist:'Ravi Shankar',fake:true},
- {title:'The Beatles: Get Back',medium:'Show',by:'Peter Jackson',year:'2021',month:2,words:'Very strange watching yourself fall out with your best mates, in 4K, for eight hours. Lovely jumpers, though.',made:['remember','laugh'],who:'Paul',song:'God Only Knows',artist:'The Beach Boys',fake:true},
- {title:'Yoko Ono: Music of the Mind',medium:'Exhibition',by:'Tate Modern',year:'2024',month:3,words:'Climbed a ladder, looked through a magnifying glass, and it said YES. Best exhibition I have ever been to. I may be biased.',made:['feel','connect'],who:'John',song:'Be-Bop-A-Lula',artist:'Gene Vincent',fake:true},
- {title:'Casino Royale',medium:'Book',by:'Ian Fleming',year:'1953',month:5,words:'Read it on the Tube pretending to be a spy. Nobody noticed, which I believe is the point.',made:['laugh','remember'],who:'Robert P (007)',song:'Nobody Does It Better',artist:'Carly Simon',fake:true},
- {title:'Twilight',medium:'Film',by:'Catherine Hardwicke',year:'2008',month:9,words:"Rewatched it for the first time since. I still have no idea what I was doing with my face. Neither, I think, did anyone else.",made:['laugh','remember'],who:'Robert P (007)',fake:true},
- {title:'World Press Photo 2026',medium:'Exhibition',by:'Southbank Centre',year:'2026',month:6,words:'As a freelance photographer with an editor who never pays me on time, this hit very close to home.',made:['think','feel inspired'],who:'Peter P (not Spiderman)',song:'Sunflower',artist:'Post Malone & Swae Lee',fake:true},
- {title:'Spider-Man: Brand New Day',medium:'Film',by:'Destin Daniel Cretton',year:'2026',month:7,words:"Haven't seen it. No particular reason. I was busy that evening.",made:['laugh'],who:'Peter P (not Spiderman)',fake:true},
- {title:'Pet Sounds',medium:'Music',by:'The Beach Boys',year:'1966',month:9,words:"Still the album I'm trying to beat. Still losing. Happily.",made:['feel inspired','feel'],who:'Paul',fake:true},
- {title:'Spider-Man: Into the Spider-Verse (Soundtrack)',medium:'Music',by:'Various artists',year:'2018',month:4,words:'Bought it for a friend of mine. Who is definitely not me.',made:['laugh','feel inspired'],who:'Peter P (not Spiderman)',fake:true},
- {title:'Definitely Maybe',medium:'Music',by:'Oasis',year:'1994',month:2,words:'Played it on every Bee Network bus for a week. Nobody complained. Officially.',made:['remember','connect'],who:'Not Andy Burnham',fake:true},
- {title:'Oasis, Heaton Park',medium:'Night out',by:'Oasis',year:'2025',month:6,words:'Waited sixteen years for this. Eighty thousand people singing every word. And the trams ran on time, which I will be taking credit for.',made:['remember','connect'],who:'Not Andy Burnham',song:"Don't Look Back in Anger",artist:'Oasis',fake:true}
-];
-const FAKE='<span class="fake">made-up example</span>';
-let view='list',filter='All',lastNew=-1,want='think',time='any',idx=0,me=null;
+const timeOf=p=>p.time||{Film:'evening',TV:'weeks',Book:'weeks',Music:'minutes',Podcast:'minutes',Essay:'minutes',Video:'minutes',Live:'out',Exhibition:'out',Event:'out',Place:'away'}[p.medium]||'any';
+const plural={Film:'films',TV:'TV shows',Book:'books',Music:'albums & songs',Live:'gigs',Podcast:'podcasts',Essay:'articles & essays',Video:'videos',Exhibition:'exhibitions',Event:'events',Place:'places'};
+const single={Film:'film',TV:'TV show',Book:'book',Music:'album or song',Live:'gig',Podcast:'podcast',Essay:'article',Video:'video',Exhibition:'exhibition',Event:'event',Place:'place'};
+const kind={Film:'Film',TV:'TV',Book:'Book',Music:'Music',Live:'Live',Podcast:'Podcast',Essay:'Article',Video:'Video',Exhibition:'Exhibition',Event:'Event',Place:'Place'};
+const medLabel=(k,v)=>v===1?single[k]:plural[k];
+const NUM=['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+const num=n=>NUM[n]||String(n);
+let view='list',filter='All',want='close',time='any',idx=0;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):'';
 const cat=i=>'PW26.'+String(i+1).padStart(3,'0');
-const named=()=>[...new Set(picks.filter(p=>!p.fake).map(p=>p.who).filter(w=>w!=='Anonymous'))];
-const people=()=>new Set(picks.map(p=>p.who)).size;
-const countBy=(list,f)=>{const m={};list.forEach(p=>{const k=f(p);m[k]=(m[k]||0)+1;});return Object.entries(m).sort((a,b)=>b[1]-a[1]);};
-const medLabel=(k,v)=>k==='Music'?'music':(v===1?k.toLowerCase():plural[k]);
-const store={get(){try{return localStorage.getItem('pw26-me');}catch(e){return null;}},set(v){try{v?localStorage.setItem('pw26-me',v):localStorage.removeItem('pw26-me');}catch(e){}}};
+const countBy=(list,f)=>{const m={};list.forEach(p=>[].concat(f(p)).forEach(k=>{m[k]=(m[k]||0)+1;}));return Object.entries(m).sort((a,b)=>b[1]-a[1]);};
+const byLine=p=>esc([p.by,p.year].filter(Boolean).join(', '));
+const feels=p=>(p.made||[]).map(k=>FL[k]?.[1]).filter(Boolean);
+const whenOf=p=>p.when?cap(p.when):Number.isInteger(p.month)?'Found in '+MONL[p.month]:'';
+const firstLine=(t,max=150)=>{const m=String(t).match(/^.+?[.!?](?=\s|$)/);const s=m?m[0]:t;return s.length>max?s.slice(0,max-1).replace(/\s\S*$/,'')+'…':s;};
+const reduceQ=matchMedia('(prefers-reduced-motion: reduce)');
+const smooth=()=>reduceQ.matches?'auto':'smooth';
+/* their words first; where nobody said how it felt, our reading of it */
+const said=(p,cls='words')=>(p.words?`<p class="${cls}">${esc(p.words)}</p>`:'')+(p.note?`<p class="${cls} inf">${esc(p.note)}</p>`:'');
 
 const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;};
 const rng=seed=>{let s=seed%2147483646+1;return()=>(s=s*16807%2147483647)/2147483647;};
+/* every pick gets a generated cover, shaped by its medium */
+const DIM={Music:[300,300],Live:[300,300],Podcast:[300,300],Place:[300,210],Video:[300,170]};
 function cover(p){
-  const sq=p.medium==='Music',W=300,H=sq?300:450;
-  if(p.img)return `<span class="cv drawn"><img src="${p.img}" alt="Photo for ${esc(p.title)}" style="aspect-ratio:${W}/${H}"></span>`;
-  const r=rng(hash(p.title+'|'+p.medium)),k=Math.floor(r()*4),acc=r()<.55,ink='var(--ink)',sig='var(--sig)',bg='var(--soft)';
+  const [W,H]=DIM[p.medium]||[300,450],M=p.medium;
+  const r=rng(hash(p.title+'|'+M)),k=Math.floor(r()*4),acc=r()<.55,ink='var(--ink)',sig='var(--sig)',bg='var(--soft)';
   const f=n=>n.toFixed(1),sh=[];
   if(k===0){
     const R=H*(.28+r()*.18),cx=W*(.25+r()*.55),cy=H*(.22+r()*.35);
@@ -904,20 +1058,28 @@ function cover(p){
     while(y<H*.86){const w=W*(.2+r()*.72),h=8+r()*30;sh.push(`<rect x="${f(r()<.5?0:W-w)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="${ink}"/>`);y+=h+6+r()*24;}
     if(acc)sh.push(`<rect x="${f(W*(.15+r()*.55))}" y="${f(H*(.15+r()*.6))}" width="${f(W*.16)}" height="${f(W*.16)}" fill="${sig}"/>`);
   }else if(k===2){
-    const n=5,gap=W/(n+1),rows=Math.round(H/gap)-1,odd=Math.floor(r()*n*rows),gone=Math.floor(r()*n*rows);
-    for(let j=0;j<rows;j++){let line='';for(let i=0;i<n;i++){const ix=j*n+i;if(ix===gone)continue;line+=`<circle cx="${f(gap*(i+1))}" cy="${f(gap*(j+1))}" r="${f(gap*(.18+r()*.14))}" fill="${ix===odd&&acc?sig:ink}"/>`;}sh.push(line);}
+    const n=5,gap=W/(n+1),rows=Math.max(1,Math.round(H/gap)-1),odd=Math.floor(r()*n*rows),gone=Math.floor(r()*n*rows);
+    for(let j=0;j<rows;j++){let line='';for(let i=0;i<n;i++){const ix=j*n+i;if(ix===gone)continue;line+=`<circle cx="${f(gap*(i+1))}" cy="${f(gap*(j+1)+(H-gap*(rows+1))/2)}" r="${f(gap*(.18+r()*.14))}" fill="${ix===odd&&acc?sig:ink}"/>`;}sh.push(line);}
   }else{
     sh.push(`<rect x="${f(W*.1)}" y="${f(H*(.1+r()*.1))}" width="${f(W*(.45+r()*.2))}" height="${f(H*(.4+r()*.15))}" fill="${ink}"/>`);
     sh.push(`<rect x="${f(W*.36)}" y="${f(H*.42)}" width="${f(W*.52)}" height="${f(H*.42)}" fill="none" stroke="${ink}" stroke-width="6"/>`);
     sh.push(`<line x1="0" y1="${f(H*(.75+r()*.2))}" x2="${W}" y2="${f(H*(.05+r()*.3))}" stroke="${acc?sig:ink}" stroke-width="5"/>`);
   }
   let o='';
-  if(p.medium==='Film'){for(let y=10;y<H-14;y+=28)o+=`<rect x="7" y="${y}" width="10" height="14" rx="2" fill="${bg}"/><rect x="${W-17}" y="${y}" width="10" height="14" rx="2" fill="${bg}"/>`;}
-  else if(p.medium==='Book'){o=`<rect x="0" y="0" width="16" height="${H}" fill="${ink}"/><line x1="22" y1="0" x2="22" y2="${H}" stroke="${ink}" stroke-width="1.5"/>`;}
-  else if(sq){[.44,.33,.22].forEach(q=>o+=`<circle cx="150" cy="150" r="${W*q}" fill="none" stroke="${bg}" stroke-width="2.5"/>`);o+=`<circle cx="150" cy="150" r="9" fill="${bg}"/>`;}
+  if(M==='Film'){for(let y=10;y<H-14;y+=28)o+=`<rect x="7" y="${y}" width="10" height="14" rx="2" fill="${bg}"/><rect x="${W-17}" y="${y}" width="10" height="14" rx="2" fill="${bg}"/>`;}
+  else if(M==='TV')o=`<rect x="14" y="14" width="${W-28}" height="${H-28}" rx="30" fill="none" stroke="${bg}" stroke-width="9"/>`;
+  else if(M==='Book')o=`<rect x="0" y="0" width="16" height="${H}" fill="${ink}"/><line x1="22" y1="0" x2="22" y2="${H}" stroke="${ink}" stroke-width="1.5"/>`;
+  else if(M==='Music'){[.44,.33,.22].forEach(q=>o+=`<circle cx="150" cy="150" r="${W*q}" fill="none" stroke="${bg}" stroke-width="2.5"/>`);o+=`<circle cx="150" cy="150" r="9" fill="${bg}"/>`;}
+  else if(M==='Live'){for(let i=0;i<8;i++)o+=`<circle cx="${18+i*38}" cy="${H+4}" r="${15+(i*7)%6}" fill="${bg}"/>`;}
+  else if(M==='Podcast'){for(let i=0;i<15;i++){const h=10+Math.abs(Math.sin(i*1.7))*46;o+=`<rect x="${f(22+i*17.6)}" y="${f(H-24-h)}" width="8" height="${f(h)}" fill="${bg}"/>`;}}
+  else if(M==='Essay'){for(let i=0;i<7;i++)o+=`<rect x="26" y="${26+i*14}" width="${i===6?120:W-52}" height="4" fill="${bg}"/>`;}
+  else if(M==='Video')o=`<circle cx="${W/2}" cy="${H/2}" r="34" fill="${bg}"/><path d="M${W/2-10} ${H/2-17}L${W/2+18} ${H/2}L${W/2-10} ${H/2+17}Z" fill="${ink}"/>`;
+  else if(M==='Exhibition')o=`<rect x="10" y="10" width="${W-20}" height="${H-20}" fill="none" stroke="${bg}" stroke-width="18"/>`;
+  else if(M==='Event')o=`<circle cx="0" cy="${f(H*.62)}" r="18" fill="${bg}"/><circle cx="${W}" cy="${f(H*.62)}" r="18" fill="${bg}"/><line x1="24" y1="${f(H*.62)}" x2="${W-24}" y2="${f(H*.62)}" stroke="${bg}" stroke-width="3" stroke-dasharray="8 7"/>`;
+  else if(M==='Place')o=`<rect x="6" y="6" width="${W-12}" height="${H-12}" fill="none" stroke="${bg}" stroke-width="9" stroke-dasharray="9 7"/><circle cx="${W-58}" cy="56" r="30" fill="none" stroke="${bg}" stroke-width="3"/><circle cx="${W-58}" cy="56" r="21" fill="none" stroke="${bg}" stroke-width="1.5"/>`;
   if(o)sh.push(o);
   const g=`<rect width="${W}" height="${H}" fill="${bg}"/>`+sh.map((x,i)=>`<g class="sh" style="--d:${i*70}ms">${x}</g>`).join('');
-  return `<span class="cv"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Generated cover for ${esc(p.title)}">${g}</svg></span>`;
+  return `<span class="cv"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Generated cover for ${esc(p.title)}">${g}</svg></span>`;
 }
 /* draw covers in as they reach the screen */
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target);}}),{threshold:.25}):null;
@@ -925,40 +1087,13 @@ function drawCovers(root=document){root.querySelectorAll('.cv:not(.drawn)').forE
 const mo=new MutationObserver(()=>drawCovers());
 mo.observe(document.body,{childList:true,subtree:true});
 function find(p){
-  const q=encodeURIComponent([p.title,p.medium==='Film'?'':(/label/i.test(p.by)?'':p.by)].join(' ').trim());
-  const m={Film:['Letterboxd',`https://letterboxd.com/search/${q}/`],Book:['Open Library',`https://openlibrary.org/search?q=${q}`],Music:['Spotify',`https://open.spotify.com/search/${q}`],Podcast:['Spotify',`https://open.spotify.com/search/${q}`]}[p.medium]||['the web',`https://duckduckgo.com/?q=${q}`];
+  if(p.url){const l={Essay:'Read it',Exhibition:'Find out more',Event:'Find out more'}[p.medium]||'Find out more';return `<a class="find" href="${esc(p.url)}" target="_blank" rel="noopener">${l} ↗</a>`;}
+  if(p.medium==='Place')return '';
+  const q=encodeURIComponent([p.title.replace(/\s*\(.*?\)\s*/g,' ').replace(/\s+at\s.*$/,''),['Film','TV','Event','Exhibition','Live','Video'].includes(p.medium)?'':p.by].join(' ').replace(/\s+/g,' ').trim());
+  const m={Film:['Letterboxd',`https://letterboxd.com/search/${q}/`],TV:['JustWatch',`https://www.justwatch.com/uk/search?q=${q}`],Book:['Open Library',`https://openlibrary.org/search?q=${q}`],Music:['Spotify',`https://open.spotify.com/search/${q}`],Podcast:['Spotify',`https://open.spotify.com/search/${q}`],Video:['YouTube',`https://www.youtube.com/results?search_query=${q}`]}[p.medium]||['the web',`https://duckduckgo.com/?q=${q}`];
   return `<a class="find" href="${m[1]}" target="_blank" rel="noopener">Find it on ${m[0]}</a>`;
 }
-
-/* you */
-function renderYou(){
-  $('meBtn').textContent=me?'You: '+me:'Who are you?';
-  if(!me){$('you').hidden=true;return;}
-  $('you').hidden=false;
-  const mine=picks.map((p,i)=>({p,i})).filter(o=>o.p.who===me);
-  if(!mine.length){
-    $('youIn').innerHTML=`<div><h2 class="w">Hello, ${esc(me)}</h2><p>You haven't added anything yet.</p><div class="acts"><a class="btn" href="#add">Add your first pick</a><button type="button" class="linkbtn" data-not>Not you?</button></div></div><div></div>`;
-    return;
-  }
-  const top=countBy(mine.map(o=>o.p).flatMap(p=>(p.made||[]).map(m=>({m}))),x=>x.m)[0];
-  $('youIn').innerHTML=`<div><h2 class="w">Your 2026, ${esc(me)}</h2><p>${mine.length} ${mine.length===1?'pick':'picks'}${top?`. Mostly, they made you ${esc(top[0])}.`:'.'}</p>
-    <div class="acts"><button type="button" class="btn" id="playMine">Play your story</button><a class="btn ghost" href="#add">Add another</a><button type="button" class="linkbtn" data-not>Not you?</button></div></div>
-    <div class="shelf">${mine.map(({p,i})=>`<a href="#p${i}">${cover(p)}${esc(p.title)}</a>`).join('')}</div>`;
-}
-$('you').addEventListener('click',e=>{
-  if(e.target.closest('[data-not]'))openWho();
-  if(e.target.closest('#playMine'))openStory('mine');
-});
-function openWho(){
-  $('whoList').innerHTML=named().map(n=>`<button type="button" class="pill" data-n="${esc(n)}" aria-pressed="${n===me}">${esc(n)}</button>`).join('');
-  $('whoM').classList.add('on');
-  ($('whoList').querySelector('button')||$('whoNew')).focus();
-}
-function setMe(n){me=n||null;store.set(me);$('whoM').classList.remove('on');if(me&&!$('f-anon').checked)$('f-name').value=me;render();}
-$('whoList').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)setMe(b.dataset.n);});
-$('whoForm').addEventListener('submit',e=>{e.preventDefault();const v=$('whoNew').value.trim();if(v){setMe(v);$('whoNew').value='';}else $('whoNew').focus();});
-$('whoSkip').addEventListener('click',()=>setMe(null));
-$('meBtn').addEventListener('click',()=>{setMenu(false);openWho();});
+const onMap=p=>p.place?`<a class="find" href="#map" data-place="${p.place}">See it on the map</a>`:'';
 
 /* phone menu + section jumps that land exactly under the sticky header */
 function setMenu(on){document.body.classList.toggle('menu',on);$('menuBtn').setAttribute('aria-expanded',on);$('menuBtn').querySelector('span').textContent=on?'Close':'Menu';}
@@ -971,7 +1106,7 @@ let back=null;
 const setWhy=on=>{document.body.classList.toggle('why-on',on);$('whyBtn').setAttribute('aria-expanded',on);
   if(on){back=document.activeElement;setMenu(false);document.body.style.overflow='hidden';$('why').scrollTop=0;setTimeout(()=>$('whyX').focus({preventScroll:true}),30);}
   else{document.body.style.overflow='';back?.focus({preventScroll:true});}};
-$('whyBtn').addEventListener('click',()=>setWhy(true));
+document.addEventListener('click',e=>{if(e.target.closest('#whyBtn,[data-why]'))setWhy(true);});
 $('whyX').addEventListener('click',()=>setWhy(false));
 $('whyScrim').addEventListener('click',()=>setWhy(false));
 document.addEventListener('keydown',e=>{
@@ -1000,91 +1135,92 @@ function jumpTo(id){
   const el=sec.classList.contains('sec')?sec.querySelector('.in'):sec;
   const head=wide.matches?84:document.querySelector('.top').getBoundingClientRect().height;
   const gap=sec.classList.contains('sec')?20:0;
-  window.scrollTo({top:el.getBoundingClientRect().top+scrollY-head-gap,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  window.scrollTo({top:el.getBoundingClientRect().top+scrollY-head-gap,behavior:smooth()});
   history.replaceState(null,'','#'+id);
 }
+let mapCtl={select(){}};
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');if(!a)return;
   const id=a.getAttribute('href').slice(1);
-  if(!/^(pick|year|piece|wall|playlist|listen|add|top)$/.test(id))return;
+  if(!/^(pick|year|map|piece|wall|playlist|thanks|top)$/.test(id))return;
   e.preventDefault();setMenu(false);
-  if(id==='top'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  if(id==='top'){window.scrollTo({top:0,behavior:smooth()});return;}
   jumpTo(id);
-  if(id==='add')setTimeout(()=>$('f-title').focus({preventScroll:true}),400);
+  if(a.dataset.place)mapCtl.select(a.dataset.place,true);
 });
 
-/* picker */
-const matches=(w,t)=>picks.map((p,i)=>({p,i})).filter(({p})=>(p.made||[]).includes(w)&&(t==='any'||timeOf(p.medium)===t));
+/* I want to… */
+const matches=(w,t)=>picks.map((p,i)=>({p,i})).filter(({p})=>(p.made||[]).includes(w)&&(t==='any'||timeOf(p)===t));
 function renderPick(){
-  $('wants').innerHTML=WANT.map(([k,l])=>{const n=matches(k,time).length;return `<button type="button" class="pill${n?'':' none'}" data-w="${esc(k)}" aria-pressed="${k===want}">${esc(l)}<sup>${n}</sup></button>`;}).join('');
+  $('wants').innerHTML=FEEL.map(([k,l])=>{const n=matches(k,time).length;return `<button type="button" class="pill${n?'':' none'}" data-w="${k}" aria-pressed="${k===want}">${esc(l)}<sup>${n}</sup></button>`;}).join('');
   $('times').innerHTML=TIME.map(([k,l])=>`<button type="button" class="pill" data-t="${k}" aria-pressed="${k===time}">${esc(l)}</button>`).join('');
-  const m=matches(want,time),label=WANT.find(w=>w[0]===want)[1];
+  const m=matches(want,time),label=FL[want][1];
   if(!m.length){
-    $('result').innerHTML=`<div class="res zero"><div><p class="k">Nothing yet</p><h3 class="w">Nothing on the wall for “${esc(label)}”${time==='any'?'':' with '+esc(TIME.find(x=>x[0]===time)[1])}, yet.</h3><div class="acts"><a class="btn" href="#add">Be the first</a>${time!=='any'?'<button type="button" class="btn ghost" data-t="any">Any amount of time</button>':''}</div></div></div>`;
+    $('result').innerHTML=`<div class="res zero"><div><p class="k">Nothing yet</p><h3 class="w">Nothing on the wall for “${esc(label)}” with ${esc(TIME.find(x=>x[0]===time)[1])}.</h3><div class="acts"><button type="button" class="btn ghost" data-t="any">Any amount of time</button></div></div></div>`;
     return;
   }
   const {p,i}=m[idx%m.length];
-  $('result').innerHTML=`<div class="res">${cover(p)}<div><p class="k">${m.length>1?`${idx%m.length+1} of ${m.length} · `:''}${esc(p.medium)} · ${cat(i)}</p><h3 class="w">${esc(p.title)}</h3><div class="by">${esc([p.by,p.year].filter(Boolean).join(', '))}</div></div>
-    <p class="words">“${esc(p.words)}”</p>
-    <div class="acts">${m.length>1?'<button type="button" class="btn" id="another">Another one</button>':''}<span class="by" style="margin:0">Chosen by ${esc(p.who)}</span>${p.fake?FAKE:''}${find(p)}</div></div>`;
+  $('result').innerHTML=`<div class="res">${cover(p)}<div><p class="k">${m.length>1?`${idx%m.length+1} of ${m.length} · `:''}${esc(kind[p.medium])} · ${cat(i)}</p><h3 class="w">${esc(p.title)}</h3><div class="by">${byLine(p)}</div></div>
+    ${p.words?`<p class="words">“${esc(p.words)}”</p>`:''}${p.note?`<p class="words inf">${esc(p.note)}</p>`:''}
+    <div class="acts">${m.length>1?'<button type="button" class="btn" id="another">Another one</button>':''}${whenOf(p)?`<span class="by" style="margin:0">${esc(whenOf(p))}</span>`:''}${find(p)}${onMap(p)}</div></div>`;
 }
 $('pick').addEventListener('click',e=>{
   const w=e.target.closest('[data-w]'),t=e.target.closest('[data-t]');
-  if(w){want=w.dataset.w;idx=0;renderPick();}
+  if(w){want=w.dataset.w;idx=Math.floor(Math.random()*99);renderPick();}
   else if(t){time=t.dataset.t;idx=0;renderPick();}
   else if(e.target.closest('#another')){idx++;renderPick();$('another')?.focus();}
 });
 
-/* year */
+/* the year */
 function renderYear(){
   const by=MON.map(()=>[]);let none=0;
   picks.forEach((p,i)=>{if(Number.isInteger(p.month))by[p.month].push({p,i});else none++;});
   const busiest=by.map((l,m)=>[m,l.length]).sort((a,b)=>b[1]-a[1])[0];
-  const quiet=by.slice(0,NOW+1).filter(l=>!l.length).length;
-  $('yearNote').innerHTML=busiest[1]>1?`Busiest month: <b>${MONL[busiest[0]]}</b>, with ${busiest[1]} picks.`:`${picks.length-none} picks placed across the year${quiet?`, ${quiet} quiet ${quiet===1?'month':'months'} so far`:''}.${none?` ${none} without a month.`:''} Months for the example picks are guesses.`;
-  $('tl').innerHTML=by.map((l,m)=>`<div class="${m>NOW?'later':''}"><div class="mo"><b>${MON[m]}</b><span>${m>NOW?'to come':(l.length||'')}</span></div>${l.map(({p,i})=>`<a class="tile${p.who===me?' mine':''}" href="#p${i}">${cover(p)}${esc(p.title)}</a>`).join('')}</div>`).join('');
+  $('yearNote').innerHTML=`${picks.length-none} of the ${picks.length} came with a month. Busiest: <b>${MONL[busiest[0]]}</b>, with ${busiest[1]}. The rest are on the wall.`;
+  $('tl').innerHTML=by.map((l,m)=>`<div><div class="mo"><b>${MON[m]}</b><span>${l.length||''}</span></div>${l.map(({p,i})=>`<a class="tile" href="#p${i}" title="${esc(p.title)}">${cover(p)}<span>${esc(p.title)}</span></a>`).join('')}</div>`).join('');
 }
 
-/* wall */
+/* the wall */
 function renderFigs(){
   const m=countBy(picks,p=>p.medium).slice(0,3);
-  const cells=[[picks.length,picks.length===1?'work':'works'],...m.map(([k,v])=>[v,medLabel(k,v)]),[people(),people()===1?'person':'people']];
+  const cells=[[picks.length,'things'],...m.map(([k,v])=>[v,medLabel(k,v)]),[FORMS,'forms']];
   $('figs').innerHTML=cells.map(([n,l])=>`<div><b>${n}</b><span>${esc(l)}</span></div>`).join('');
 }
 function renderFilters(){
   const opts=[['All',picks.length],...countBy(picks,p=>p.medium)];
   if(!opts.some(o=>o[0]===filter))filter='All';
-  $('filters').innerHTML=opts.map(([k,v])=>`<button type="button" class="chip" data-f="${esc(k)}" aria-pressed="${k===filter}">${esc(k)}<sup>${v}</sup></button>`).join('');
+  $('filters').innerHTML=opts.map(([k,v])=>`<button type="button" class="chip" data-f="${esc(k)}" aria-pressed="${k===filter}">${esc(k==='All'?'All':cap(plural[k]))}<sup>${v}</sup></button>`).join('');
 }
+const factsHTML=p=>p.facts?`<ul class="facts">${p.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:'';
 function renderList(){
   const rows=picks.map((p,i)=>({p,i})).filter(o=>filter==='All'||o.p.medium===filter);
-  if(!rows.length){$('list').innerHTML='<p class="empty">Nothing here yet.</p>';return;}
+  if(!rows.length){$('list').innerHTML='<p class="empty">Nothing here.</p>';return;}
   if(view==='shelf'){$('list').innerHTML=renderShop(rows);return;}
   if(view==='crate'){
     $('list').innerHTML=`<div class="crate">${rows.map(({p,i})=>`
-      <a class="ct${p.who===me?' mine':''}" href="#p${i}" data-open="${i}">
-        <div class="frame">${cover(p)}<div class="over"><p>${esc(p.words)}</p><span>${esc(p.who)}</span></div></div>
-        <div class="cap"><span>${cat(i)}</span>${p.fake?FAKE:`<span>${esc(p.medium)}</span>`}</div>
+      <a class="ct" href="#p${i}" data-open="${i}">
+        <div class="frame">${cover(p)}<div class="over"><p>${esc(p.words||p.note)}</p><span>${esc(feels(p).join(' · '))}</span></div></div>
+        <div class="cap"><span>${cat(i)}</span><span>${esc(kind[p.medium])}</span></div>
         <h3 class="w">${esc(p.title)}</h3>
       </a>`).join('')}</div>`;
     return;
   }
   $('list').innerHTML=rows.map(({p,i})=>`
-    <article class="row${i===lastNew?' new':''}" id="p${i}">
-      <div>${cover(p)}<div class="cat"><b>${cat(i)}</b><span>${esc(p.medium)}</span>${p.who===me?'<span class="yours">Yours</span>':''}${p.fake?FAKE:''}</div></div>
-      <div><h3 class="ti w">${esc(p.title)}</h3><div class="by">${esc([p.by,p.year].filter(Boolean).join(', '))}</div></div>
-      <div><p class="words">${esc(p.words)}</p>
-        <div class="meta"><span>Chosen by <i>${esc(p.who)}</i></span>${Number.isInteger(p.month)?`<span>Found them in <i>${MONL[p.month]}</i></span>`:''}${p.made?.length?`<span>Made them <i>${esc(p.made.join(', '))}</i></span>`:''}${p.pass?`<span>Pass it to <i>${esc(p.pass)}</i></span>`:''}${find(p)}</div>
+    <article class="row" id="p${i}">
+      <div>${cover(p)}<div class="cat"><b>${cat(i)}</b><span>${esc(kind[p.medium])}</span></div></div>
+      <div><h3 class="ti w">${esc(p.title)}</h3><div class="by">${byLine(p)}</div></div>
+      <div>${said(p)}${factsHTML(p)}
+        <div class="meta">${whenOf(p)?`<span><i>${esc(whenOf(p))}</i></span>`:''}${p.again?`<span>Went back <i>${esc(p.again)}</i></span>`:''}<span>Filed under <i>${esc(feels(p).join(', '))}</i></span>${find(p)}${onMap(p)}</div>
       </div>
     </article>`).join('');
 }
-/* shelf view: a small shop. Films stand like a collector's spines, books like a bookshelf,
+/* shelf view: a small shop. Films and TV stand like a collector's spines, books like a bookshelf,
    music as a stack of cassettes, everything else faced out. Hover or tap picks one up. */
 const AISLES=[
-  ['film','Films',p=>p.medium==='Film'],
+  ['film','Films & TV',p=>p.medium==='Film'||p.medium==='TV'],
   ['book','Books',p=>p.medium==='Book'],
-  ['music','Music',p=>p.medium==='Music'],
-  ['other','',p=>!['Film','Book','Music'].includes(p.medium)]];
+  ['music','Albums & songs',p=>p.medium==='Music'],
+  ['other','',p=>!['Film','TV','Book','Music'].includes(p.medium)]];
 const upSel={};
 const trunc=(t,n)=>{t=String(t||'');return t.length>n?t.slice(0,n-1)+'…':t;};
 function spineLook(p,kind){
@@ -1112,15 +1248,15 @@ const shopArt=i=>picks[i].medium==='Music'?cassette(picks[i]):cover(picks[i]);
 function pickCard(i){
   const p=picks[i],tape=p.medium==='Music';
   return `<div class="pk${tape?' tape':''}"><p class="lbl">Picked up</p>${tape?cassette(p):cover(p)}
-    <div><p class="k">${esc(p.medium)} · ${cat(i)}</p><h4>${esc(p.title)}</h4><div class="by">${esc([p.by,p.year].filter(Boolean).join(', '))}</div></div>
-    <p class="words">${esc(p.words)}</p>
-    <div class="meta"><span>Chosen by <i>${esc(p.who)}</i></span>${p.fake?FAKE:''}<a class="find" href="#p${i}">Read it on the wall</a></div></div>`;
+    <div><p class="k">${esc(kind[p.medium])} · ${cat(i)}</p><h4>${esc(p.title)}</h4><div class="by">${byLine(p)}</div></div>
+    ${said(p)}
+    <div class="meta"><a class="find" href="#p${i}">Read it on the wall</a></div></div>`;
 }
 function renderShop(rows){
   const groups=AISLES.map(([k,label,f])=>({k,label,items:rows.filter(o=>f(o.p))})).filter(g=>g.items.length);
   return `<div class="shop">${groups.map(g=>{
     if(!g.items.some(o=>o.i===upSel[g.k]))upSel[g.k]=g.items[0].i;
-    const sel=upSel[g.k],lab=o=>`${esc(o.p.title)}, ${esc(o.p.medium)}, chosen by ${esc(o.p.who)}`;
+    const sel=upSel[g.k],lab=o=>`${esc(o.p.title)}, ${esc(single[o.p.medium])}`;
     let rack;
     if(g.k==='music'){
       const st=[];for(let j=0;j<g.items.length;j+=6)st.push(g.items.slice(j,j+6));
@@ -1128,15 +1264,11 @@ function renderShop(rows){
     }else if(g.k==='other'){
       rack=g.items.map(o=>`<button type="button" class="fo${o.i===sel?' up':''}" data-up="${o.i}" aria-label="${lab(o)}">${cover(o.p)}</button>`).join('');
     }else{
-      rack=g.items.map(o=>{const L=spineLook(o.p,g.k);return `<button type="button" class="sp${g.k==='book'?' bk':''}${o.i===sel?' up':''}" data-up="${o.i}" aria-label="${lab(o)}" style="--w:${L.w}px;--h:${L.h}px;--cw:${Math.round(L.h*2/3)}px;--c:${L.c[0]};--t:${L.c[1]}${L.band?';--bd:var(--sig)':''}"><span class="face">${g.k==='book'?`<span class="bc" aria-hidden="true">${cover(o.p).replace('class="cv"','class="cv drawn"')}</span>`:''}${g.k==='film'?`<span class="n">${String(o.i+1).padStart(3,'0')}</span>`:''}<span class="t">${esc(o.p.title)}</span>${g.k==='book'&&o.p.by?`<span class="a">${esc(o.p.by)}</span>`:''}${g.k==='film'?'<span class="b">PUBLIC</span>':''}</span></button>`;}).join('')
-;
-      // books swing their covers out to the right, so their empty slot sits at the start of the shelf where nothing covers it
-      const ghost=`<a class="sp ghost" href="#add" style="--gh:${g.k==='film'?256:220}px" aria-label="Add yours to this shelf"><span class="face"><span class="t">Yours here</span></span></a>`;
-      rack=g.k==='book'?ghost+rack:rack+ghost;
+      rack=g.items.map(o=>{const L=spineLook(o.p,g.k);return `<button type="button" class="sp${g.k==='book'?' bk':''}${o.i===sel?' up':''}" data-up="${o.i}" aria-label="${lab(o)}" style="--w:${L.w}px;--h:${L.h}px;--cw:${Math.round(L.h*2/3)}px;--c:${L.c[0]};--t:${L.c[1]}${L.band?';--bd:var(--sig)':''}"><span class="face">${g.k==='book'?`<span class="bc" aria-hidden="true">${cover(o.p).replace('class="cv"','class="cv drawn"')}</span>`:''}${g.k==='film'?`<span class="n">${String(o.i+1).padStart(3,'0')}</span>`:''}<span class="t">${esc(o.p.title)}</span>${g.k==='book'&&o.p.by?`<span class="a">${esc(o.p.by)}</span>`:''}${g.k==='film'?'<span class="b">PUBLIC</span>':''}</span></button>`;}).join('');
     }
     if(g.k!=='other')rack+=`<div class="display" aria-hidden="true">${shopArt(sel)}</div>`;
-    const label=g.k==='other'?[...new Set(g.items.map(o=>o.p.medium))].map((m,j)=>{const t=plural[m]||m;return j?t:t[0].toUpperCase()+t.slice(1);}).join(', ').replace(/, ([^,]*)$/,' & $1'):g.label;
-    return `<section class="aisle" data-a="${g.k}"><div class="aisle-h"><h3 class="w">${esc(label)}</h3><span>${g.items.length} ${g.items.length===1?'pick':'picks'}</span></div>
+    const label=g.k==='other'?[...new Set(g.items.map(o=>o.p.medium))].map((m,j)=>{const t=plural[m]||m;return j?t:cap(t);}).join(', ').replace(/, ([^,]*)$/,' and $1'):g.label;
+    return `<section class="aisle" data-a="${g.k}"><div class="aisle-h"><h3 class="w">${esc(label)}</h3><span>${g.items.length} ${g.items.length===1?'thing':'things'}</span></div>
       <div class="bay${g.k==='other'?'':' has-display'}"><div class="rack ${g.k}">${rack}</div><div class="pickup" aria-live="polite">${pickCard(sel)}</div></div></section>`;
   }).join('')}</div>`;
 }
@@ -1153,124 +1285,142 @@ $('list').addEventListener('click',e=>{const b=e.target.closest('[data-up]');if(
 
 function setView(v){view=v;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));renderList();}
 $('viewSw').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v);});
-/* any link to a pick (#pN) opens it in the index if the crate is showing */
+/* any link to a pick (#pN) opens it in the index, whatever view is showing */
+function goPick(i){const id='p'+i;if(view!=='list'||!$(id)){filter='All';renderFilters();setView('list');}$(id)?.scrollIntoView({behavior:smooth(),block:'center'});}
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#p"]');if(!a||!/^#p\d+$/.test(a.getAttribute('href')))return;
-  e.preventDefault();const id=a.getAttribute('href').slice(1);
-  if(view!=='list'||!$(id)){filter='All';renderFilters();setView('list');}
-  $(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+  e.preventDefault();goPick(+a.getAttribute('href').slice(2));
 });
-$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;lastNew=-1;renderFilters();renderList();});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;renderFilters();renderList();});
 
-/* playlist */
+/* the playlist */
 function renderPlaylist(){
-  const seen=new Set(),songs=[];
-  picks.forEach(p=>{if(!p.song)return;const k=(p.song+'|'+p.artist).toLowerCase();if(seen.has(k))return;seen.add(k);songs.push(p);});
-  $('pl').innerHTML=songs.length?`<div class="pl">${songs.map((p,i)=>`<div><span class="n">${String(i+1).padStart(2,'0')}</span><span class="s">${esc(p.song)}${p.artist?` <span>${esc(p.artist)}</span>`:''}</span><span class="c">${esc(p.who)}${p.fake?' (made up)':''} · <a class="find" href="https://open.spotify.com/search/${encodeURIComponent(p.song+' '+(p.artist||''))}" target="_blank" rel="noopener">Spotify</a></span></div>`).join('')}</div>`
-    :`<div class="pl pl-empty"><p>No songs yet. Add one with your picks, even if none of them were music.</p><a class="btn ghost" href="#add">Add a song</a></div>`;
+  $('pl').innerHTML=`<div class="pl">${SONGS.map(([s,a],i)=>`<div><span class="n">${String(i+1).padStart(2,'0')}</span><span class="s">${esc(s)} <span>${esc(a)}</span></span><span class="c"><a class="find" href="https://open.spotify.com/search/${encodeURIComponent(s.replace(/\s*\(.*?\)\s*/g,' ')+' '+a.split(' & ')[0])}" target="_blank" rel="noopener">Spotify</a></span></div>`).join('')}</div>`;
 }
 
 const hooks=[];
-let artCtl={shift(){},recolour(){},onShift:null},soundCtl={playing:false,start(){},stop(){}},introOn=false,storyOpts={};
-function render(){renderYou();renderPick();renderYear();renderFigs();renderFilters();renderList();renderPlaylist();hooks.forEach(f=>f());}
-function goPick(i){const id='p'+i;if(view!=='list'||!$(id)){filter='All';renderFilters();setView('list');}$(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});}
+let artCtl={shift(){},recolour(){},pulse(){},build(){},onShift:null},soundCtl={playing:false,start(){},stop(){},prime(){},blip(){},chord(){}},introOn=false;
+function render(){renderPick();renderYear();renderFigs();renderFilters();renderList();renderPlaylist();hooks.forEach(f=>f());}
+$('heroNote').innerHTML=`${FORMS} forms, ${picks.length} things, no names.<br>Where nobody said how something felt, we read between the lines.`;
 
-/* form */
-$('f-medium').innerHTML=MEDIA.map(m=>`<option>${m}</option>`).join('');
-$('f-month').innerHTML='<option value="">Sometime this year</option>'+MONL.slice(0,NOW+1).map((m,i)=>`<option value="${i}">${m}</option>`).join('');
-$('made').innerHTML=MADE.map(m=>`<button type="button" data-m="${m}" aria-pressed="false">${m}</button>`).join('');
-$('made').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');});
-$('f-anon').addEventListener('change',e=>{$('f-name').disabled=e.target.checked;});
-$('form').addEventListener('submit',e=>{
-  e.preventDefault();
-  const v=id=>$(id).value.trim();
-  const title=v('f-title'),words=v('f-words'),anon=$('f-anon').checked,name=v('f-name');
-  if(!title){$('err').textContent='Add a title first.';$('f-title').focus();return;}
-  if(!words){$('err').textContent='Add a line on what it did to you. That is the whole point.';$('f-words').focus();return;}
-  if(!anon&&!name){$('err').textContent='Add your name, or tick "Post without my name".';$('f-name').focus();return;}
-  if(!anon&&picks.filter(p=>p.who===name).length>=6){$('err').textContent='Six picks each, so there is room for everyone.';return;}
-  const made=[...$('made').querySelectorAll('[aria-pressed=true]')].map(b=>b.dataset.m);
-  const file=$('f-photo').files[0];
-  const img=file&&file.type.startsWith('image/')?URL.createObjectURL(file):'';
-  const mo=$('f-month').value;
-  picks.push({title,medium:$('f-medium').value,by:v('f-by'),year:v('f-year').replace(/\D/g,''),month:mo===''?null:+mo,words,made,who:anon?'Anonymous':name,pass:v('f-pass'),img,song:v('f-song'),artist:v('f-artist')});
-  lastNew=picks.length-1;filter='All';view='list';document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='list'));
-  if(!anon&&!me){me=name;store.set(me);}
-  $('form').reset();$('f-name').disabled=false;if(me)$('f-name').value=me;
-  $('made').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));
-  $('err').textContent='Added as '+cat(lastNew)+'.';
-  render();
-  $('p'+lastNew)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
-});
-
-/* stories */
-let slides=[],at=0,timer=null,mode='all',revealed=false;
-function buildStory(list,who){
-  const s=[],n=list.length,you=!!who;
-  if(!n)return[`<p class="k">${you?esc(who):'PUBLIC'}</p><p class="mid">Nothing here yet.</p>`];
-  const m=countBy(list,p=>p.medium),ppl=new Set(list.map(p=>p.who)).size;
-  s.push(you?`<p class="k">${esc(who)}, this year you chose</p><p class="big">${n}</p><p class="mid">${n===1?'thing':'things'} that stayed with you.</p>`
-    :`<p class="k">This year, ${ppl===1?'one person':ppl+' people'} at PUBLIC chose</p><p class="big">${n}</p><p class="mid">${n===1?'thing':'things'} that stayed with them.</p>`);
-  s.push(`<p class="k">Mostly</p><p class="mid">${m.map(([k,v])=>`${v} ${medLabel(k,v)}`).join(', ')}.</p>`);
-  const ce=countBy(list.flatMap(p=>(p.made||[]).map(x=>({x}))),o=>o.x);
-  if(ce.length){const max=ce[0][1];s.push(`<p class="k">Above all, ${you?'they made you':'it made us'}</p><p class="mid">${esc(ce[0][0])}.</p><div class="tally">${ce.map(([k,v],i)=>`<div><span>${esc(k)}</span><s class="${i===0?'top':''}" style="width:${v/max*100}%"></s><em>${v}</em></div>`).join('')}</div>`);}
-  const mo=countBy(list.filter(p=>Number.isInteger(p.month)),p=>p.month)[0];
-  if(mo&&mo[1]>1)s.push(`<p class="k">${you?'Your':'The'} biggest month</p><p class="big">${MON[mo[0]]}</p><p class="who">${mo[1]} picks found ${you?'you':'us'} in ${MONL[mo[0]]}.</p>`);
-  const yrs=list.filter(p=>/^\d{4}$/.test(p.year)).sort((a,b)=>a.year-b.year);
-  if(yrs.length>1)s.push(`<div class="scv">${cover(yrs[0])}</div><p class="k">${you?'Your oldest':'Oldest'} pick</p><p class="mid">${esc(yrs[0].title)}</p><p class="big">${yrs[0].year}</p>`);
-  if(!you){const t=countBy(list,p=>p.title.toLowerCase())[0];
-    s.push(t&&t[1]>1?`<p class="k">Most chosen</p><p class="mid">${esc(list.find(p=>p.title.toLowerCase()===t[0]).title)}</p><p class="who">Picked by ${t[1]} people, separately.</p>`:`<p class="k">Overlap</p><p class="mid">No two people picked the same thing. Yet.</p>`);}
-  [...list].sort((a,b)=>b.words.length-a.words.length).slice(0,2).forEach(p=>s.push(`<div class="scv">${cover(p)}</div><p class="k">${esc(p.title)}</p><p class="q">“${esc(p.words)}”</p>${you?'':`<p class="who">${esc(p.who)}</p>`}`));
-  const short=[...list].sort((a,b)=>a.words.length-b.words.length)[0];
-  if(short.words.length<40)s.push(`<p class="k">Shortest review of the year</p><p class="mid">“${esc(short.words)}”</p><p class="who">${you?'You':esc(short.who)} on ${esc(short.title)}</p>`);
-  s.push(you?`<p class="k">That's your 2026</p><p class="mid">Thank you for adding yours.</p>`:storyOpts.intro?`<p class="k">That was everyone's 2026</p><p class="mid">Thank you.</p><p class="who">Tap to carry on.</p>`:`<p class="k">Your turn</p><p class="mid">What stayed with you?</p><button type="button" class="cta" data-go="add">Add yours</button>`);
-  return s;
-}
-function buildGuess(){
-  const list=picks.map((p,i)=>({p,i})).filter(o=>o.p.who!=='Anonymous');
-  const r=rng(Date.now()%100000+7);
-  for(let k=list.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[list[k],list[j]]=[list[j],list[k]];}
-  const ppl=new Set(list.map(o=>o.p.who)).size;
-  const s=[`<p class="k">The reveal game</p><p class="mid">Who picked this?</p><p class="who">${list.length} picks from ${ppl} ${ppl===1?'person':'people'}. Read it out, let the room guess, then reveal.</p>`];
-  list.forEach(({p})=>s.push({p,html:`<div class="scv">${cover(p)}</div><p class="k">${esc(p.title)}${p.by?' · '+esc(p.by):''}</p><p class="q">“${esc(p.words)}”</p>`}));
-  s.push(`<p class="k">That's everyone</p><p class="mid">Thank you for playing.</p>`);
+/* the story: opens with a blaze of everyone's words, then plays the year back */
+const soundPref={get(){try{return localStorage.getItem('pw26-sound')!=='off';}catch(e){return true;}},set(v){try{localStorage.setItem('pw26-sound',v?'on':'off');}catch(e){}}};
+let slides=[],at=0,timer=null,storyOpts={},blazing=false,blazeEnd=null,blazeStop=null,startedSound=false;
+const LONDON=[51.5074,-0.1278];
+const km=(a,b)=>{const R=Math.PI/180,d=Math.sin((b[0]-a[0])*R/2)**2+Math.cos(a[0]*R)*Math.cos(b[0]*R)*Math.sin((b[1]-a[1])*R/2)**2;return 2*6371*Math.asin(Math.sqrt(d));};
+function buildStory(){
+  const s=[],n=picks.length,scv=p=>`<div class="scv">${cover(p)}</div>`;
+  s.push(`<p class="k">This year, ${FORMS} forms came back with</p><p class="big">${n}</p><p class="mid">things that stayed with us.</p>`);
+  const m=countBy(picks,p=>p.medium),top=m.slice(0,4),rest=m.slice(4);
+  const and=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0];
+  s.push(`<p class="k">Mostly</p><p class="mid">${and(top.map(([k,v])=>`${v} ${medLabel(k,v)}`))}.</p>${rest.length?`<p class="who">Plus ${and(rest.map(([k,v])=>`${v===1?'a':v} ${medLabel(k,v)}`))}.</p>`:''}`);
+  const ce=countBy(picks,p=>p.made||[]);
+  if(ce.length){const max=ce[0][1];s.push(`<p class="k">Reading between the lines, above all it made us</p><p class="mid">${esc(FL[ce[0][0]][2])}.</p><div class="tally">${ce.slice(0,6).map(([k,v],i)=>`<div><span>${esc(FL[k][2])}</span><s class="${i===0?'top':''}" style="width:${v/max*100}%"></s><em>${v}</em></div>`).join('')}</div>`);}
+  const twice=countBy(picks,p=>p.title).filter(([,v])=>v>1).map(([t])=>t);
+  if(twice.length){
+    s.push(`<p class="k">${cap(num(twice.length))} things were picked twice, by different people</p><ul class="again">${twice.map(t=>{const p=picks.find(x=>x.title===t);return `<li><b>${esc(t)}</b><span>${esc(single[p.medium])}</span></li>`;}).join('')}</ul>`);
+    const t=twice.includes('The Invite')?'The Invite':twice[0],pr=picks.filter(p=>p.title===t&&p.words);
+    if(pr.length>1)s.push(`${scv(pr[0])}<p class="k">Same ${esc(single[pr[0].medium])}, two people</p><p class="mid">${esc(t)}</p><div class="pair">${pr.slice(0,2).map(p=>`<div><p class="q">“${esc(firstLine(p.words))}”</p></div>`).join('')}</div>`);
+  }
+  const ag=picks.filter(p=>p.again);
+  if(ag.length)s.push(`<p class="k">Things we kept going back to</p><ul class="again">${ag.map(p=>`<li><b>${esc(p.title)}</b><span>${esc(p.again.replace(/:.*$/,''))}</span></li>`).join('')}</ul>`);
+  const mo=countBy(picks.filter(p=>Number.isInteger(p.month)),p=>p.month)[0];
+  if(mo&&mo[1]>1)s.push(`<p class="k">The busiest month</p><p class="big">${MONL[mo[0]]}</p><p class="who">${cap(num(mo[1]))} things found us in ${MONL[mo[0]]}.</p>`);
+  const old=picks.find(p=>p.age),yrs=picks.filter(p=>/^\d{4}$/.test(p.year)).sort((a,b)=>a.year-b.year),ob=yrs.find(p=>p.medium==='Book')||yrs[0];
+  if(old)s.push(`${scv(old)}<p class="k">The oldest thing anyone picked</p><p class="mid">${esc(old.title)}</p><p class="big">${esc(old.age)}</p><p class="who">Give or take. ${ob?`The oldest ${single[ob.medium]}: ${esc(ob.title)}, ${ob.year}.`:''}</p>`);
+  else if(yrs.length>1)s.push(`${scv(yrs[0])}<p class="k">Oldest pick</p><p class="mid">${esc(yrs[0].title)}</p><p class="big">${yrs[0].year}</p>`);
+  const trips=picks.filter(p=>p.place&&PLACES[p.place].trip);
+  if(trips.length){const far=trips.map(p=>({p,d:km(LONDON,[PLACES[p.place].lat,PLACES[p.place].lon])})).sort((a,b)=>b.d-a.d)[0],names=[...new Set(trips.map(p=>PLACES[p.place].name))];
+    s.push(`<p class="k">We went as far as</p><p class="big">${esc(PLACES[far.p.place].name)}</p><p class="who">${Math.round(far.d/10)*10>999?(Math.round(far.d/10)*10).toLocaleString('en-GB'):Math.round(far.d)} km from London. ${cap(num(names.length))} places in all: ${esc(and(names))}.</p>`);}
+  ['Tiffany Day at Electric Brixton','Norwegian Wood'].map(t=>picks.find(p=>p.title===t)).filter(Boolean).forEach(p=>s.push(`${scv(p)}<p class="k">${esc(p.title)}</p><p class="q">“${esc(p.words)}”</p>`));
+  const short=picks.filter(p=>p.words).sort((a,b)=>a.words.length-b.words.length)[0];
+  if(short)s.push(`<p class="k">Shortest review of the year</p><p class="${short.words.length<12?'big':'mid'}">“${esc(short.words)}”</p><p class="who">on ${esc(short.title)}</p>`);
+  s.push(`<p class="k">And the soundtrack</p><p class="big">${SONGS.length}</p><p class="mid">songs, from Nina Simone to Charli XCX.</p>`);
+  const last=picks.find(p=>p.title==='Some Kind of Heaven');
+  if(last)s.push(`<p class="k">The last word</p><p class="big">“${esc(last.words)}”</p><p class="who">on ${esc(last.title)}</p>`);
+  s.push(storyOpts.intro?`<p class="k">That was everyone's 2026</p><p class="mid">Thank you for sharing yours.</p><p class="who">Tap to carry on.</p>`
+    :`<p class="k">That was everyone's 2026</p><p class="mid">Thank you for sharing yours.</p><div class="acts"><button type="button" class="cta" data-go="wall">Explore the wall</button><button type="button" class="cta ghost" data-go="map">See the map</button></div>`);
   return s;
 }
 function show(i){
-  at=Math.max(0,Math.min(slides.length-1,i));revealed=false;
-  const sl=slides[at];
-  $('slide').innerHTML=typeof sl==='string'?sl:sl.html+`<button type="button" class="reveal" data-reveal>Tap to reveal who picked it</button>`;
-  $('bars').className='bars'+(mode==='guess'?' manual':'');
+  at=Math.max(0,Math.min(slides.length-1,i));
+  $('slide').innerHTML=slides[at];
   $('bars').innerHTML=slides.map((_,k)=>`<i class="${k<at?'done':''}"><b></b></i>`).join('');
   const now=$('bars').children[at];
-  requestAnimationFrame(()=>requestAnimationFrame(()=>now.classList.add('now')));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>now&&now.classList.add('now')));
   clearTimeout(timer);
-  if(mode!=='guess'&&at<slides.length-1)timer=setTimeout(()=>show(at+1),6000);
+  if(at<slides.length-1)timer=setTimeout(()=>show(at+1),6000);
 }
-function reveal(){const sl=slides[at];if(typeof sl==='string'||revealed)return false;revealed=true;$('slide').querySelector('[data-reveal]').outerHTML=`<p class="named">${esc(sl.p.who)}</p>${sl.p.fake?'<p class="who">(a made-up example)</p>':''}`;return true;}
-function advance(){if(mode==='guess'&&reveal())return;if(at>=slides.length-1&&storyOpts.onEnd){closeStory();return;}show(at+1);}
-function openStory(m,opts={}){
-  mode=m;storyOpts=opts;
-  slides=m==='guess'?buildGuess():buildStory(m==='mine'?picks.filter(p=>p.who===me):picks,m==='mine'?me:null);
-  $('stitle').textContent=m==='guess'?'Who picked this?':m==='mine'?'Your 2026':'PUBLIC Wrapped 2026';
-  $('story').classList.add('on');$('story').classList.toggle('over',!!opts.intro);document.body.style.overflow='hidden';show(0);$('closeStory').focus();
+function advance(){if(blazing){blazeEnd&&blazeEnd();return;}if(at>=slides.length-1){if(storyOpts.onEnd)closeStory();return;}show(at+1);}
+function paintSnd(){const on=soundCtl.playing||(blazing&&soundPref.get());$('sndT').textContent=on?'Sound on':'Sound off';$('sndT').setAttribute('aria-pressed',on);}
+/* the blaze: lines from the answers fly onto the screen, each one quicker than the last, each with its own note */
+function blaze(done){
+  const story=$('story'),layer=document.createElement('div');
+  layer.className='blaze';layer.setAttribute('aria-hidden','true');story.appendChild(layer);
+  story.classList.add('blazing');blazing=true;paintSnd();
+  const items=BLAZE.map(([t,q])=>({q,p:picks.find(p=>p.title===t)})).filter(o=>o.p);
+  const n=items.length,ts=[];
+  let k=0,d=1500;
+  const clean=()=>{ts.forEach(clearTimeout);blazing=false;blazeEnd=null;blazeStop=null;story.classList.remove('blazing');};
+  blazeStop=()=>{clean();layer.remove();};
+  blazeEnd=()=>{clean();layer.classList.add('out');setTimeout(()=>layer.remove(),600);if(soundPref.get())soundCtl.chord();done();};
+  layer.addEventListener('click',()=>blazeEnd&&blazeEnd());
+  (function step(){
+    if(!blazing)return;
+    if(k>=n){ts.push(setTimeout(()=>blazeEnd&&blazeEnd(),200));return;}
+    const it=items[k],last=k===n-1,early=k<4,vw=innerWidth,vh=innerHeight;
+    const el=document.createElement('p');el.className='bq'+(last?' last':'');
+    el.style.fontSize=(last?Math.min(104,Math.max(40,vw*.08)):early?Math.min(64,Math.max(30,vw*.05)):Math.round(18+Math.random()*Math.min(46,vw*.045)))+'px';
+    if(!early&&!last&&k%3===2)el.classList.add('hue');
+    el.innerHTML=esc(it.q)+(early||last?`<small>${esc(it.p.title)}</small>`:'');
+    layer.appendChild(el);
+    const w=el.offsetWidth,h=el.offsetHeight,mx=Math.max(16,vw*.05),top=70,bot=40;
+    el.style.left=(last?(vw-w)/2:mx+Math.random()*Math.max(0,vw-w-2*mx))+'px';
+    el.style.top=(last?(vh-h)/2:top+Math.random()*Math.max(0,vh-h-top-bot))+'px';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));
+    if(!last)ts.push(setTimeout(()=>{el.classList.add('off');ts.push(setTimeout(()=>el.remove(),900));},Math.max(early?d*.92:d*1.8,260)));
+    if(soundPref.get())soundCtl.blip(k,n,d);
+    const wait=last?1500:d;k++;d=Math.max(70,d*.82);ts.push(setTimeout(step,wait));
+  })();
 }
-function closeStory(){clearTimeout(timer);const was=$('story').classList.contains('on');$('story').classList.remove('on','over');document.body.style.overflow=introOn?'hidden':'';const f=storyOpts.onEnd;storyOpts={};if(was&&f)f();}
-$('playAll').addEventListener('click',()=>openStory('all'));
-$('playGuess').addEventListener('click',()=>openStory('guess'));
+function openStory(opts={}){
+  storyOpts=opts;slides=buildStory();
+  $('story').classList.add('on');$('story').classList.toggle('over',!!opts.intro);document.body.style.overflow='hidden';
+  $('slide').innerHTML='';$('bars').innerHTML='';
+  if(soundPref.get())soundCtl.prime();
+  $('story').focus({preventScroll:true});
+  const begin=()=>{if(!$('story').classList.contains('on'))return;if(soundPref.get()&&!soundCtl.playing){soundCtl.start();startedSound=true;}paintSnd();show(0);};
+  if(reduceQ.matches||opts.blaze===false)begin();else blaze(begin);
+}
+function closeStory(){
+  blazeStop&&blazeStop();clearTimeout(timer);const was=$('story').classList.contains('on');
+  $('story').classList.remove('on','over','blazing');
+  if(startedSound&&!storyOpts.intro&&soundCtl.playing)soundCtl.stop();
+  startedSound=false;
+  document.body.style.overflow=introOn?'hidden':'';
+  const f=storyOpts.onEnd;storyOpts={};if(was&&f)f();
+}
+$('playAll').addEventListener('click',()=>openStory());
+$('playAgain').addEventListener('click',()=>openStory());
 $('closeStory').addEventListener('click',closeStory);
+$('sndT').addEventListener('click',e=>{
+  e.stopPropagation();
+  if(soundCtl.playing||(blazing&&soundPref.get())){soundPref.set(false);soundCtl.stop();}
+  else{soundPref.set(true);soundCtl.prime();if(!blazing){soundCtl.start();startedSound=true;}}
+  paintSnd();
+});
 $('slide').addEventListener('click',e=>{
-  if(e.target.closest('[data-go]')){closeStory();jumpTo('add');$('f-title').focus({preventScroll:true});return;}
+  const g=e.target.closest('[data-go]');
+  if(g){closeStory();jumpTo(g.dataset.go);return;}
   advance();
 });
 $('next').addEventListener('click',advance);
-$('prev').addEventListener('click',()=>show(at-1));
+$('prev').addEventListener('click',()=>{if(!blazing)show(at-1);});
 document.addEventListener('keydown',e=>{
-  if($('whoM').classList.contains('on')&&e.key==='Escape'){$('whoM').classList.remove('on');return;}
   if(!$('story').classList.contains('on'))return;
   if(e.key==='Escape')closeStory();
   if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();advance();}
-  if(e.key==='ArrowLeft')show(at-1);
+  if(e.key==='ArrowLeft'&&!blazing)show(at-1);
 });
 
 /* light / dark switch: follows the system until someone chooses */
@@ -1286,7 +1436,6 @@ document.querySelector('.theme').addEventListener('click',e=>{
 dq.addEventListener?.('change',paint);paint();
 }
 
-
 /* accent colour switch */
 {
 const root=document.documentElement,acc=$('accent');
@@ -1301,14 +1450,187 @@ document.addEventListener('click',e=>{if(!acc.contains(e.target))open(false);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&acc.classList.contains('open')){open(false);$('acBtn').focus();}});
 paint();
 }
+
+/* the map: where it took us. Land as a field of dots from Natural Earth (public domain), the Thames placed by hand */
+{
+const GEO={"eu":["d_B_nDpA?OKGQm@@EC","rjBanDTUMOYFEH?D","reB}nDVVVBZ[Re@KGw@Co@_@g@C?Hj@\\","`vAqoDt@NXT^GYEYQm@aBUGKJ?R","~mBqqDRPZw@MOYAKJCL","duAstDs@OMSGFJd@l@RLJNC","rjBykEBGIKYHYCo@N\\Tb@A","|N}sHPC@CYG","hXelI~@b@HIH?NOBYs@E]V","va@yrIHRj@DT\\NFf@GKLd@DETIFYr@Ad@BBSv@C^Zd@Hf@XZTJ[Pn@Jj@CTHLQFNhBLRTh@Fj@VPBZOV?KFAJ@HJD`ALLJ`BN^Ev@JRAYWe@OvBNIK_A_@]I`BR\\GR@FM]Sw@UGG~AAEOm@Me@Fa@ALG@QJCw@]iDYh@Ob@Xj@@`@Eh@L\\@oAi@YWLI_@]u@ISKh@GhA@TQh@@HCQIz@CGMLMoAId@KAM_AM?O`@A^DI[?QL@HUTDEScBIo@@a@P]O{AHNU]Qo@MSY`ADz@MIIa@I_@UDMCKKGKQu@Iq@@@KQASPAHLLGDLHc@OH[AKk@ILKKAeAXh@RHHGDO@MEOS_BKcABQNITWT]RAJ`@N?F[E_@@IFKV@JPMRGA`@","d_AkpIQGc@BG@ATTO","x[{pIb@AQ]QISUYAGVLP","t`@szIMQYBOV?Vj@E","df@}zIDUd@NEUQKK@c@MMl@DFj@H","vd@y{IDO_@OJCEKi@Mn@|@","be@aaJ]Te@HB\\hBHBEECUCIY`@K?I","`h@caJOAFFZH","fm@ccJRDFCCGMA","ff@mcJCHHDVMUE","hl@adJX?FSA][@","bh@mfJFIo@GCMI?[NEv@s@Hc@AEFn@`@NBBAD]v@?VYn@ENOIK","nm@kgJm@CWHPRZ?f@M","hk@sjJOIWH_@AJQIGcBc@IL@LX`@j@R]@BJr@TVNH?TNVKk@Uf@OMIRI","~QsnJSCG@FP","bSunJKDVBPKBMW@","fPooJLL^Ib@BHCBKPDBIGU]A[JHL","zQqqJBGKCa@TQB@DPDDC@M","jj@e`Kg@JK^h@Y","lh@maK@JD?`@MHKm@F","dk@}bKd@BVCFMe@A","lh@}cKBZVGL@WX@Fv@[^e@i@G","|g@wdK[RFLPC","nxAoyK\\T{@Mo@B[PWCIDHVXH_@N@DRHa@HCFPNf@DCDBRf@VPBn@C?JPFIJ@FVP|A\\n@?pBVl@LrBp@hF\\TLGHLJXD`@EEJtAJvBEhBSrACx@YCKUCHGn@LNE?C\\Ar@QBCMCJAz@NnFDPe@GKe@PyAOg@Ue@a@i@Ed@Cz@PR?]ORC@GKMgAUNCr@Pl@B`@QOSj@MnDC|ANTGPOAGQCqBE]IQD_AOe@BmCCQKCOr@J|AMg@QoAUMI`@Gz@@NIp@G`@BPEfE`@pBUYOQAmAL\\O@MPMCCc@@{@P_AMpAEXMQGk@@r@[GI}@H`@Q]M]@o@NEDANg@?SKK@IH@TMGU?CQBMdB[QGkAC`@EFGtA?m@S{A@s@Vg@HeA`@i@JABVFi@LL^NFf@Ce@NGDBBQ@LTg@HS\\e@{@[MWCYNS@Q]@m@AOMKOAc@HkAp@_@DKGDa@OSkBSYFq@`@c@N[^GSj@s@CMmABgAb@oAo@}@NeAOKOTa@IEo@Gs@@w@\\AL_@J{@EkAWs@?|@Rf@b@i@JUCQFEJBJZZwAE","yGupFCSMJQ@?D","aIisFCHb@VFJd@GYc@i@G","ss@qrFJMAOUH","}RcxFHLSDSEUDAJh@|@b@Pt@QHWHELCXNXQ?GiB{@s@KG@DF","}YoxFDPpAYDCAOi@A_@F","ss@atFBu@IO?_@CEMBAUJKNC?WKQ?_@JKJ]^]@WG[[Ji@?q@Sc@_@UEIICIICIJc@H_@ZLNYTW~@^l@Mp@PdCJb@LDl@OTBPGFf@HNPHN?\\CHE","cs@{_GPTFAKSIC","ku@cfGTKBKSKFKJC[e@SKo@IQM]FECAm@EOK?GFC`@B\\MTElA^l@Dp@b@x@z@YNMOU`@KGUBKV??EOO","q_AgjGf@BBGCEm@AGGEF@T","pGi~GBOUHSRFN","pKkrHF@d@ACQg@F","vHu{Hq@Sq@NZPT@","uWkbIWPVBXKP@DI","}\\gjINGEI]Q?T","w]wkIUMO?","m_@ulIm@G_@Ap@H","ib@emIm@?I@f@B","ue@gmID?a@E","oh@{mIWIG?LH","rK{dJL^`@n@`Az@b@Nv@Dr@PsAGo@NBLRHh@@f@Tb@HtAKc@LoBLi@Oo@?yAXcB`Am@jBe@`AoBf@{@j@y@^XRaApAd@Ef@SlABiADsAj@[XOb@HNp@`@m@RSCc@[cB@_ALw@ZKLEh@^dAb@XPDPAIXPFl@Ah@N]FEFFN|ARUCMBQNg@DiB?Bb@dAXPVd@?NF`BXnAKtBJ|B[QNt@PtA@MPND|@GNFdAUj@AnAPPNPl@RNT@pA_@hBRv@XTVTBPKTEd@JFOQMm@IaAq@WE}@q@Kg@k@IU_@eAGkCBSG_@_@yAaA|@^n@F|@\\t@C`Ac@dAB]Qd@CTKh@?z@Tj@OHEDWJCa@WmCg@m@Ya@i@LCDIGQNWCSr@B~@PGOo@WYY{A_@_@?k@GUAk@PLYSG]Xa@A^G^_@AOY[RG?[YIIc@BGz@H\\Sp@o@BQWi@g@[m@GdB?pA`@`@?VMt@Pz@QLNBNl@a@DYICKBQ_@y@eAHS^SCa@GKq@Ar@UGUXX^FBFPBDFBUEMk@_@jAh@FHIZBJ`@jAPJVEQs@a@c@TAAo@IOCW]s@KICKW[zAl@j@ELIDO^CQI_@C]MXIWK][EYRSXIDKKKc@IRCJMI[OSs@?KEYDp@e@KMASaACNWC[QKa@@SJk@KKJiF[i@BJT?TRPzCfAFTa@Dj@ZHRs@C}AUgAF_EEWBQLQV","qt@euICFFB\\CMI","w~@ovIi@JQFNBNC","ys@awIL\\q@@DBp@BJNA[S]","c|@ewIk@NKRRB^G","m}@wwIXg@?_@uAQk@HYIc@x@FHELDL\\Nd@?d@G","fOqqJe@AZLT?","`H}xJVE_@SUAAZIAOJUC\\tARXJEOg@FO^BBITAHE@Ca@AYG","y^}wJ?VPAJM@[EGE?","pEazJAVDDPSMWO?CD@D","vDkzJ?U[?HX","e]k}JQCIH@J^@","wo@ikKu@KMF?JFDh@A","yr@amK}AUILbAJ","{bAqqEZIC]c@?UNLP","udAexEUMCB?H^L","uxA{_FSBWTFDP?PI","cxAo`FKFLDLI","uiAgeFOBCJTC","yxAafFl@Yl@?TGvAi@d@Yp@Qv@CTOP]Um@UKOM_@\\]IAISKY?mAd@UBs@Ko@Bk@Ew@WaABkA[YBnA`BX~@CVURJDWT?F?Hb@`@?\\j@ET@j@MJC","quAo}FCGQBLF","afBqmGLEEMmAFIFRF","o_BkqG`@USF","}{AasG_Ap@ABJA","i~AerGXKJMa@R","g~AetGNFp@c@`@i@","szA_wGEIK?UZ","myAaxGAdAJITm@EWHYGAEAEZ","azAuyGa@^MPVBNMRAJG@COI","kxEeqDCi@c@wC@Mn@v@TdB`@nABp@FTpB?l@s@bA}@VqAr@}@\\m@Lw@Pa@PFCNXj@GRg@h@KlAWZWl@{@dAq@h@r~G?sBYwAc@WMeAaAuBeAy@_AeAuAc@{@Io@DSV]PGBOIYCqBYy@aAkAK]GaAqAeAaAaAi@WsCu@cCaA[_@qAaCuAiE{@Gk@SWDJF?VQX[Zu@d@i@L{@H_CWSHg@Bc@Eo@a@CRUb@yDFo@QaAc@q@k@a@QaBe@o@F[ASMS_@_@ScCw@y@OwEQq@@kAc@mBCs@ScE?iBp@wA]aAKe@OOU_@GQPeAN}@IDWk@Dc@Jc@VWBk@IyAEo@K_Ae@mB]]DJRILKG@Mi@?UF@b@[`@FNWHUKIQg@Ic@YSAOf@^X`@p@^LVRDJCl@OZSPQDk@ZGx@ORtAnB\\XbAf@ZZ@\\Uh@]V[Ls@EAb@c@CKSYLKd@UJABLF[FKAs@R]D}Al@}AJiBWs@R{@D_ANeAf@eCVQNQ\\?d@[|@i@l@qA`@cCHqBX_B\\WNo@L_BfAu@Xe@B_@C{@WWO{@}@[w@Hk@Zs@Ds@Gc@]k@q@i@q@]wAg@iACg@[i@DeAAsDz@G`@BVc@VeBHaA\\mBAg@F]Rg@dA]BeBUoD\\_BPy@`@y@B[PkBHoBj@gAScB{@WGa@@c@g@gBUFH~@R[B{@KIYEAwAZQ?w@Oq@f@L?b@[@LTVo@LQXUEMOLQUDw@d@iBSKPe@Iy@?m@Iw@W{@y@g@}@uAkF[}@QUu@iBGk@]e@c@UPoAIu@Fg@Z]Ow@W]\\}@MS}@q@@]XSlAd@FLNH\\DhCq@nAj@dAz@r@VvCNZJp@K^OfAeAzCy@tBILLBt@Tr@JD^MjB\\|A_@NORy@LELHNA`AWb@ATVPFPB@GOOx@@ZJV?NEAGkBOm@g@pD@PF@SIIm@E@QZQ^ILi@NKAE]GC]BSx@OJ?LOXKRHx@YIQO?AMJWAKKCM@OLAZMNEMEAYHo@GGG`@?JELON]]MSUf@MG_@`@a@m@m@@E|CNBIM[@i@EWYEa@c@s@g@u@?UI_@AIN]Jq@AWIVSGES?WBJTE@aAEcABkAAGEr@Ua@SQC_DQ?C`BIn@YLMGa@KGa@AwBNuAI{AVwAESIU_@}Bu@i@[wEy@qGJq@S_@DHLALc@^s@RgAOYDYp@m@^S@[QYAi@NORkCR[N}ALqEc@kAX_AFYCuA]YO[CyAi@y@w@Ke@?OPc@b@eBLOx@QLSj@YjAQtB_AjBuAxBmAjBY`Aw@\\Ff@G\\QLWNKpBc@@G_ASj@O]KeA^IGkAMCUJA?MKOa@]Qg@OIKDANS]}@?pA{@`@CZm@g@Bs@Ou@FJ]eDm@CMP_@b@?PPr@FVAi@Ub@BPL|@P~B@f@\\x@Fr@`@RIX?v@Rr@Ad@HtAn@f@h@b@Js@a@AQJM`@`@h@NAf@_@x@o@p@g@XS@u@Qc@D_@OWAw@LV^J^^FfADd@Sh@?TVf@NLRhAAp@Pd@b@f@V`@Dr@Gf@W_@gAJe@^Qf@?t@_@\\A^DRM}BeA[CmAc@N]^Fl@WnCRxAc@f@CHGi@GCMz@G\\Q_DNk@[j@Hl@ENGT[?g@Rc@NI]v@Fv@PBp@EEW^\\r@@bALZv@\\^x@n@nAZZCHDDVMJKf@RfALZdBNEGDWGKTAHBFHETLPF\\O?p@t@C~@Lb@Dz@RTZGd@Df@h@FvAZFt@n@m@Vu@z@ENBTKX]`@[PoCn@Rj@b@FxBUp@P`@Cp@FLX`@\\`Bd@vAjAXHKY@Ug@Yu@SMQfCBR_@\\MfAIb@IL@\\K|@X|@QRF\\V\\L~@EBL[ZHJGJ_@@c@NYb@b@Yp@OPAPF@Fq@b@EPHHVI`@g@l@GFFGRq@^HFn@MJSBYpAc@HQMST@b@NAXLp@CNq@n@[n@WLYXSb@TNL?DEIO@I`@MLBNHIPOZSAt@Zl@DyAXWLU@WXg@FUZy@NIXGhAFPH?lAaANCNFl@D^NWN?NIRe@FSZ`ATJE?O^O^MHHE\\QRi@vAANDXWd@b@Of@s@J?T@Vh@?VJEHE?e@\\c@LCNYXFBd@FJ\\W^k@?WUU@OT]n@YFS\\OBGe@[Qa@s@Ba@]W@y@X_ANo@XWBDQm@CKKDI~@IpAi@DHLDdAIbBPZa@DVVBLGVs@VYPE@KAKUAk@FGCDUbABLCn@m@`@MTk@d@_@?Q\\o@fAa@PMNYWFCGVq@Wu@C}@Fe@KYOO?]TMXA\\OLUl@e@r@YCKX@hCiAp@G~@Yj@Ic@AcBb@tBgAl@c@dB]r@DZAHI?QvAq@|@s@LQ_@Ee@Bf@Ux@k@NUAs@HU|@k@n@GLb@t@~@T?l@u@TiAs@]\\[L?PJr@Kb@XhBb@LAUMHAj@RHh@MDS`@YLHVNHTEDTKx@Qh@y@l@k@LmAl@s@Vo@lAi@`Ba@b@gAt@aAd@{@Vo@BmBEi@FCPFHn@Z@TULkBh@mB`@iAj@aBd@MP{@d@Y\\CVZv@VEZQh@cAlAEj@QNS\\ARHr@~@Zv@@TOTk@Jy@f@An@IZLN\\Cd@HZPJNAl@DNr@^j@|@bA?LQ@]KOWGOc@BYQSm@IAc@ROPaA`@w@^gARKz@CbAa@BMKMFQT_@LGtALWY\\Or@??Kd@s@XUJCTD|@K^HHEd@[j@KlB}At@[`@i@bAY^DFEOG@Ml@i@ZKP[f@EAm@La@X[LcAJSZM~@OvAk@hBSh@LlB|ArCb@jB`AJTPJzAXNEj@?ZOr@IPWp@C@MdAL`BU`@UZDVRhBt@h@v@@LIp@k@z@ZDBRQNAZp@`@hCz@l@b@pEl@~@n@QBQNDDr@Nl@x@vAvAr@fA?RYfAKPUNe@LGJp@`@`A\\ZVDVRHD^Zj@?JSNRHdBB|@`@^^Zv@`@`@NFVOZA\\BLJVDfAGv@HnAIjBFJBn@d@r@@n@N^b@DRPA@N`@Fb@K\\QNAd@o@Fa@TGDQOWUKR?NNPWnAo@EQVNf@A|@FdA^R?f@MzAGZHTAPJJAe@oAC{@D[JQOk@@WL]i@DXSpALAQHW_@GMIGIBSKS]O`@Jb@v@j@FTE@MK}@M[DQYQSU}@sBHKCOSeAO[EcANe@LiAIIP?FMAKSURA@_@g@_@VA?IOONK?a@j@H?MS[TAPKTU?KKY}@_@g@@_AOSGFSEGs@U]C]KUFQAo@Zg@H_@GcDAm@Ie@LcAD_DXi@@sAQWB_@GqB\\a@Os@Fu@N[@qBW[W]{ASkBMSQELMPPIaBUiAq@\\KLOj@[PPQPy@JQpAo@@Kc@DLc@HmAn@GnAa@t@y@DUMWJMVIQSOAy@Hl@QjAD\\EDMSQVKj@BDEMKJE`@DTCPMv@CLGlAQpABV]p@MIIq@GIGb@KLKcAA\\M`A@FQGQe@O}AQeA?o@So@Em@H}@p@o@UiA?OLQWQLwACRINSBoAl@y@JSAQu@@k@GUDEd@QR{BDgAJ{@Sw@ICC^@\\IBIO[uA_@{B[a@Qc@_@FGEyAQ[SI[KkBOeBe@}AY_@Ay@FYGSFUEh@Id@Dl@GZQSIe@A]Dq@T[At@Ya@Al@g@OWyAkAOYWiAQYWDa@I{@[QUOKiB[wCE]Tm@H\\SKc@SSsAGkA@_@\\JLQFICO_@_@R?VIa@DUCUQSw@F}@CUHu@h@e@H\\I~@s@`AMNMAs@XIXBBKCI{@MAMv@q@Bg@P[SEBa@DQ`Bc@MkAN_@G}AWAu@JWJIGCQ]Sc@KYPI}@ZEVBj@z@z@Jf@QCSaAs@aDKWKqAeA{@Gu@UOA\\V@JQTBh@l@n@@jAi@RgA?ONLZRJj@FTOJDHFZbA^ATFUNVH|@j@Oj@DJXPHNU?WFGDDFIV[DYTAP^Tu@CMN]EiAVw@KIRHRf@RILo@?{@JoAe@}@E}A{@yAJWX{@Zw@AQXI`@OH}B^Bc@|BKDKCKPK?MsAf@Y@uDk@sD]iAs@aAIiAYcDUo@?wA^GHfAWm@~@a@J[BuAG]G{@g@OWEa@[Gy@@WI_@ScA{@Sk@@XNZvAhA{@L{@CGcADMGWb@eAFyAAkAGc@w@g@U{@u@q@eD]QVaBv@]l@gAVw@GeA_@SOCOF}@J[EYYg@E]KGBId@ERPXBbAQLM@OXMHOCK]Mb@?LYOOFEIOBOw@O{@CDOYAg@Qg@@{@KoB?OG@O}EPeARwDFUKKOHa@IKMAOLWDQGEOMGm@Fg@Cg@a@gBFyAPGEAKd@MTQ\\M`C?r@[`@I\\_@YHEWZM`ATrAFz@Jr@Mp@LrAJ@KOYAEF?V^LH`@@`@KP?QXPAd@NF?JKh@Lb@@TJnBN\\PTCzBLr@Cv@\\^BJAm@[AIf@OPUFAHVLFx@DBKEKDAEGWE?ENCMS~@CpAUHOd@J`@MNiACQSUEU?g@K?LMUGj@aAXMQm@@KBK\\MJi@EW_Ai@AOc@ANMDSs@ESDsASNYU?DKO@YQ?Mm@EsCeASAIQu@[SWs@Yq@k@EKkAOeAB@KHE[KDQNGQcATMnAU^ARQISl@N^EdADf@I|AFVHdAYh@LZKTTF\\^AKJl@BBBIFLH|@@HHQJ?Ff@KYTENhAp@JL[PUb@YNHNxAf@r@|@lBh@z@HXLJNj@I?PZKVXf@Tj@CDBMDp@DNVd@DDDe@@FPh@HNJR?CIZ@FKDBQ\\LJ[JlA\\n@KFNKPg@TVJXz@Qd@t@GCJPPETBNKLFDG`AOZDTUJg@?SR{@IIN]RQH]B_@PDRs@L[ZKTBLhC~@V@d@LAD]@kAQUNf@FHTNLzA\\LAzC~@bCATBsBH[Rv@JWj@LH?n@R@HRGHCd@GLBL\\`@Id@b@fAf@h@\\v@`@Pf@Kz@FlBAJDERR@PE^Ld@\\@R[f@^XhAE`BNtAKIMEu@bBkBo@JQEZc@g@AKMFS^G\\_@\\Qt@_ARk@PBNq@\\GDq@\\ERWBk@RGN@CUJmAJWGQUAQH?EBEjBOd@i@FiAJJET`@LKZDRp@t@RCVJV@FM^QN@[RNJ|@POHLJN@JJp@TpAt@dA^XA^LrAJt@Ed@DRIAMDANALPb@I[SDGt@AbAULIt@QVSLUGo@IGaBZs@YFCj@Lh@U?GKGCIDGAM}Aq@Z@vAd@v@JPPTDd@@FMUaAKOSAMK{@HSMeAQlABLADIcAk@M]i@Wa@KIHFh@e@u@w@Q`CPf@Ln@f@DNb@Jf@b@dAd@FEA_@S]FMEGy@Be@IDEn@?XKTSFYEG_Bi@J?ZLh@HVMLMF]?c@QEqA@_BKuAFe@Ka@?e@NALKFGCFWqBWh@AHOQYTJHPCLBDT@l@@v@IHCCIDATZTBz@GtCJj@OPKBc@cAI`@KLORCLMBSCMICaB?mBTyACs@KvBBbCSf@@TCJMGYSEWFc@_@c@Me@Ga@LY?iAKUKlBJBGWMEKOEyBC_ADi@Jg@I^CAKs@Iy@AHG|BJ`@GzAHHCi@i@yAQc@OiB@URqAZ@EhAg@NOCOQI}@CIEAIFGh@ADKk@Ss@I{@JCBNL?FO?_@UkAKm@\\ING@a@MqB?PSKM_Cc@JMXCw@S\\InAX[LTNvBf@v@JZA\\c@`@BDEGQSK_@K[_@m@S_Ao@u@MSQ{@S{@KSM`AHI][MeCg@]Pg@AqAo@bB^JABIZ?LG@O]i@gAo@KQYIi@AHKb@I@EwBOw@?gAWJChDPHg@GUO?CSSK[Ca@OcA?r@IHKm@Km@]Q@[IYB}@I_CACIfEC}@m@i@MyARc@V@QUODC`@Bn@ODKYMFGt@Pr@?GMBKq@]k@?YFk@EBGd@AsC?UTI@HWysC?}@`@uBVQt@MH?Vm@J?PNh@PNdCjArA\\`D`@|BJvCEvDa@xBEjDShCi@bAJNKIG|@Ip@Az@MTB`AOz@c@OMhBKdBA}@H{@TFNoAf@_AFGNFDGFuAPJHl@JuCRy@Ry@b@SP@P^r@h@Ts@l@Yb@Ed@WFPHA\\_@VoAPk@EcBd@k@d@uEd@g@OaAKSO@KNWDUh@O|@Dp@GvBkAHK?QW?[IQc@s@CmAN_Bl@oABYLeBNgBZe@AQUi@O[Ai@BEC^k@ZKbAy@HSM]eB]gAi@kAKoAS}@[{@i@YIo@F]J}B@_APSLRN@Hg@GSBu@XGSHWWc@u@s@HY@[DKTSj@Mj@CLMCMsAeC{C??`BRRGJKB?xtFd|@?XQfAGRL?Q","mqAqrIDMC[IGAKSKO?MNa@JABPNCFUFELDDTKV?JPH?","eeAssIIN\\?VIOK","qhAwtI|@HrA[Ca@g@Aw@Vg@B","mcAwwIj@pAF?LS","ckAavIJCGKSIAGg@FOHd@@","s}AiwIPPhASG[IKgA^","odAozITGDOcAE[YCK]CKH?b@YDSYCMLMa@Oc@MS?i@FOHNTGn@JFd@HNHBLIJWBCR~@RFjAd@FV]Nu@hAAVYC[JM","wmA_{IMNRHHM","y`As{IAYBIEEUTLV","qgBsbJ{@wAQBLFALb@l@FZJFp@dBHHH?DMAs@k@}@","}bA{dJMIm@A^P","cbAmtKMIi@KU?ULJL","_jAoyKRNV?@EEIME","unAq{KEBdAP?GIG","alAw{KY]MCQD?JFH","{pAwgLXPZHWc@]?","enC_bFGK]XJRREDG","awCcdFEOKDWI@N","swCagFCKGCIB?J","_xCyhFRRCMDGKK","yvCqiF@MGOK?CD","uaCyjFPLTOPUMOMNO@]X","uqC{kFHEGIKAEJ","w_CgmFN@LWRHK_@ECGFGAG]IRCTKBSTDL","m`ConFP_@ODKV","evCwmF\\e@v@ATGDUhAq@j@MRDJEw@Y_@EULITIFgAVk@BSX@NQn@OJg@@ED@RNHZI\\S","o`CopF`@JGc@SOEF","ssCmsFFDNCLU","itCetFOGDLRH","s{BmwFPNIHET]NCHj@OLW^]?Ge@I","{mB{iGnAQu@B","sgBekGPQwAFSF","ggBolG|@Q]C[BGDcBH","wtB{hJKCa@NNDFLXDDl@WNXFNVj@NPLHTd@J[_@NIR[GM@k@oAu@c@EOD","svBkiJ[?IB`@FBJHAHG","sgCslJ[AODQGS@KMk@I[DYC[@gA^d@@nAh@fA@RJFTNN\\F@Mg@_@|@SDGOCIM","coCimJSMa@DELRF","oiCcoJRGoAEYUKAI@ELc@BMLEPP?NHLGTTVBLCAGLU","uqB{oJIMOAJL","_sByrJKKO@XR","o~BgvJQGWFPD","ieCyvJOGK?CDBDP@","mgC{vJXDAK]E","cyB{vJBGEKOAGN","u{BgxJ[@a@PLL\\@@Px@ALYCGQC?NMACONIEGMC","qiCixJc@@MJTD@FKJR?LMTI","}gCmxJOHL@RI@CGABKWL","scC{yJICc@T@HZ?HI","ucCcjKYGK@@HFAVJRILO]?","miEazEa@UQCWBUCKi@iAH{@AyAWYOgAUxBhADP[h@dABx@j@dALHTLALOb@@n@OXk@BY","uaDc{E[?]QLr@NDbA?lEPJCD[p@MrBQn@BNM@WCUGGKJIGCSIPKD_@?OKOAEJPHMDOAANGDqAMw@BSJkAFq@GEB@d@GB","ciD{~E@THNM\\J@DJFICIHQQY?K","qnDm`FVBXVPBFIIUHSUUQM_AO?JP^LN","y}CobF@MA?MNFHLC","scDscFGE@EQHXNJG?I","cmD_dFBRHM","o}CcdFRSGEUL","ogDydFq@Y[Df@Pl@H","{_D}dFs@]MFPBVP","gyCkfFG?GLJD","}gDcfFTFCOHM]P","{~CofFDLPFR[a@YKH","_}CufFNNRGIOOGG@","szCyhF?GAKEB?R","w}C{hFP@?OGCUF","abDgjFs@EZRl@F","g|CuiF^YG?k@NFL","wfDgjFVKZCKKSE{@FCJ","kyCglFQEMNS@EZDLn@i@","ebDgnFBJPJTO@EUODMTQ?K_@E]J?n@","gyCqqFZBCGRKEQMFCJ","geDasFTCKN^Bl@KHI_@WP@TP^GLKMQc@AMEAGc@AKHBJ[R","k|C}wFVC?]a@AIHa@MPj@RA@M","{_DgzFc@GKJ@Fl@DLE","a~C_|FWGUPTD","exCa}FAGSSS?MPBPVD","gdEc`HHUYReBVxAK","sxCouKg@Ik@Hz@NVC","_~EsuKVEDKg@IOBGF@ZJB","}iG{_Ll@EBGa@A"],"w":["xmBxs@[G]F]Gy@C{@L_@@`H?OK","ndBpp@XMKGe@Ba@JEHd@@","nkAxl@q@FWC\\JZARE","bnAvl@s@L`AG","p~@xk@kAFUAKHzA?RCHG","noB`ICABJ","tw@wf@@JTBXNRTFN@V]@Q`@[Ce@Fa@Pm@Lu@B@NERMT]ROEIUH]LK_@GUMKM@MLQVMWUHQD]MEu@FQCi@PEFc@??PEVQBMJ]KSUKG_A`AFLk@T_@DMDGNMBGDAVZL`@DVP`@@j@Cp@@NLXFr@l@OC_@Yi@O]AQHPJKd@YHa@CSU?LMFVJ~@RVNLA@Qc@Ot@BAD|@TJL@LEHG?@EEB@Dx@FND]CEBZDL??CDDE@BLLN@EHEGL?FNVCMHGBO@FCJLAMD?PE@EXLNRDLJH?HF@DTLRTBLCLO\\?HGT?TDJD@HA@GFEVg@CMBINOFCRHXOv@@F@GPRBL?LKP@LCJ@PBPNRFNPAVCDJ^Bd@Mb@MLCJGHUBGHo@KWKIa@c@I[?EB?HJHBLC@FVHCCBDb@HJOBCCS@QCS?_@LEDBDAFDL?V@@BVGLWV?BI?EB]IEEUBULK@MMGACWKIK?ACO@_@WMDDJH@EF?JHHGNG?EOFE?OWG@GGGELM@MH?Dg@?IFO@KE?Co@ANDEHO?OHANI?UJKL?HG?SNWBACO?SBUFUNAFG?Ol@IBALNNEDc@@?ROKy@RIHBJWEe@H]?]NYTMDQ?GFIb@F`@d@f@Zf@D@DLAd@Fj@DFBXRX@RPHBJT?\\FNFTDTNPR@LAJF\\LHTb@^VFRTVTJNCH@PIL@JK@HYPBLMF@HPX\\Hf@BTACJBNCHJDTBPGFDARMDIGEJPDNJF\\P?NJDLSLSBFPVJJVPFFFETKJXAXJBP^El@WFMEKHK@a@GSUO\\EQOEa@WFIi@LEDXJCKaAIKFi@GAc@}AD]EO@WKYO{B@_@B]RI@Gd@Sr@c@FOAEdA}B\\UGGHSEMOKIMBIFHJICC@QECKY@GWK@EGA@IEEIAOUFECKBQCCBQLOBKCCPMH@BDLHIJPDBK@BDABGTC?BLEBEAGRIFIADBBJE@CAMBACCf@c@ACE@BEDA@DJAh@MJ?RKVUXKd@HrA]TM^GFGTKHKBIEA@ECE?EL[n@o@PG@CAKTOBMJ?RURc@AG`@K@FCV[ZCFA?CJWTQd@?HI?OTJFDKd@Y@YVO@BPIJKI?GG?ILMJEVg@J[JKHA@Eh@K@KRSN[?CVWBOHICO?QDOGQCc@B[JYAC]FIPEEH_@v@[b@GJQCKXIBOVM?I\\MBQXOJQp@AVEh@St@KZ@|@QTBCLhANBIISUEDEXJLJZLMHPNh@LDF\\HDHVFL?v@P`@D@C}@YWAIGo@WAMKKVDDCJFJIDDFIRFJ?@KCEJGXB\\M@KLG]_@]?OGO?MEBGHCMG`@BDDLE\\BZEFGXKgAQO?@Hi@?NKVG`@QZGKIc@?WIEISGy@KQ@]K]DOFGCa@@@B_@BSA_BHYCmCXi@M]@}@MMFMCEIM@_@P[MANWCGEW@mANo@@YHZHc@BgAESJUIRGKGi@Ac@NUAa@H}@CBKQC_@F?PKOO?ISl@SAUWMY@SH[TPHe@B?RYOWLDLSLSMMQAUy@BYHAHNJMH@Hd@LZ@TE\\b@VLZ@","l`BuKMDGHPJBCBK","n`B_LFBDEG?","haBgLI@H?","paBiLF?BEEA","rbB{L@DDC","foAw^s@HQNSFGJH@`@GDGNEBETCDI","fqAs_@\\W@O]@FTQN","`~A_c@d@PHEBI]IK@","pfBud@AFJ@XGSC","piByf@ODS@NDVGT?AGKB","noBcj@eBb@@JMDDOu@Bg@PRH^@@PFBP?h@KBIRAV@HECGVBIHJF","j}@kj@_@M_@FSJLDXEN@","faAgj@pCLJIXEP@VOaBGd@CfA@HGm@G^?`@E]Uu@KSBHFm@EYHWIQFOPIGLSQAi@HQ`@eAR@F^@KFDD","noBuk@SA[DTFX@","`_Ail@?Ei@@TMUGWBc@CEDRH_@FBP`@FPALE","|jAom@mABi@LhARXL?Fr@HHGl@Kg@c@RK","x`A_m@OBPJ\\M","daAon@CHJHbA@p@H\\?BEi@IxABZC[SQEw@Fc@Ja@?ZQQGS@OP","p|@}n@OF?JHL^@TC?I^?@MU?]E[?","dhAyn@vAJZCkA[y@A@L","zcAqo@d@DZEOG[A[B","zz@yo@\\DNEHG?Gc@@WF","v`A_p@SEVC@G}AHUP~@G","tdAip@c@Dv@B?C","fd@~p@JRtAAVEJEwA@YO","`Z~p@~@JnAFn@?XGCGi@EQEm@_@g@C]BYHGJ","``Blp@v@UDU[FaACOF_@AiAO]A?GFGEEYCKDu@Gu@AiAMyGB[?k@IYBm@I_@RSEWFq@Fu@EuAFIGVMVAJGJU{ADSDGF[?mAGSBYAQMOFUBYAOFiAFWOSF[Aa@JYAi@ImAGQCKEEIBGV]?GAGOOCEDQGGu@YGGWKS?cAWOAKBFFZHNCN@ZHHD@F?FID^Db@TBFQL_@H[\\EFAPMV@HVLXBTLjBPNFbC@EFs@HKDTD`@AZD@NWDCFWFk@@cBPaBFgAL]N{AQkAKq@?yAFKG[Es@A_ESTM?EtBBDGAOIC}@GaAS_CKcBSc@KEGTCGGMG}@MYQMCW?IFW??GIGU@EFW@q@EU?IFUEkBO[KOBSAYNWCGGSCY?GFOGcAAk@BUJyACaBOOEUQSBGDQBS?[JUEEGg@Ii@Eo@MQ@_@KQ?QCAGQEu@Ge@BOBAH[JW@]JS?a@Kw@Hg@?OT?B@Hb@JAFW?BFRNODW@UCQOWKOOiAGOOMGiAUoAAMCIMONQ@yA?_@Dy@ES@}@_@[Fg@Pe@@i@E]Ke@Cg@NU?e@HW@UA[KQAg@Bc@Ac@Bg@GoACEQKDCFMNQBoBCo@@MDBFKDk@HiAHU?MEq@No@BIFe@JqBB_AJMD@Fb@^X@JFXBd@TJL@PWTe@@GHfBFPHBHPLYFIFi@LgBPIHy@BQFw@CoAHzhE?AAnCENGt@CCIMMBIlAQ}AA]DcAKOGFGt@I","xi@jk@CFHNl@DX?IGl@DNE?Gc@IU?EIAWIIQAKF","tg@da@FHR?HEDFNDTAb@GXKRIZWgAXIIEMSGM@OVYL","fe@j_@WIOBMGOFDFZDFGPH","pe@oE?GOA?NT?","zo@qJY@IBCDRBTI","~g@kJBBZ@?IAAO?","|l@kJFBJEAGa@DGEHG?GJACE]BACO?ODCDK?@DI?IFFFHCN?HBBCD@FLDC?C","hq@wL`@GGCRALHF?BDP?KECGQGSCa@@QDGFSAc@XQB@DO?MF@BLBv@?MIFEJ?FEBKJ?","~o@kNCKE?GP?HD@BK","bo@sOBLBAAIHI","ro@wO?BTB@G","xf@a\\O@Q?HFF?VGDEGE","vc@e]FCOKS_@MKOEI?Zb@MEKBDDQDGESFDLMCIVHNF@LCCOBCVPJ?MIRCz@?@E","hg@e^_@BUF?Bb@E","fq@we@IGKBFJFA","dr@ef@VHL?BEOGY?","~q@ig@?HOAMFPD\\EJGn@RFIX@OIIa@M?CHIC","ln@}h@T?BIGIQCOD@J","th@oh@X@@Jw@XKRDLjASq@ZAFt@Gh@KVIEEx@S?Dx@BPGMMmACDEGIWSBGFG\\Ih@EMCTMP?NGHDb@BrCMNGSGZ?DSOQSGs@ENJOLQOs@Ia@TBJg@ESGgARAHe@ESLo@FQFQPb@Hm@J_@D]P]?DL`@VVG","pL{n@e@HCPT?YPj@@WFFDv@BYL?Ff@GHD[BYJEN`@Bf@QEJVJqA@jB^pAFRFZRj@LbAHPL?LHJ^NGNRb@Z@\\Qf@?PILS`@WHMBQZQGMLGSW]EGGCOr@JVE@MGI{@Br@QR@NEUQr@i@XG?Gt@KnC?x@Q{AGrACl@GAGuCSGGt@EQGcAM]AFIkBG}@?UDs@IuBLn@IAGcAKeA?YEeF?}BNd@FvD@IBeAA}@De@EOFTHsCM{@BKFzAR~@@m@@f@X?VWJ\\@","~z@{l@IISCoAB\\PVBTNTAJO","tp@ml@ZKAGu@?c@J?D","n{@ym@II[CYJJF","~z@wn@TGGGg@@UDg@?QDDFc@Hw@@_@CiA?SFEFLBZD|CAr@EHURG","py@oo@p@?BCg@?","sGko@QE\\Ef@QNOw@EID[?GE]AyATp@FHNPBHNV?","to@_o@t@Jr@Ex@BbAC@Ic@CHMMAs@HXM`@COGc@CEEZGFKeAB_@GrB?b@Gf@MBE{AG]GW@UDOK}@CgA?y@AkCBmAF?BrBPk@?nAP`@Nt@Fz@@[@LBOHp@JHFZDCBa@?","rv@}o@lA?TIAEOEd@?TEJI[MSAFCm@AYJaAFOJWFZD","}j@`^^@CWMDQB","cZhLIA?GIMAMHU?QGWe@G[WEI@GG@IMAKEIKPGd@EFDNDKBDCN@FDB@Pl@hC`@LZKLk@?M","mjAjEF@XMQCQJ","qnAfDj@RLLND@CIQSGACe@G","}gArDGIIAEEGDKACF","ykA`D@J\\BZA?GOCKD","gdA`Cc@FGL]BWJTFTIf@?v@MFBb@GBIP?MSW@WFAFe@@","knA|@CFDDLCBG","}U{LIVBBIj@QJQh@e@Ze@b@CD?FJDOFKPgBSSEGEG?@Z\\jAb@r@TXdAr@\\f@LFDFD@L`@FFHVAJKDB`@O^EBCHAbACHLZJJh@Pr@j@@LINCNC?BZCB@Fx@^AFC@Fh@DHPJV`@d@`@LF^H@BJAHBTCR@z@PFEDAHG?@BCAKFMEC?Md@}@LOFMN_A@c@PWNe@NQB[CQMm@U]AYN]EKHa@HKACFUp@y@JSMi@BCIe@FKHCFK?Eb@JNAPYLMn@BlAZPE`@CVB`@LHARGn@g@RIHIDUZYBMPKF?HMBSAGFOHEGCMW@KEICQD]AINQAQMO?EEMQOEUGMKEMSGGu[?Qd@_@j@B@?L","qjAfAASLDAr@JBFEEQBSF?DMGMOu@QMODo@@SMABNRLBRCp@BBLQPKGc@G?HHCFJPFSXBDQV?JJDFEIORFBEAG","m_AKMHFNSFIVM@ILBV@^T?NQXOV[Xi@NQL_@PMHOb@a@@Ik@D}@|@U?OL","odAe@CO_@G_@c@_@WIOG?IHAF]J@FL?CHLFJPMP@HUPV@DL?PPL@RF\\@ETFFKLAHEVFFI\\A@YHEHO@QAQKMMD","{mAyDEh@DPFSFHENDFVKDMEIJGDFHALJBEGOWMEHOECIM?@O","oq@yDSb@BRXHFOB[G_@","yiAsEVXXPc@g@IS","olAmERXJMGKAKK?BJOQ","ekAmFKDK??FTN","ulA{FQ@EDEVNEEPHD?MDABKK@?G","wjAkGEDBPRY","mjAgH@FHKB[GFA_@EQK?KDEEAD@FELBNJFBNCNS?YH@JEB@HNIFKBFLKPBHEAGEC","gdAqKCFFFDJNHNE@QIG","gkAsNXz@HO@OKQOO","eTgPDGK?","}dBcb@R@FNGF`@JFT\\BDTZPFMRiAI[QK?G_@EeAk@c@OO]V@JPr@TNYr@Fp@^OLhAD?M\\CXHz@A`ADlCtA_@@IJSBKIU@[TAPNR@VF^\\ZFL`Ax@ZJJ?JIZL@FFAFFDD?LTLTF@JSJOVEJ?VFHPBNFP@@ICOHSOCLOHCFB@CHCIKAQREZDNFRDIIBGOKJIf@RJJR@HHKJOB?HOBUMQFM?AJZBHJPHHLSHGRY`@?NJBCJKDF^J@n@fAv@`@T@JHFEJFZHRBFTH?DMEGZEb@RNPBLa@n@QJKNGd@@`@f@Xf@b@FKEMNKNAP_@PGP?COP?@TNl@?NM?Kb@IHKB[VGJAh@GDEVL@h@_@@IJK@QFIAMBIFEBIRUBJBII_@@OEMFKAUFIHq@FOb@VVEEYBQNWCEJCLOJ]FKP?AFDJHC@@LC@Fd@B?NHHZLVV`@X?Fd@LDNEh@FP?`@J@FNEDPDFJFDPQPo@N[He@P[L_ABk@ZJLAXWGGDETQNCDOLM`BDpAKFYHAb@JVEROREZk@H@LEDFJAOl@[R@NMT@MEIEAEDBVGJOC[@o@m@A@BJANGLKDYDMPGB?BXd@HABD@XH?JDDLJ?FD?FHDJAb@JBNr@PPLN?HFb@DJJ\\@DKAKL[CA@]\\e@DOLMFALS?YJURKJY`@o@cE??_XP?JKw@FIHV@?JMD_@CCKoB[O@RJW@MEe@A]GUJWKTKKGy@FcBZMIRI@EVAGGJO?Ec@QMQMCu@BCJRNMDELBZUJHLd@ZU@GEUEEIQIJIGMTABIOSXOc@MBMIAIJFRU@HMa@Gi@?c@JPQ@Sc@EyA?NKWKU?g@Is@CECu@AOBk@Ie@?CISGo@Ga@DZDm@@CHSCy@?k@HOFBHxATu@FQCILIE_@C_ABCHsA@AMiA@_@JIJJFWN_@FSS_@Fa@Ee@FMEa@@NQ[GsDJQJs@NoACg@@OF@NWD[CgA@e@Ac@PWENMIG}@Di@Ay@H[F?nAXHXAQHKNIDAFDDb@ChANz@ZFFZMr@NHGPHZCDLVRAFUB","qRak@XDUJSEa@Ju@BgATpN?oAc@k@I_@@]Oe@?c@C","wa@uk@e@NjAADGb@E@ISC@Kg@OPCo@ODIoBWaAAa@Gg@AMFLDbCP|@R|@d@","kLuo@JGi@CGF[Bj@Hb@E","u`A}o@pBFe@YOAaAJ","yx@aq@XCs@Mi@Eg@Jm@PDPh@@v@C`@G","cPaq@\\Jx@@x@CBCZATG}@E[BSE","i]iq@]G]BlALTCKGl@?eAC","}iBpYIMGEAIMIGNOGCF?H\\^GHN?NDP`@XLP?JETABEIOYS[I","g{AxYLLPAJO@MJO?Ia@FYEK@AVFD@N","clBfWA[FQVYHMG?KHMDEPMRAMGDCN[FKGI@H\\NADDAHRZNFHGIODKTGAG","q~AxNCN?VINLdAHRLFLXPh@@RJFT?PFTNZKAIHBPLz@OJKFYHGRAEIBMHLPBKKAKGI@MNPJDFNNG?KTUCCz@Ub@@n@LRAd@NHP\\@PCZBJHD?RJZA^O?KME?a@HSBUFSFGBOLWIFFQOL?IN[GY@KGMALGMi@UM?e@M_@EY]AQMQGPICFIEIIBAMOQIC?EG@?CSEYTW@BKIOGC@EGKKEI@QC?INEKCWLOBEAKDWEIHLPD?AFLRADw@b@ODCDQDMEOo@BYES@EG[GEEHAJC@AFEHARELMEON@FCPAHE@EP@HELo@Z@BKLGRGCGHCCCT","mgBzLFBVMXYBEI?IF","onBxIED@JL@HA@IGEG@","snBjIOCKE?HXF","{gBhID@DG?E","mgBhHCNH?BU","ycBjEUJL?","wbB~DAGMBIH","adB~DBBLQBKE?","}bBdD?B`@UCAGD","maBpCJAFG?C","esAzBHL@OGMCD","q_BdBCAADWV@DD@FGHK","g}AlE@DL@BEd@EXWJOXIZJANND^CPORCBDX?GOMEDUHOd@QN?\\SDHF@BONIUEM?@E\\?FKPCFI[CIE_@FGf@UJOUUKQ?_@LUBgAXWRCJ_@JEHP@CLQJKTK??FMBDB","q}ArB^HZKAE[@EIAHK?OM@KKACB?JDJH@","c~A~@ONAHDDFS`@UCC","qpA|@ENNIh@?CKY?","koA]?VHA@LGHD@FKDYCOEGAJ","{rAwSFEHBDJJE?IIKKBGIMDCD","ysAeUSc@MHg@[MWBWGKUCIZ?NPR?TFNCHHLXFb@@ZTLE?Ob@BTHV?SNL^JHHGCQJEFMSEIKSKMKg@E","kvAsYIMUAKk@UTODMBMGCTZDPR^MHTT?","cxA}\\QT?LNKJLBO?i@CMA[JQA[QIFGICK`@@P]v@\\E","ooBuk@?LT?BE","mvA{l@QGYA[FAD","e}A}m@TF^Ad@GEE","uyAgn@NNhA?^Bf@MIKYCu@?"],"th":"zcEcgl^gE_DgJqEsD~C_DjCsDf@_Da@mBgCg@_DuHWuCrA{@~Cq@vBeA~@iDfAsIc@_DoAeAoAg@wBq@w@mBSuCc@iDGiAHgCH_D]gBm@aA_AS_AMcCe@kB}@m@sBSeCCsBDuANaCN{BNyB\\sC`@_DNkCI_Dq@kCg@wBHyAdA?vBg@bBoAbBuCp@cBSkCSg@yA?kCSwBcB{@wBHoAxAg@vBkCp@eFi@eF[sIz@kCp@oPuC"};
+const fig=$('mapFig'),cv=$('mapCv'),ctx=cv.getContext&&cv.getContext('2d'),pinsEl=$('mapPins'),aside=$('mapAside');
+if(ctx&&window.Path2D){
+const R=Math.PI/180;
+const merc=(lon,lat)=>{const s=Math.sin(lat*R);return [(lon+180)/360,.5-Math.log((1+s)/(1-s))/(4*Math.PI)];};
+function decode(str,f){const out=[];let i=0,x=0,y=0;const nx=()=>{let r=0,sh=0,b;do{b=str.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5;}while(b>=32);return r&1?~(r>>1):r>>1;};while(i<str.length){x+=nx();y+=nx();out.push([x/f,y/f]);}return out;}
+const LAND_EU=new Path2D(),LAND_W=new Path2D(),TH=new Path2D();
+const ring=(path,pts,close)=>{pts.forEach(([lon,lat],i)=>{const [x,y]=merc(lon,lat);i?path.lineTo(x,y):path.moveTo(x,y);});if(close)path.closePath();};
+GEO.eu.forEach(s=>ring(LAND_EU,decode(s.replace(/^!/,''),100),true));
+GEO.w.forEach(s=>ring(LAND_W,decode(s.replace(/^!/,''),10),true));
+ring(TH,decode(GEO.th,1e4),false);
+const THW=230/(40075016*Math.cos(51.5*R)); // the Thames, roughly 230 m wide through town, in map units
+const HOME=merc(LONDON[1],LONDON[0]);
+const inLondon=g=>Math.abs(g.lat-51.51)<.15&&Math.abs(g.lon+.12)<.25;
+const inEurope=g=>g.lon>-12&&g.lon<30&&g.lat>34&&g.lat<62;
+const groups=Object.entries(PLACES).map(([k,pl])=>({k,...pl,xy:merc(pl.lon,pl.lat),items:picks.map((p,i)=>({p,i})).filter(o=>o.p.place===k)})).filter(g=>g.items.length);
+groups.forEach(g=>{g.level=inLondon(g)?2:inEurope(g)?1:0;});
+const sum=l=>l.reduce((a,g)=>a+g.items.length,0);
+const lon=groups.filter(g=>g.level===2),eur=groups.filter(g=>g.level===1);
+const clusters=[
+  {k:'@london',name:'London',xy:HOME,n:sum(lon),go:'london',show:z=>z>=Z.w&&z<Z.l},
+  {k:'@europe',name:'Europe',xy:[(merc(-3,47)[0]),merc(-3,47)[1]],n:sum(lon)+sum(eur),go:'europe',show:z=>z<Z.w}];
+let W=0,H=0,dpr=1,SP=7,cur={x:.5,y:.35,z:1000},mode='europe',fits={},Z={w:0,l:0},sel=null,anim=null,arcT=0,raf=0,seen=false,col={dot:'#888',ink:'#111',bg:'#eee'};
+const off=document.createElement('canvas'),octx=off.getContext('2d',{willReadFrequently:true});
+function readColours(){
+  const cs=getComputedStyle($('mapProbe')),p=s=>(s.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number);
+  const ink=p(cs.color),bg=p(cs.backgroundColor),mix=t=>`rgb(${ink.map((v,i)=>Math.round(bg[i]+(v-bg[i])*t)).join(',')})`;
+  const light=bg[0]*.299+bg[1]*.587+bg[2]*.114>128;
+  col={dot:mix(light?.3:.34),arc:mix(light?.55:.6),ink:cs.color,bg:cs.backgroundColor};
+}
+function fit(list,pad){
+  const xs=list.map(g=>g.xy[0]),ys=list.map(g=>g.xy[1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const px=Math.min(W*.18,pad[0]),py=Math.min(H*.2,pad[1]);
+  const z=Math.min((W-2*px)/Math.max(x1-x0,1e-6),(H-2*py)/Math.max(y1-y0,1e-6));
+  return {x:(x0+x1)/2,y:(y0+y1)/2,z};
+}
+function refit(){
+  const phone=W<600;
+  fits={world:fit(groups,[phone?40:110,phone?70:80]),europe:fit([...eur,{xy:HOME}],[phone?36:120,phone?50:64]),london:fit(lon,[phone?40:150,phone?60:70])};
+  fits.london.z=Math.min(fits.london.z,fits.europe.z*120);
+  Z={w:Math.sqrt(fits.world.z*fits.europe.z),l:Math.sqrt(fits.europe.z*fits.london.z)};
+}
+const toScreen=([x,y],v=cur)=>[(x-v.x)*v.z+W/2,(y-v.y)*v.z+H/2];
+function size(){
+  dpr=Math.min(2,window.devicePixelRatio||1);W=fig.clientWidth;H=fig.clientHeight;if(!W||!H)return;
+  SP=W<600?6:7;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  refit();if(!anim)cur={...fits[mode]};draw();
+}
+/* pins: one per place, plus a London and a Europe cluster for when we're zoomed out */
+const pinEls=new Map();
+const label=g=>`${esc(g.name)}${(g.items?g.items.length:g.n)>1?` <em>${g.items?g.items.length:g.n}</em>`:''}`;
+[...groups,...clusters].forEach(g=>{
+  const b=document.createElement('button');b.type='button';
+  b.className='pin'+(g.k[0]==='@'?' cl':g.trip?' trip':'');b.dataset.k=g.k;
+  const n=g.items?g.items.length:g.n;
+  b.setAttribute('aria-label',`${g.name}: ${n} ${n===1?'thing':'things'}${g.k[0]==='@'?', zoom in':''}`);
+  b.innerHTML=`<i aria-hidden="true"></i><span class="plab">${label(g)}</span>`;
+  pinsEl.appendChild(b);pinEls.set(g.k,{b,g,w:0});
+});
+pinsEl.addEventListener('click',e=>{const b=e.target.closest('.pin');if(!b)return;const g=pinEls.get(b.dataset.k).g;if(g.go){fly(g.go);return;}select(g.k);});
+function placePins(){
+  const z=cur.z,boxes=[],list=[];
+  pinEls.forEach(o=>{
+    const g=o.g;let show;
+    if(g.k[0]==='@')show=g.show(z);
+    else show=g.level===0||(g.level===1?z>=Z.w:z>=Z.l);
+    const [x,y]=toScreen(g.xy);
+    if(show&&(x<-40||y<-40||x>W+40||y>H+40))show=false;
+    o.b.hidden=!show;if(!show)return;
+    o.b.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+    if(!o.w)o.w=o.b.querySelector('.plab').offsetWidth||80;
+    list.push({o,x,y,pri:(g.k===sel?100:0)+(g.k[0]==='@'?50:0)+(g.trip?10:0)+(g.items?g.items.length:g.n)});
+    boxes.push([x-9,y-9,x+9,y+9]);
+  });
+  /* labels: try right, left, above, below; hide the ones that would collide */
+  list.sort((a,b)=>b.pri-a.pri).forEach(({o,x,y})=>{
+    const w=o.w,h=22,c=[['r',x+12,y-11],['l',x-12-w,y-11],['t',x-w/2,y-34],['b',x-w/2,y+12]];
+    let side=null;
+    for(const [s,l,t] of c){const r=[l,t,l+w,t+h];if(l<4||t<4||l+w>W-4||t+h>H-4)continue;if(boxes.some(q=>!(r[2]<q[0]||r[0]>q[2]||r[3]<q[1]||r[1]>q[3])))continue;side=s;boxes.push(r);break;}
+    o.b.classList.remove('r','l','t','b','hid');o.b.classList.add(side||'hid');
+    o.b.classList.toggle('on',o.g.k===sel);
+  });
+}
+function draw(){
+  if(!W)return;
+  const gw=Math.ceil(W/SP)+1,gh=Math.ceil(H/SP)+1;
+  if(off.width!==gw||off.height!==gh){off.width=gw;off.height=gh;}
+  octx.setTransform(1,0,0,1,0,0);octx.clearRect(0,0,gw,gh);
+  const k=cur.z/SP;octx.setTransform(k,0,0,k,(W/2-cur.x*cur.z)/SP,(H/2-cur.y*cur.z)/SP);
+  octx.fillStyle='#000';octx.fill(LAND_EU,'evenodd');octx.fill(LAND_W,'evenodd');
+  const ta=cur.z>Z.l?Math.min(1,Math.log(cur.z/Z.l)/Math.log(Math.max(1.05,fits.london.z/Z.l))):0; // the river comes in as we zoom into town
+  if(ta>.02){octx.globalCompositeOperation='destination-out';octx.globalAlpha=ta;octx.lineJoin='round';octx.lineCap='round';octx.lineWidth=Math.max(THW,SP*1.9/cur.z);octx.stroke(TH);octx.globalAlpha=1;octx.globalCompositeOperation='source-over';}
+  const d=octx.getImageData(0,0,gw,gh).data,r=SP*.24;
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  ctx.fillStyle=col.dot;ctx.beginPath();
+  for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const a=d[(j*gw+i)*4+3];if(a>30){const x=i*SP+SP/2,y=j*SP+SP/2,rr=r*Math.sqrt(a/255);ctx.moveTo(x+rr,y);ctx.arc(x,y,rr,0,Math.PI*2);}}
+  ctx.fill();
+  /* the river itself: a fine line down the gap the dots leave */
+  if(ta>.02){const z=cur.z;ctx.setTransform(dpr*z,0,0,dpr*z,dpr*(W/2-cur.x*z),dpr*(H/2-cur.y*z));ctx.strokeStyle=col.arc;ctx.globalAlpha=ta*.75;ctx.lineWidth=1.4/z;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke(TH);ctx.globalAlpha=1;ctx.setTransform(dpr,0,0,dpr,0,0);}
+  /* arcs from London to every trip, fading out as we zoom into town */
+  const fade=Math.max(0,Math.min(1,Math.log(Z.l/cur.z)/Math.log(Z.l/fits.europe.z||2)));
+  if(fade>0&&arcT>0){
+    const h=toScreen(HOME);ctx.strokeStyle=col.arc;ctx.lineWidth=1.25;ctx.setLineDash([2,4]);ctx.globalAlpha=fade;
+    groups.filter(g=>g.trip).forEach(g=>{
+      const p=toScreen(g.xy),dx=p[0]-h[0],dy=p[1]-h[1],L=Math.hypot(dx,dy);if(L<8)return;
+      const c=[(h[0]+p[0])/2+dy*.18,(h[1]+p[1])/2-Math.abs(dx)*.18-L*.06],t=Math.min(1,arcT);
+      ctx.beginPath();ctx.moveTo(h[0],h[1]);
+      for(let s=1;s<=24;s++){const u=s/24*t,v=1-u;ctx.lineTo(v*v*h[0]+2*v*u*c[0]+u*u*p[0],v*v*h[1]+2*v*u*c[1]+u*u*p[1]);}
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);ctx.globalAlpha=1;
+  }
+  placePins();
+}
+function loop(t){
+  raf=0;let more=false;
+  if(anim){const u=Math.min(1,(t-anim.t0)/anim.ms),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+    cur={x:anim.a.x+(anim.b.x-anim.a.x)*e,y:anim.a.y+(anim.b.y-anim.a.y)*e,z:Math.exp(Math.log(anim.a.z)+(Math.log(anim.b.z)-Math.log(anim.a.z))*e)};
+    if(u>=1)anim=null;else more=true;}
+  if(arcT<1&&seen){arcT=reduceQ.matches?1:Math.min(1,arcT+.012);more=more||arcT<1;}
+  draw();if(more)raf=requestAnimationFrame(loop);
+}
+const kick=()=>{if(!raf)raf=requestAnimationFrame(loop);};
+function fly(m,instant){
+  mode=m;document.querySelectorAll('[data-mv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mv===m));
+  const b=fits[m];if(!b)return;
+  if(instant||reduceQ.matches){anim=null;cur={...b};draw();return;}
+  anim={a:{...cur},b,t0:performance.now(),ms:1300};kick();
+}
+/* the side panel: the itinerary, or the place you picked */
+const MONTHS_ORDER=g=>Math.min(...g.items.map(o=>Number.isInteger(o.p.month)?o.p.month:99));
+function itinerary(){
+  const trips=groups.filter(g=>g.trip).sort((a,b)=>MONTHS_ORDER(a)-MONTHS_ORDER(b));
+  const town=groups.filter(g=>!g.trip).sort((a,b)=>b.items.length-a.items.length||a.name.localeCompare(b.name));
+  const row=g=>{const m=MONTHS_ORDER(g),n=g.items.length;return `<li><button type="button" data-k="${g.k}"><span class="n">${m<12?MON[m]:'2026'}</span><b>${esc(g.name)}</b><span>${n>1?n+' things':esc(g.trip?g.sub:g.items[0].p.title===g.name?single[g.items[0].p.medium]:trunc(g.items[0].p.title,26))}</span></button></li>`;};
+  aside.innerHTML=`<h3>Trips, in the order they happened</h3><ol>${trips.map(row).join('')}</ol><h3>Gigs, galleries and nights out</h3><ol>${town.map(row).join('')}</ol>`;
+}
+function card(g){
+  aside.innerHTML=`<div class="mcard"><button type="button" class="linkbtn" data-back>← Every place</button><p class="k">${esc(g.sub)}</p><h3 class="w">${esc(g.name)}</h3>
+    ${g.items.map(({p,i})=>`<div class="ci"><p class="k">${esc(kind[p.medium])}${whenOf(p)?' · '+esc(whenOf(p).replace(/^Found in /,'')):''}</p>${p.title!==g.name?`<h4>${esc(p.title)}</h4>`:''}${said(p,'words')}<a class="find" href="#p${i}">Read it on the wall</a></div>`).join('')}</div>`;
+}
+function select(k,scroll){
+  const g=groups.find(x=>x.k===k);if(!g)return;sel=k;card(g);
+  const need=g.level===2?'london':g.level===1?'europe':'world';
+  if(need==='london'?cur.z<Z.l:need==='europe'?(cur.z<Z.w||cur.z>=Z.l):cur.z>=Z.w)fly(need);else placePins();
+  if(scroll)fig.scrollIntoView?.({behavior:smooth(),block:'nearest'});
+}
+mapCtl={select};
+aside.addEventListener('click',e=>{
+  if(e.target.closest('[data-back]')){sel=null;itinerary();placePins();return;}
+  const b=e.target.closest('button[data-k]');if(b)select(b.dataset.k);
+});
+aside.addEventListener('pointerover',e=>{const b=e.target.closest('button[data-k]');pinEls.forEach(o=>o.b.classList.toggle('hot',!!b&&o.g.k===b.dataset.k));});
+aside.addEventListener('pointerleave',()=>pinEls.forEach(o=>o.b.classList.remove('hot')));
+$('mapSw').addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(b)fly(b.dataset.mv);});
+const trips=groups.filter(g=>g.trip).length;
+$('mapNote').innerHTML=`${cap(num(trips))} trips, and the London rooms where things found us. Tap a pin, or a place on the list.`;
+readColours();itinerary();
+new ResizeObserver(size).observe(fig);
+/* the first time it scrolls into view: start on the whole world, then come in to Europe while the routes draw */
+new IntersectionObserver(es=>{if(!es[0].isIntersecting||seen)return;seen=true;
+  if(reduceQ.matches){arcT=1;draw();return;}
+  fly('world',true);setTimeout(()=>{if(mode==='world')fly('europe');},700);kick();},{threshold:.35}).observe(fig);
+new MutationObserver(()=>{readColours();draw();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-accent']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{readColours();draw();});
+}
+}
+
 /* the piece: one shape per pick, in the language of its cover */
 {
 const fig=$('artFig'),cv=$('artCv'),tip=$('artTip'),ctx=cv.getContext&&cv.getContext('2d');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const reduce=reduceQ;
+const FAM={Film:['slab','frame'],TV:['frame'],Book:['bar'],Music:['disc','ring'],Live:['ring'],Podcast:['lines'],Essay:['lines'],Video:['slab'],Exhibition:['arch'],Event:['dots'],Place:['peak']};
 function shapeFor(p){
-  const r=rng(hash(p.title+'|'+p.medium));
-  const fam={Film:['slab','frame'],Show:['slab','frame'],Theatre:['slab','frame'],Book:['bar'],Music:['disc','ring'],Podcast:['ring']}[p.medium]||['dots'];
-  return {p,ci:Math.floor(r()*4),acc2:r()<.4,type:fam[Math.floor(r()*fam.length)],s:.055+r()*.07,acc:r()<.16,phase:r()*Math.PI*2,x:.5,y:.5,tx:.5,ty:.5,k:1,tk:1,g:1,born:-1e9};
+  const r=rng(hash(p.title+'|'+p.medium+'|'+picks.indexOf(p)));
+  const fam=FAM[p.medium]||['dots'];
+  return {p,ci:Math.floor(r()*4),acc2:r()<.4,type:fam[Math.floor(r()*fam.length)],s:.05+r()*.06,acc:r()<.16,phase:r()*Math.PI*2,x:.5,y:.5,tx:.5,ty:.5,k:1,tk:1,g:1,pop:0,wait:0,born:-1e9};
 }
 let shapes=picks.map(shapeFor),seed=7,W=0,H=0,dpr=1,col={ink:'#111',bg:'#e9e8e3',sig:'#ff4a12',light:true};
 function readColours(){
@@ -1327,14 +1649,14 @@ function layout(animate=true){
   const crowd=Math.max(.5,Math.min(1.35,1.5-n/45));
   shapes.forEach((s,i)=>{
     const c=cells[i],cx=(c%cols+.5)/cols,cy=(Math.floor(c/cols)+.5)/rows;
-    s.tx=Math.min(.92,Math.max(.08,cx+(r()-.5)*.6/cols));
-    s.ty=Math.min(.8,Math.max(.2,cy+(r()-.5)*.6/rows));
+    s.tx=Math.min(.94,Math.max(.06,cx+(r()-.5)*.6/cols));
+    s.ty=Math.min(.86,Math.max(.14,cy+(r()-.5)*.6/rows));
     s.tk=crowd*(.75+r()*.6);
     if(!animate||reduce.matches){s.x=s.tx;s.y=s.ty;s.k=s.tk;}
   });
 }
 function drawShape(s,t){
-  const M=Math.min(W,H),S=s.s*M*s.k*s.g;if(S<.5)return;
+  const M=Math.min(W,H),S=s.s*M*s.k*s.g*(1+.45*s.pop);if(S<.5)return;
   const still=reduce.matches;
   const cx=s.x*W+(still?0:Math.sin(t*.00023+s.phase)*W*.007);
   const cy=s.y*H+(still?0:Math.cos(t*.00019+s.phase*1.3)*H*.012);
@@ -1346,6 +1668,9 @@ function drawShape(s,t){
     case'bar':ctx.fillRect(cx-S*.22,cy-S*1.3,S*.44,S*2.6);ctx.lineWidth=Math.max(1,S*.03);ctx.beginPath();ctx.moveTo(cx+S*.42,cy-S*1.3);ctx.lineTo(cx+S*.42,cy+S*1.3);ctx.stroke();break;
     case'disc':ctx.beginPath();ctx.arc(cx,cy,S,0,Math.PI*2);ctx.fill();break;
     case'ring':ctx.lineWidth=Math.max(2,S*.13);ctx.beginPath();ctx.arc(cx,cy,S,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(cx,cy,S*.12,0,Math.PI*2);ctx.fill();break;
+    case'peak':ctx.beginPath();ctx.moveTo(cx-S*1.15,cy+S*.85);ctx.lineTo(cx,cy-S*1.05);ctx.lineTo(cx+S*1.15,cy+S*.85);ctx.closePath();ctx.fill();break;
+    case'lines':for(let i=0;i<3;i++)ctx.fillRect(cx-S,cy-S*.7+i*S*.55,S*2*(1-i*.2),S*.24);break;
+    case'arch':ctx.lineWidth=Math.max(2,S*.12);ctx.beginPath();ctx.moveTo(cx-S*.75,cy+S);ctx.lineTo(cx-S*.75,cy-S*.15);ctx.arc(cx,cy-S*.15,S*.75,Math.PI,0);ctx.lineTo(cx+S*.75,cy+S);ctx.stroke();break;
     default:for(let i=-2;i<=2;i++){ctx.beginPath();ctx.arc(cx+i*S*.5,cy,S*.16,0,Math.PI*2);ctx.fill();}
   }
   s.px=cx;s.py=cy;s.S=S;
@@ -1361,15 +1686,16 @@ function draw(t){
 let visible=false,last=performance.now(),since=0,raf=0;
 function frame(t){
   const dt=Math.min(64,t-last);last=t;
-  const e=reduce.matches?1:1-Math.exp(-dt/1400),eg=reduce.matches?1:1-Math.exp(-dt/700);
-  shapes.forEach(s=>{s.x+=(s.tx-s.x)*e;s.y+=(s.ty-s.y)*e;s.k+=(s.tk-s.k)*e;s.g+=(1-s.g)*eg;});
+  const e=reduce.matches?1:1-Math.exp(-dt/1400),eg=reduce.matches?1:1-Math.exp(-dt/700),ep=Math.exp(-dt/380);
+  shapes.forEach(s=>{s.x+=(s.tx-s.x)*e;s.y+=(s.ty-s.y)*e;s.k+=(s.tk-s.k)*e;if(s.wait&&t<s.wait)s.g=0;else{if(s.wait){s.born=s.wait;s.wait=0;}s.g+=(1-s.g)*eg;}s.pop*=ep;});
   if(!reduce.matches){since+=dt;if(since>9000){since=0;seed++;layout();artCtl.onShift&&artCtl.onShift();}}
   draw(t);
   raf=visible?requestAnimationFrame(frame):0;
 }
+const go=()=>{if(!raf&&ctx){last=performance.now();raf=requestAnimationFrame(frame);}};
 if(ctx){
   new ResizeObserver(size).observe(fig);
-  new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!raf){last=performance.now();raf=requestAnimationFrame(frame);}},{threshold:0}).observe(fig);
+  new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)go();},{threshold:0}).observe(fig);
   new MutationObserver(()=>{readColours();draw(performance.now());}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-accent']});
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{readColours();draw(performance.now());});
 }
@@ -1382,136 +1708,152 @@ cv.addEventListener('pointermove',e=>{
   const {best,x,y}=hit(e);
   if(!best){tip.classList.remove('on');cv.style.cursor='crosshair';return;}
   cv.style.cursor='pointer';
-  tip.innerHTML=`<b>${esc(best.p.title)}</b>${esc(best.p.medium)} · ${esc(best.p.who)}${best.p.fake?' · made-up example':''}`;
+  tip.innerHTML=`<b>${esc(best.p.title)}</b>${esc(kind[best.p.medium])}${feels(best.p).length?' · '+esc(feels(best.p)[0]):''}`;
   tip.style.left=Math.max(8,Math.min(x+14,W-250))+'px';tip.style.top=Math.max(8,y-56)+'px';tip.classList.add('on');
 });
 cv.addEventListener('pointerleave',()=>tip.classList.remove('on'));
 cv.addEventListener('click',e=>{if(introOn)return;const {best}=hit(e);if(best)goPick(picks.indexOf(best.p));});
-artCtl.shift=()=>{since=0;seed++;layout();if(!raf&&ctx){last=performance.now();raf=requestAnimationFrame(frame);}artCtl.onShift&&artCtl.onShift();};
+artCtl.shift=()=>{since=0;seed++;layout();go();artCtl.onShift&&artCtl.onShift();};
 artCtl.recolour=()=>{readColours();size();};
+/* a note plays: its shape lights up and swells for a moment */
+artCtl.pulse=p=>{const s=shapes.find(x=>x.p===p);if(!s)return;s.born=performance.now();s.pop=1;go();};
+/* the opening: the shapes arrive one by one and form the piece */
+artCtl.build=()=>{if(reduce.matches)return;const now=performance.now(),order=shapes.map((s,i)=>i).sort(()=>Math.random()-.5),step=Math.min(60,3200/shapes.length);order.forEach((j,k)=>{const s=shapes[j];s.g=0;s.wait=now+400+k*step;});go();};
 function caption(){
-  const ppl=new Set(picks.map(p=>p.who)).size;
-  $('artCapL').innerHTML=`Made from <b>${picks.length}</b> ${picks.length===1?'pick':'picks'} by <b>${ppl}</b> ${ppl===1?'person':'people'}`;
-  $('artCapR').textContent=reduce.matches?'Still, because your device asks for less motion':'It rearranges itself and grows with every pick';
+  $('artCapL').innerHTML=`Made from <b>${picks.length}</b> things, from <b>${FORMS}</b> forms`;
+  $('artCapR').textContent=reduce.matches?'Still, because your device asks for less motion':'It rearranges itself every few seconds';
 }
-/* keep the piece in step with the wall: new picks grow in and glow orange */
-hooks.push(()=>{
-  const have=new Set(shapes.map(s=>s.p)),fresh=[];
-  picks.forEach(p=>{if(!have.has(p)){const s=shapeFor(p);s.g=0;s.born=performance.now();shapes.push(s);fresh.push(s);}});
-  shapes=shapes.filter(s=>picks.includes(s.p));
-  if(fresh.length){layout();fresh.forEach(s=>{s.x=s.tx;s.y=s.ty;s.k=s.tk;});}
-  caption();
-});
+hooks.push(caption);
 readColours();caption();
 }
 
-/* the sound of the year: Web Audio only, nothing plays until Listen */
+/* the sound of the year: Web Audio only, nothing plays until asked */
 {
 const ROOT=50,MODES={
-  calm:{name:'D major pentatonic',steps:[0,2,4,7,9],tags:['slow down','connect'],why:'slow down or feel close to people'},
-  wistful:{name:'D minor',steps:[0,2,3,5,7,8,10],tags:['remember','feel'],why:'remember or feel something'},
-  curious:{name:'D Dorian',steps:[0,2,3,5,7,9,10],tags:['think','learn'],why:'think or learn something new'},
-  bright:{name:'D Lydian',steps:[0,2,4,6,7,9,11],tags:['laugh','feel inspired'],why:'laugh or feel inspired'}};
-const count=t=>picks.reduce((n,p)=>n+(p.made||[]).filter(x=>(Array.isArray(t)?t:[t]).includes(x)).length,0);
+  calm:{name:'D major pentatonic',steps:[0,2,4,7,9],tags:['calm','close','escape'],why:'slow down, feel close to people or escape'},
+  wistful:{name:'D minor',steps:[0,2,3,5,7,8,10],tags:['cry','remember'],why:'cry or feel nostalgic'},
+  curious:{name:'D Dorian',steps:[0,2,3,5,7,9,10],tags:['think','world'],why:'think, or understand the world'},
+  bright:{name:'D Lydian',steps:[0,2,4,6,7,9,11],tags:['laugh','move','inspired'],why:'laugh, move or feel inspired'},
+  uneasy:{name:'D Phrygian',steps:[0,1,3,5,7,8,10],tags:['uneasy'],why:'feel uneasy'}};
+const tags=()=>picks.reduce((n,p)=>n+(p.made||[]).length,0)||1;
+const count=t=>picks.reduce((n,p)=>n+(p.made||[]).filter(x=>[].concat(t).includes(x)).length,0);
+const share=t=>count(t)/tags();
 function modeFor(){let best='calm',bn=-1;for(const k of Object.keys(MODES)){const n=count(MODES[k].tags);if(n>bn){bn=n;best=k;}}return MODES[best];}
-const gap=()=>Math.min(4.8,2.4*(1+.12*count('slow down')));
-const wet=()=>Math.min(.8,.3+.07*count(['remember','feel']));
-const bright=()=>Math.min(4000,900+350*count(['laugh','feel inspired']));
+const gap=()=>Math.min(3.2,1+3*share('calm'));
+const wet=()=>Math.min(.8,.28+.9*share(['cry','remember','think']));
+const bright=()=>Math.min(4200,900+7000*share(['laugh','move','inspired']));
 const NAMES=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
 const noteName=m=>NAMES[m%12]+(Math.floor(m/12)-1);
 const mtof=m=>440*Math.pow(2,(m-69)/12);
-const midiFor=p=>{const st=modeFor().steps;return ROOT+st[hash(p.title)%st.length]+({Book:-12,Music:12}[p.medium]||0);};
-const voiceOf=m=>({Film:'pad',Show:'pad',Theatre:'pad',Book:'low',Music:'bell'}[m]||'pluck');
-const VOICE={pad:'a soft pad',low:'a low tone',bell:'a bell',pluck:'a pluck'};
-let ctx=null,A=null,timer=0,next=0,idx=0,playing=false;
+const OCT={Book:-12,Music:12,Live:12,Exhibition:12,Podcast:0,Place:0};
+const midiFor=p=>{const st=modeFor().steps;return ROOT+st[hash(p.title)%st.length]+(OCT[p.medium]||0);};
+const voiceOf=m=>({Film:'pad',TV:'pad',Book:'low',Music:'bell',Live:'bell',Place:'swell',Exhibition:'glass',Event:'glass',Podcast:'pluck',Essay:'pluck',Video:'pluck'}[m]||'pluck');
+const VOICE={pad:'a soft pad',low:'a low tone',bell:'a bell',pluck:'a pluck',glass:'a struck glass',swell:'a slow swell'};
+let ctx=null,A=null,timer=0,next=0,idx=0,playing=false,sleep=0;
 function impulse(c,sec){const len=Math.floor(c.sampleRate*sec),b=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);}return b;}
 function build(){
-  const AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;ctx=new AC();
   const g=()=>ctx.createGain();
-  A={bus:g(),dry:g(),wetG:g(),master:g(),vol:g(),comp:ctx.createDynamicsCompressor(),rev:ctx.createConvolver(),dl:ctx.createDelay(5),fb:g(),dlOut:g(),drone:g()};
+  A={bus:g(),dry:g(),wetG:g(),master:g(),vol:g(),fx:g(),comp:ctx.createDynamicsCompressor(),rev:ctx.createConvolver(),dl:ctx.createDelay(5),fb:g(),dlOut:g(),drone:g()};
   A.rev.buffer=impulse(ctx,3.2);
   A.comp.threshold.value=-18;A.comp.ratio.value=4;A.comp.attack.value=.01;A.comp.release.value=.4;
-  A.fb.gain.value=.28;A.dlOut.gain.value=.22;
+  A.fb.gain.value=.25;A.dlOut.gain.value=.18;
   A.bus.connect(A.dry);A.dry.connect(A.master);
   A.bus.connect(A.rev);A.rev.connect(A.wetG);A.wetG.connect(A.master);
   A.bus.connect(A.dl);A.dl.connect(A.fb);A.fb.connect(A.dl);A.dl.connect(A.dlOut);A.dlOut.connect(A.rev);A.dlOut.connect(A.master);
   A.master.connect(A.vol);A.vol.connect(A.comp);A.comp.connect(ctx.destination);
+  /* the opening's notes skip the master fade, but share the room */
+  const fxRev=g();fxRev.gain.value=.45;A.fx.connect(A.vol);A.fx.connect(fxRev);fxRev.connect(A.rev);
   A.master.gain.value=0;setVol();updateSpace(true);
   const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=600;
   A.drone.gain.value=.05;A.drone.connect(lp);lp.connect(A.bus);
   [ROOT-12,ROOT-5].forEach(m=>{const o=ctx.createOscillator();o.type='sine';o.frequency.value=mtof(m);o.connect(A.drone);o.start();});
   const lfo=ctx.createOscillator(),lg=g();lfo.frequency.value=.05;lg.gain.value=.018;lfo.connect(lg);lg.connect(A.drone.gain);lfo.start();
+  return true;
 }
+function prime(){try{if(!ctx&&!build())return null;clearTimeout(sleep);if(ctx.state!=='running')ctx.resume();}catch(e){return null;}return ctx;}
 function setVol(){if(A)A.vol.gain.setTargetAtTime(($('sVol').value/100)*.55,ctx.currentTime,.1);}
 function updateSpace(now){if(!A)return;const w=wet(),t=ctx.currentTime;
   if(now){A.wetG.gain.value=w;A.dry.gain.value=1-w*.6;}else{A.wetG.gain.setTargetAtTime(w,t,.6);A.dry.gain.setTargetAtTime(1-w*.6,t,.6);}
   A.dl.delayTime.setTargetAtTime(Math.min(4.5,gap()*.75),t,.5);}
 function env(gn,t,peak,att,rel){gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(peak,t+att);gn.gain.exponentialRampToValueAtTime(.0001,t+att+rel);}
+const osc=(type,freq,det=0)=>{const o=ctx.createOscillator();o.type=type;o.frequency.value=freq;o.detune.value=det;return o;};
 function sound(p,t){
   const f=mtof(midiFor(p)),kind=voiceOf(p.medium),out=ctx.createGain(),lp=ctx.createBiquadFilter();
   lp.type='lowpass';lp.frequency.value=bright();out.connect(lp);lp.connect(A.bus);
-  const osc=(type,freq,det=0)=>{const o=ctx.createOscillator();o.type=type;o.frequency.value=freq;o.detune.value=det;return o;};
   let end;
-  if(kind==='pad'){env(out,t,.15,1.4,3.6);[-6,6].forEach(d=>{const o=osc('triangle',f,d);o.connect(out);o.start(t);o.stop(t+5.2);});end=t+5.2;}
-  else if(kind==='low'){env(out,t,.22,.9,5);const o=osc('sine',f);o.connect(out);o.start(t);o.stop(t+6);end=t+6;}
-  else if(kind==='bell'){env(out,t,.14,.004,3);const c=osc('sine',f),m=osc('sine',f*3.5),mg=ctx.createGain();
-    mg.gain.setValueAtTime(f*2,t);mg.gain.exponentialRampToValueAtTime(1,t+2.2);m.connect(mg);mg.connect(c.frequency);c.connect(out);
-    c.start(t);m.start(t);c.stop(t+3.2);m.stop(t+3.2);end=t+3.2;}
-  else{env(out,t,.18,.008,1.2);const o=osc('triangle',f);o.connect(out);o.start(t);o.stop(t+1.4);end=t+1.4;}
+  if(kind==='pad'){env(out,t,.13,1.1,2.8);[-6,6].forEach(d=>{const o=osc('triangle',f,d);o.connect(out);o.start(t);o.stop(t+4.2);});end=t+4.2;}
+  else if(kind==='low'){env(out,t,.2,.8,3.6);const o=osc('sine',f);o.connect(out);o.start(t);o.stop(t+4.6);end=t+4.6;}
+  else if(kind==='bell'){env(out,t,.12,.004,2.6);const c=osc('sine',f),m=osc('sine',f*3.5),mg=ctx.createGain();
+    mg.gain.setValueAtTime(f*2,t);mg.gain.exponentialRampToValueAtTime(1,t+2);m.connect(mg);mg.connect(c.frequency);c.connect(out);
+    c.start(t);m.start(t);c.stop(t+2.8);m.stop(t+2.8);end=t+2.8;}
+  else if(kind==='glass'){env(out,t,.11,.003,2.2);const a=osc('sine',f),b=osc('sine',f*2.76),bg=ctx.createGain();bg.gain.setValueAtTime(.5,t);bg.gain.exponentialRampToValueAtTime(.001,t+.9);a.connect(out);b.connect(bg);bg.connect(out);a.start(t);b.start(t);a.stop(t+2.4);b.stop(t+2.4);end=t+2.4;}
+  else if(kind==='swell'){env(out,t,.12,1.4,2.6);const a=osc('sine',f),b=osc('sine',f*2,4),bg=ctx.createGain();bg.gain.value=.25;a.connect(out);b.connect(bg);bg.connect(out);a.start(t);b.start(t);a.stop(t+4.2);b.stop(t+4.2);end=t+4.2;}
+  else{env(out,t,.16,.008,1.1);const o=osc('triangle',f);o.connect(out);o.start(t);o.stop(t+1.3);end=t+1.3;}
   if((p.made||[]).length>1){const st=modeFor().steps,base=midiFor(p),rel=((base-ROOT)%12+12)%12,third=st.includes((rel+4)%12)?4:3,h=ctx.createGain(),o=osc('sine',mtof(base+third));
-    env(h,t+.25,.04,1,2.6);o.connect(h);h.connect(lp);o.start(t+.25);o.stop(t+4);}
+    env(h,t+.25,.035,1,2.2);o.connect(h);h.connect(lp);o.start(t+.25);o.stop(t+3.6);}
   setTimeout(()=>{out.disconnect();lp.disconnect();},(end-ctx.currentTime+.5)*1000);
 }
 function tick(){
   while(next<ctx.currentTime+.4){
     if(picks.length){const i=idx%picks.length;sound(picks[i],next);setTimeout(()=>light(i),Math.max(0,(next-ctx.currentTime)*1000));idx++;}
-    next+=gap()+(Math.random()-.5)*.16;
+    next+=gap()+(Math.random()-.5)*.14;
   }
 }
-async function start(){
-  if(!ctx)build();
-  if(ctx.state==='suspended')await ctx.resume();
+function ui(){$('sPlay').setAttribute('aria-pressed',playing);$('sPlay').textContent=playing?'Stop':'Listen';$('sndT').textContent=playing?'Sound on':'Sound off';$('sndT').setAttribute('aria-pressed',playing);}
+function start(){
+  if(playing||!prime())return;
   const t=ctx.currentTime;A.master.gain.cancelScheduledValues(t);A.master.gain.setValueAtTime(A.master.gain.value,t);A.master.gain.linearRampToValueAtTime(1,t+2.5);
-  next=t+.6;idx=0;playing=true;timer=setInterval(tick,120);tick();
-  $('sPlay').setAttribute('aria-pressed','true');$('sPlay').textContent='Stop';$('sndT').hidden=false;
-  $('sStatus').textContent='Starting…';
+  next=t+.6;idx=0;playing=true;clearInterval(timer);timer=setInterval(tick,120);tick();
+  ui();$('sStatus').textContent='Starting…';
 }
 function stop(){
-  if(!ctx)return;playing=false;clearInterval(timer);
-  const t=ctx.currentTime,c=ctx;A.master.gain.cancelScheduledValues(t);A.master.gain.setValueAtTime(A.master.gain.value,t);A.master.gain.linearRampToValueAtTime(0,t+1.6);
-  setTimeout(()=>c.close(),1900);ctx=null;A=null;
-  $('sPlay').setAttribute('aria-pressed','false');$('sPlay').textContent='Listen';$('sndT').hidden=true;
-  document.querySelectorAll('.snote.now').forEach(n=>n.classList.remove('now'));
-  $('sStatus').textContent='Stopped. Press Listen to hear it again.';
+  if(!ctx)return;const was=playing;playing=false;clearInterval(timer);
+  const t=ctx.currentTime;A.master.gain.cancelScheduledValues(t);A.master.gain.setValueAtTime(A.master.gain.value,t);A.master.gain.linearRampToValueAtTime(0,t+1.6);
+  clearTimeout(sleep);sleep=setTimeout(()=>{if(!playing&&ctx)ctx.suspend();},2200);
+  ui();document.querySelectorAll('.snote.now').forEach(n=>n.classList.remove('now'));
+  if(was)$('sStatus').textContent='Stopped. Press Listen to hear it again.';
+}
+/* the opening blaze: one bright note per line, climbing as the lines come faster */
+function blip(k,n,d){
+  if(!ctx||ctx.state!=='running')return;
+  const P=[0,2,4,7,9],deg=Math.round(k/Math.max(1,n-1)*12),m=ROOT+12+P[deg%5]+12*Math.floor(deg/5),f=mtof(m),t=ctx.currentTime+.01;
+  const v=Math.max(.035,.11*Math.pow(Math.min(1,d/1500),.35)),out=ctx.createGain(),c=osc('sine',f),mo=osc('sine',f*3),mg=ctx.createGain();
+  env(out,t,v,.004,Math.max(.25,Math.min(1.6,d/700)));mg.gain.setValueAtTime(f*1.2,t);mg.gain.exponentialRampToValueAtTime(1,t+.6);
+  mo.connect(mg);mg.connect(c.frequency);c.connect(out);out.connect(A.fx);c.start(t);mo.start(t);c.stop(t+1.8);mo.stop(t+1.8);
+  setTimeout(()=>out.disconnect(),2200);
+}
+/* and one soft chord as the story opens */
+function chord(){
+  if(!ctx||ctx.state!=='running')return;const t=ctx.currentTime+.02;
+  [ROOT-12,ROOT-5,ROOT,ROOT+4,ROOT+9].forEach((m,i)=>{const g=ctx.createGain(),o=osc(i<2?'sine':'triangle',mtof(m),(i%2?4:-4));env(g,t,i<2?.06:.035,1.2,3.4);o.connect(g);g.connect(A.fx);o.start(t);o.stop(t+4.8);setTimeout(()=>g.disconnect(),5200);});
 }
 function light(i){
   if(!playing)return;
   const tiles=document.querySelectorAll('.snote');tiles.forEach(n=>n.classList.remove('now'));
-  const el=tiles[i];if(!el)return;void el.offsetWidth;el.classList.add('now');
-  setTimeout(()=>el.classList.remove('now'),900);
-  const p=picks[i];$('sStatus').innerHTML=`Playing <b>${esc(p.title)}</b>, chosen by ${esc(p.who)} · ${noteName(midiFor(p))}, ${VOICE[voiceOf(p.medium)]}`;
+  const el=tiles[i];if(el){void el.offsetWidth;el.classList.add('now');setTimeout(()=>el.classList.remove('now'),900);}
+  const p=picks[i];artCtl.pulse(p);
+  $('sStatus').innerHTML=`Playing <b>${esc(p.title)}</b> · ${noteName(midiFor(p))}, ${VOICE[voiceOf(p.medium)]}`;
 }
 function refresh(){
-  $('sScore').innerHTML=picks.map(p=>`<div class="snote"><b>${noteName(midiFor(p))}</b><span>${esc(p.title)}</span><small>${esc(p.medium)} · ${esc((p.made||[]).join(', ')||'no feelings tagged')}</small></div>`).join('');
-  const m=modeFor(),sl=count('slow down'),rf=count(['remember','feel']),lb=count(['laugh','feel inspired']);
+  $('sScore').innerHTML=picks.map(p=>`<div class="snote" title="${esc(p.title)}, ${esc(kind[p.medium])}"><b>${noteName(midiFor(p))}</b><span>${esc(p.title)}</span></div>`).join('');
+  const m=modeFor(),sp=share('calm'),rf=count(['cry','remember','think']),lb=count(['laugh','move','inspired']);
   const rows=[
-    ['Key',m.name,`Most of the feelings people chose were to ${m.why}.`],
-    ['Pace',`A note every ${gap().toFixed(1)} s`,sl?`${sl} ${sl===1?'pick':'picks'} made someone slow down, so it breathes slower.`:'Nobody asked to slow down yet.'],
-    ['Space',`Reverb ${Math.round(wet()*100)}%`,`${rf} “remember” or “feel” ${rf===1?'tag makes':'tags make'} the room bigger.`],
-    ['Brightness',`${Math.round(bright()).toLocaleString('en-GB')} Hz`,lb?`${lb} “laugh” or “feel inspired” ${lb===1?'tag opens':'tags open'} the sound up.`:'No laughs yet, so it stays warm and dark.'],
-    ['Voices','Pads, low tones, bells, plucks','Films are pads, books low tones, music bells, the rest plucks. Picks with two feelings add a soft harmony.']];
+    ['Key',m.name,`Read between the lines, most of what people picked made them ${m.why}.`],
+    ['Pace',`A note every ${gap().toFixed(1)} s`,`${count('calm')} things made someone slow down, so it breathes at that pace.`],
+    ['Space',`Reverb ${Math.round(wet()*100)}%`,`${rf} times something made us cry, remember or think, and each one makes the room bigger.`],
+    ['Brightness',`${Math.round(bright()).toLocaleString('en-GB')} Hz`,`${lb} laughs, moves and sparks of inspiration open the sound up.`],
+    ['Voices','Pads, low tones, bells, glass, swells, plucks','Films and TV are pads, books low tones, music and gigs bells, exhibitions and events struck glass, places slow swells, the rest plucks. Things that did two things to us add a soft harmony.']];
   $('sMap').innerHTML=rows.map(r=>`<div><dt>${r[0]}</dt><dd><b>${esc(r[1])}</b><span>${esc(r[2])}</span></dd></div>`).join('');
   if(A)updateSpace(false);
 }
 if(!(window.AudioContext||window.webkitAudioContext)){$('sPlay').disabled=true;$('sStatus').textContent='This browser cannot play generated sound.';}
-$('sPlay').addEventListener('click',()=>playing?stop():start());
+$('sPlay').addEventListener('click',()=>{if(playing){stop();soundPref.set(false);}else{soundPref.set(true);start();}});
 $('sVol').addEventListener('input',setVol);
 window.addEventListener('pagehide',()=>{if(playing)stop();});
 hooks.push(refresh);
-soundCtl={start,stop,get playing(){return playing;}};
-$('sndT').addEventListener('click',e=>{e.stopPropagation();stop();});
+soundCtl={start,stop,prime,blip,chord,get playing(){return playing;}};
 }
-
 
 /* the photo's other side: all 50 of us, drawn by hand (brush strokes generated once, from a fixed seed, so it is always the same people) */
 (function(){
@@ -1662,199 +2004,65 @@ function fitMarks(){document.querySelectorAll('.bigmark').forEach(svg=>{
   const a=svg.getBBox();svg.setAttribute('viewBox',[a.x-sw/2,a.y-sw/2,a.width+sw,a.height+sw].map(v=>v.toFixed(1)).join(' '));
 });}
 fitMarks();document.fonts?.ready.then(fitMarks);addEventListener('resize',fitMarks);
-/* ---------- the opening: quote, one piece, listen, company reel, game, name, personal reel, site ---------- */
+
+/* ---------- the opening: welcome, then the story (which opens in a blaze of everyone's words), then the piece ---------- */
 {
-const box=$('intro'),foot=$('iFoot'),stepL=$('iStep');let stage=$('iStage');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const box=$('intro'),foot=$('iFoot');let stage=$('iStage');
+const reduce=reduceQ.matches;
 const art=$('artWrap'),artHome=art.parentNode,artNext=art.nextSibling;
-const STEPS=['The quote','One piece','Listen','The reel','The game','You'];
 let timers=[];
 const later=(f,ms)=>timers.push(setTimeout(f,reduce?Math.min(ms,300):ms));
 const clear=()=>{timers.forEach(clearTimeout);timers=[];};
-function frame(n,html,footHtml=''){
-  clear();stepL.textContent='';
+function frame(html,footHtml=''){
+  clear();
   // a brand-new stage each time: iOS Safari can leave stale painted layers behind if content is swapped in place
   const fresh=document.createElement('div');fresh.className='i-stage';fresh.id='iStage';fresh.innerHTML=html;
   stage.replaceWith(fresh);stage=fresh;foot.innerHTML=footHtml;
   void stage.offsetWidth;stage.classList.add('in');
 }
-/* soft key clicks for the typed quote: filtered noise ticks under a master gain that eases in, so the sound settles rather than arrives */
-const keys=(()=>{
-  let c=null,out=null,noise=null;
-  function wake(){
-    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-    try{
-      if(!c){c=new AC();out=c.createGain();out.gain.value=0;
-        const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7000;out.connect(lp);lp.connect(c.destination);
-        const len=Math.floor(c.sampleRate*.03);noise=c.createBuffer(1,len,c.sampleRate);const d=noise.getChannelData(0);
-        for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,4);}
-      if(c.state==='suspended')c.resume();
-    }catch(e){c=null;}
-  }
-  function settle(sec=3.2){if(!c)return;const t=c.currentTime,g=out.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0.0001,t+.01);g.setTargetAtTime(.5,t+.05,sec/3);}
-  function fade(sec=1.2){if(!c)return;const t=c.currentTime,g=out.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.setTargetAtTime(0,t,sec/3);}
-  // one filtered noise burst: the building block for each key sound
-  function burst(t,f,q,peak,dec){
-    const s=c.createBufferSource(),bp=c.createBiquadFilter(),e=c.createGain();
-    s.buffer=noise;s.playbackRate.value=.9+Math.random()*.2;bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;
-    e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(peak,t+.0015);e.gain.exponentialRampToValueAtTime(.0001,t+dec);
-    s.connect(bp);bp.connect(e);e.connect(out);s.start(t);s.stop(t+dec+.02);
-  }
-  // a phone keyboard: a tiny, dry "tock" per key, a slightly fuller one for space, a lower one for delete
-  function tick(kind){
-    if(!c||c.state!=='running')return;
-    const t=c.currentTime,v=.85+Math.random()*.3;
-    if(kind==='space'){burst(t,1250,1.4,.17*v,.022);burst(t,320,1,.1*v,.028);return;}
-    if(kind==='del'){burst(t,1050,1.6,.16*v,.024);burst(t,280,1,.08*v,.026);return;}
-    burst(t,1900+Math.random()*250,1.6,.16*v,.016);
-    burst(t,420,1,.07*v,.02);
-  }
-  return {wake,settle,fade,tick};
-})();
 const goBtn=(label,id='iGo',on=false)=>`<button type="button" class="i-go${on?' on':''}" id="${id}">${label}</button>`;
 function reveal(id){const b=$(id);if(b){b.classList.add('on');b.focus({preventScroll:true});}}
 function putArtBack(){if(art.parentNode!==artHome){artHome.insertBefore(art,artNext);artCtl.recolour();}}
 
-/* 0. welcome: bare black, one word at a time */
+/* 1. welcome: bare black, one word at a time */
 function welcome(){
   box.classList.add('bare');
-  frame(0,`<div class="i-welcome w">
+  frame(`<div class="i-welcome w">
     <span class="flash" style="--d:.4s">Welcome</span><span class="flash" style="--d:2.6s">to</span>
     <span class="stay" style="--d:4.8s"><span class="logo">PUBLIC</span><b><span class="ch-wr">Wrapped</span> <span class="ch-yr">2026</span></b></span></div>`,
-    `<span></span>${goBtn('Start')}`);
-  later(()=>reveal('iGo'),6200);
-  $('iGo').addEventListener('click',()=>{keys.wake();stage.classList.add('out');foot.innerHTML='';setTimeout(quote,reduce?0:650);});
+    `<button type="button" class="linkbtn i-quiet i-late" id="iMute">Start without sound</button>${goBtn('Start')}`);
+  later(()=>{$('iMute')?.classList.add('on');reveal('iGo');},6200);
+  const go=snd=>{soundPref.set(snd);if(snd)soundCtl.prime();stage.classList.add('out');foot.innerHTML='';
+    setTimeout(()=>{box.classList.remove('bare');frame('');openStory({intro:true,onEnd:piece});},reduce?0:650);};
+  $('iGo').addEventListener('click',()=>go(true));
+  $('iMute').addEventListener('click',()=>go(false));
 }
 
-/* 1. the quote, typed live, mistakes and all */
-function quote(){
-  box.classList.add('bare');
-  frame(1,`<p class="i-q serif i-type"><span class="qm" id="qL">“</span><span id="iTyped"></span><span class="qm" id="qR">”</span><span class="caret" aria-hidden="true"></span></p>
-    <p class="i-by" id="iBy">— Jorge Luis Borges</p>`,`<span></span>${goBtn('Continue')}`);
-  stepL.textContent='';
-  // the caret takes PUBLIC's colours in turn, one per blink
-  const caret=stage.querySelector('.caret'),hues=['#f090a6','#e9993f','#fae056','#91c7fa'];let hue=0;
-  caret.style.background=hues[0];caret.addEventListener('animationiteration',()=>{caret.style.background=hues[++hue%hues.length];});
-  const out=$('iTyped'),full='The taste of the apple lies in the contact of the fruit with the palate, not in the fruit itself.';
-  $('iGo').addEventListener('click',()=>{keys.fade(.4);box.classList.remove('bare');piece();});
-  const done=()=>{keys.fade();$('iBy').classList.add('on');later(()=>reveal('iGo'),1400);};
-  if(reduce){out.textContent=full;$('qL').classList.add('on');$('qR').classList.add('on');done();return;}
-  keys.wake();keys.settle();
-  // type, slip, delete one; type, slip, delete two; finish
-  const script=[['type','The taste of the apple liee'],['del',1],['type','s in the contact of the fruit with the palaet'],['del',2],['type','te, not in the fruit itself.']];
-  // words first; then the opening mark, the closing mark, and only then the name
-  const quotes=()=>{$('qL').classList.add('on');keys.tick('key');
-    later(()=>{$('qR').classList.add('on');keys.tick('key');later(done,900);},520);};
-  let k=0,buf='';
-  const pace=c=>c===','||c==='…'?560:c===' '?120+Math.random()*80:85+Math.random()*95;
-  (function run(){
-    const st=script[k];if(!st){later(quotes,600);return;}
-    if(st[0]==='type'){
-      if(!st.i)st.i=0;
-      if(st.i<st[1].length){const c=st[1][st.i++];buf+=c;out.textContent=buf;keys.tick(c===' '?'space':'key');later(run,pace(c));return;}
-      k++;later(run,k===1||k===3?440:280);return;
-    }
-    if(!st.n)st.n=0;
-    if(st.n<st[1]){buf=buf.slice(0,-1);out.textContent=buf;keys.tick('del');st.n++;later(run,240);return;}
-    k++;later(run,360);
-  })();
-}
-
-/* 2. one piece: no moving on until it has shifted at least once */
+/* 2. after the story: the piece forms, shape by shape, and lights up as the year plays */
 function piece(){
-  frame(2,`<p class="i-k">Our year, one piece</p><div id="iArt"></div>`,
-    `<p class="i-note" id="iNote">Every pick is a shape in the language of its cover. Watch it move.</p>${goBtn('Continue')}`);
-  $('iArt').appendChild(art);artCtl.recolour();
-  let shifted=false;
-  artCtl.onShift=()=>{if(shifted)return;shifted=true;later(()=>{reveal('iGo');$('iNote').textContent='It rearranges itself, and grows with every pick.';},1800);};
-  later(()=>artCtl.shift(),3600);
-  $('iGo').addEventListener('click',()=>{artCtl.onShift=null;listen();});
+  frame(`<p class="i-k">Our year, one piece</p><div id="iArt"></div>`,
+    `<p class="i-note" id="iNote">Every pick is a shape in the language of its cover${soundCtl.playing?'. Each one lights up as its note plays.':'. Watch it come together.'}</p>${goBtn('Enter the site')}`);
+  $('iArt').appendChild(art);artCtl.recolour();artCtl.build();
+  later(()=>reveal('iGo'),4200);
+  $('iGo').addEventListener('click',finish);
 }
 
-/* 3. listen: start the sound here so it plays under the reel */
-function listen(){
-  frame(3,`<p class="i-k">Our year, one piece</p><h2 class="i-h w">Now listen to it.</h2>
-    <p class="i-p">Each pick is one note. The feelings people chose set the key, the pace and the space. It keeps playing while the year plays back.</p>
-    <button type="button" class="play i-play" id="iPlay" aria-pressed="${soundCtl.playing}">${soundCtl.playing?'Stop':'Listen'}</button>`,
-    `<button type="button" class="linkbtn i-quiet" id="iQuiet">Continue in silence</button>${goBtn('Play the 2026 reel','iGo',soundCtl.playing)}`);
-  $('iPlay').addEventListener('click',async()=>{
-    if(soundCtl.playing)soundCtl.stop();else await soundCtl.start();
-    $('iPlay').setAttribute('aria-pressed',soundCtl.playing);$('iPlay').textContent=soundCtl.playing?'Stop':'Listen';
-    if(soundCtl.playing)reveal('iGo');
-  });
-  $('iQuiet').addEventListener('click',()=>{if(soundCtl.playing)soundCtl.stop();reel();});
-  $('iGo').addEventListener('click',reel);
-}
-
-/* 4. the company reel */
-function reel(){
-  putArtBack();
-  frame(4,`<p class="i-k">The reel</p><h2 class="i-h w">Everyone’s 2026.</h2>`);
-  openStory('all',{intro:true,onEnd:game});
-}
-
-/* 5. the game, offered rather than forced */
-function game(){
-  frame(5,`<p class="i-k">One last thing</p><h2 class="i-h w">Who picked this?</h2>
-    <p class="i-p">Read each one out, let the room guess, then reveal.</p>`,
-    `<button type="button" class="linkbtn i-quiet" id="iSkip">Not now</button>${goBtn('Play the game','iGo',true)}`);
-  $('iGo').addEventListener('click',()=>openStory('guess',{intro:true,onEnd:name}));
-  $('iSkip').addEventListener('click',name);
-}
-
-/* 6. who are you: a list in the site's own style */
-function name(){
-  const ppl=[...new Set(picks.filter(p=>p.who!=='Anonymous').map(p=>p.who))];
-  frame(6,`<p class="i-k">Finally</p><h2 class="i-h w">Who are you?</h2>
-    <div class="i-pick">
-      <button type="button" class="i-sel" id="iSel" aria-haspopup="listbox" aria-expanded="false"><span>Choose your name</span><i aria-hidden="true"></i></button>
-      <div class="i-list" id="iList" role="listbox" hidden>
-        ${ppl.map(n=>`<button type="button" role="option" data-n="${esc(n)}">${esc(n)}${picks.some(p=>p.who===n&&p.fake)?' <small>made-up example</small>':''}</button>`).join('')}
-        <button type="button" role="option" data-n="" class="none">I didn’t fill the form</button>
-      </div>
-    </div>
-    <p class="i-p" id="iMsg" aria-live="polite"></p>`,
-    `<span></span>${goBtn('Continue')}`);
-  let chosen;
-  const open=v=>{$('iList').hidden=!v;$('iSel').setAttribute('aria-expanded',v);if(v)$('iList').querySelector('button').focus();};
-  $('iSel').addEventListener('click',()=>open($('iList').hidden));
-  $('iList').addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);$('iSel').focus();}
-    const bs=[...$('iList').querySelectorAll('button')],k=bs.indexOf(document.activeElement);
-    if(e.key==='ArrowDown'){e.preventDefault();bs[Math.min(bs.length-1,k+1)].focus();}
-    if(e.key==='ArrowUp'){e.preventDefault();bs[Math.max(0,k-1)].focus();}});
-  $('iList').addEventListener('click',e=>{
-    const b=e.target.closest('[data-n]');if(!b)return;chosen=b.dataset.n;
-    $('iSel').querySelector('span').textContent=chosen||'I didn’t fill the form';$('iSel').classList.add('set');open(false);
-    $('iMsg').textContent=chosen?`Hello, ${chosen}.`:'You will after this.';
-    $('iGo').textContent=chosen?'Play my 2026':'Show me the site';reveal('iGo');
-  });
-  $('iGo').addEventListener('click',()=>{
-    if(chosen===undefined)return;
-    if(chosen){setMe(chosen);openStory('mine',{intro:true,onEnd:()=>finish(false)});}
-    else{store.set('-');me=null;render();finish(true);}
-  });
-}
-
-function finish(toAdd){
-  clear();keys.fade(.3);putArtBack();artCtl.onShift=null;box.classList.remove('bare');
-  try{localStorage.setItem('pw26-intro','done');}catch(e){}
+function finish(){
+  clear();if(soundCtl.playing)soundCtl.stop();putArtBack();artCtl.onShift=null;box.classList.remove('bare');
+  try{localStorage.setItem('pw26-reveal','done');}catch(e){}
   box.classList.remove('on');document.body.style.overflow='';introOn=false;
-  if(toAdd){jumpTo('add');setTimeout(()=>$('f-title').focus({preventScroll:true}),500);}else window.scrollTo(0,0);
+  window.scrollTo(0,0);
 }
 window.startIntro=()=>{
-  closeStory();introOn=true;box.classList.add('on');document.body.style.overflow='hidden';setMenu(false);welcome();
+  closeStory();if(soundCtl.playing)soundCtl.stop();introOn=true;box.classList.add('on');document.body.style.overflow='hidden';setMenu(false);welcome();
 };
 $('replay').addEventListener('click',()=>window.startIntro());
 }
 
-const saved=store.get();
-me=saved&&saved!=='-'?saved:null;
-if(me)$('f-name').value=me;
 render();drawCovers();
-$('whoSkip').addEventListener('click',()=>store.set('-'));
-let seen=null;try{seen=localStorage.getItem('pw26-intro');}catch(e){}
-if(seen!=='done')window.startIntro();
-else if(location.hash==='#story')openStory('all');
+let seenIntro=null;try{seenIntro=localStorage.getItem('pw26-reveal');}catch(e){}
+if(seenIntro!=='done')window.startIntro();
+else if(location.hash==='#story')openStory();
 }
 </script>
 <canvas class="trace" id="trace" aria-hidden="true"></canvas>
