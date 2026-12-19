@@ -693,6 +693,16 @@ body{transition:background-color .3s,color .3s}
 @media(max-width:600px){.tally div{grid-template-columns:9em minmax(0,1fr) 1.6em;font-size:14px;gap:10px}.pair{grid-template-columns:minmax(0,1fr)}.again li{font-size:19px}.again li span{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.bq,.blaze{transition:none}.pin i,.plab{transition:none}}
 .story:focus{outline:none}
+.blaze.out{transition:opacity 1.3s ease}
+.blaze.out .bq.last{transform:scale(1.05);filter:blur(5px);transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter 1.2s}
+.slide.enter>*{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.slide.enter>:nth-child(2){animation-delay:.14s}.slide.enter>:nth-child(3){animation-delay:.28s}.slide.enter>:nth-child(n+4){animation-delay:.4s}
+.bars.enter{animation:barsIn 1s ease both}
+@keyframes barsIn{from{opacity:0}to{opacity:1}}
+.pair.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1100px}
+.pair.three .q{font-size:clamp(18px,2.1vw,26px)}
+@media(max-width:700px){.pair.three{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:16px}.pair.three>div{padding-top:10px}}
+@media(prefers-reduced-motion:reduce){.slide.enter>*,.bars.enter{animation:none}.blaze.out .bq.last{transition:none}}
 </style>
 </head>
 <body>
@@ -810,7 +820,7 @@ body{transition:background-color .3s,color .3s}
 
   <section class="band sec" id="piece">
     <div class="in">
-      <div class="sec-h"><h2 class="w">Our year, one piece</h2><p>All 90 things, one shape each, in the language of its cover: films are slabs and frames, books are spines, music is discs and rings, places are peaks. Press Listen and each one plays its note as it lights up.</p></div>
+      <div class="sec-h"><h2 class="w">Our year, one piece</h2><p>Every thing, one shape each, in the language of its cover: films are slabs and frames, books are spines, music is discs and rings, places are peaks. Press Listen and each one plays its note as it lights up.</p></div>
       <div id="artWrap">
       <figure class="art" id="artFig">
         <canvas id="artCv" role="img" aria-label="A slowly changing composition made of one shape per pick"></canvas>
@@ -829,7 +839,7 @@ body{transition:background-color .3s,color .3s}
         </div>
         <dl class="smap" id="sMap"></dl>
       </div>
-      <details class="scoreBox"><summary>The score: one note for each of the 90</summary><div class="score" id="sScore"></div></details>
+      <details class="scoreBox"><summary>The score: one note for every thing</summary><div class="score" id="sScore"></div></details>
     </div>
   </section>
 
@@ -856,7 +866,7 @@ body{transition:background-color .3s,color .3s}
     <div class="in">
       <div>
         <h2 class="w">That's everyone's 2026</h2>
-        <p>Seventeen forms came back, one of them filled in by three people together, with ninety things on them. Some came with paragraphs, some with a single word, and a few with nothing at all.</p>
+        <p>Nineteen forms came back, one of them filled in by three people together and one with just a song, with 116 things on them. Some came with paragraphs, some with a single word, and a few with nothing at all.</p>
         <p>There are no names here, on purpose. It's what we carried out of the year together, not a scoreboard of who watched what.</p>
       </div>
       <div>
@@ -894,7 +904,7 @@ body{transition:background-color .3s,color .3s}
    One entry per thing. Words are people's own, lightly tidied (typos, punctuation).
    made: what it did to them, read from their words. Where nobody said, `note` gives our reading,
    from what the thing is. month: when it found them (0 = January), only if it was in 2026. */
-const FORMS=17; // forms that came back; one was filled in by three people together
+const FORMS=19; // forms that came back; one was filled in by three people together, one sent only a song
 const PLACES={
  tokyo:{name:'Tokyo',sub:'Japan',lat:35.6762,lon:139.6503,trip:1},
  delhi:{name:'Delhi',sub:'India',lat:28.6139,lon:77.209,trip:1},
@@ -914,7 +924,11 @@ const PLACES={
  electric:{name:'Electric Brixton',sub:'Brixton',lat:51.4618,lon:-0.1149},
  o2brixton:{name:'O2 Academy Brixton',sub:'Brixton',lat:51.4651,lon:-0.1146},
  absurd:{name:'Absurd City',sub:'White City',lat:51.5076,lon:-0.2215},
- spurs:{name:'Tottenham Hotspur Stadium',sub:'Tottenham',lat:51.6043,lon:-0.0664}
+ spurs:{name:'Tottenham Hotspur Stadium',sub:'Tottenham',lat:51.6043,lon:-0.0664},
+ louisiana:{name:'Louisiana Museum',sub:'Humlebæk, outside Copenhagen',lat:55.969,lon:12.5433,trip:1},
+ nt:{name:'National Theatre',sub:'Southbank',lat:51.507,lon:-0.1143},
+ stoppard:{name:'Tom Stoppard Theatre',sub:"St Martin's Lane",lat:51.5104,lon:-0.1268},
+ jamboree:{name:'Jamboree',sub:"King's Cross",lat:51.5303,lon:-0.1215}
 };
 let picks=[
  {title:'Beam Cottage',medium:'Music',by:'Johnny Flynn & Lillie Flynn',year:'2026',month:10,place:'rfh',again:'live twice: Royal Festival Hall, then Union Chapel',words:"Johnny Flynn's new album is a collaboration with his sister Lillie. It celebrates their relationship as siblings and the music they grew up making and listening to, and it is a work of art. For anyone who knows Johnny Flynn for his acting, this tops it all! I went to see them live at the Royal Festival Hall, I'm going again to see them at Union Chapel on the 4th, and it was great.",made:['close','inspired']},
@@ -1006,12 +1020,39 @@ let picks=[
  {title:'Tomorrow, and Tomorrow, and Tomorrow',medium:'Book',by:'Gabrielle Zevin',year:'2022',note:"No words came with this one. It's a novel about two friends making video games together across thirty years, so it's under feel close to people.",made:['close']},
  {title:'What Does a Consultant Do?',medium:'Video',by:'Good Work, on YouTube',year:'',note:"No words came with this one. Good Work make deliberately lo-fi comedy about business, and this is about a job a few of us know well, so: laugh.",made:['laugh']},
  {title:'Ashnikko',medium:'Live',by:'O2 Academy Brixton',year:'2026',place:'o2brixton',note:"No words came with this one. An Ashnikko show is loud, theatrical and made for jumping, so it's under get moving.",made:['move']},
- {title:'The French & Swiss mountains',medium:'Place',by:'France & Switzerland',year:'2026',place:'alps',note:"No words, just mountains. They're under escape for a while.",made:['escape','calm']}
+ {title:'The French & Swiss mountains',medium:'Place',by:'France & Switzerland',year:'2026',place:'alps',note:"No words, just mountains. They're under escape for a while.",made:['escape','calm']},
+ /* two late forms: one long, one with just a song */
+ {title:'La Bola Negra',medium:'Film',by:'Javier Calvo & Javier Ambrossi',year:'2026',words:"A truly soul-expanding film with an epic aesthetic. It makes you leave the cinema perhaps not happier, but more alive, more human. Each of the three stories has its own look and world-building, and you watch the full 2.5+ hours completely amazed at how intentionally beautiful every shot of a film can be. Watch it on the big screen if you can.",made:['inspired','think']},
+ {title:'Sirāt',medium:'Film',by:'Oliver Laxe',year:'2025',words:"This film felt like going to a rave, a full-body experience, especially with a cinema sound system. I stepped out thinking “I don't think a film could do THIS”, and the last time I said that was watching Inception when I was 13. As someone who's not that into rave culture, it made me understand for the first time its escapist appeal, and why people find it so cathartic.",made:['escape','move']},
+ {title:'Project Hail Mary',medium:'Film',by:'Phil Lord & Christopher Miller',year:'2026',words:"Incredible soundtrack, beautiful to look at, total goosebumps all round. Seeing the pink things in space on IMAX was probably the prettiest film moment of all time for me (no CGI!!)",made:['inspired','escape']},
+ {title:'The Holdovers',medium:'Film',by:'Alexander Payne',year:'2023',words:"Came out in 2023, but I watched it this year. Nostalgic for when I lived in New England, but also for those moments in school and uni that felt insignificant, borderline boring, and turned out to be really transformative.",made:['remember','close']},
+ {title:'Elsinore',medium:'Film',by:'Simon Stone',year:'2026',place:'nt',words:"Ah, the beauty of witnessing a story of human commitment to art and creativity! To be or not to be! I watched this film set in the National Theatre, at the National Theatre, and it makes you fall in love with art, the stage and theatre all over again. Andrew Scott deserves all the acting awards.",made:['inspired']},
+ {title:'Palm Springs',medium:'Film',by:'Max Barbakow',year:'2020',words:"A lighter film than all of the above: an underrated romcom sister to Groundhog Day, with two amazing actors. It made me think about what connection between two humans is.",made:['laugh','close']},
+ {title:'Andor',medium:'TV',by:'Tony Gilroy',year:'2022',words:"Andor should be taught in schools. How it shows state violence, repression, propaganda, and the links between occupation, resistance and radicalisation is anything but science fiction! It really makes you think about politics, history and state power, which I wouldn't expect from a sci-fi spin-off, of all things. Bonus: lots of London brutalist architecture.",made:['world','think']},
+ {title:'The Bear',medium:'TV',by:'Christopher Storer',year:'2022',words:"Fall in love with food, workaholism and the hospitality industry all over again.",made:['inspired','escape']},
+ {title:'Hacks',medium:'TV',by:'Lucia Aniello, Paul W. Downs & Jen Statsky',year:'2021',words:"Perfect comedy.",made:['laugh']},
+ {title:'Shrinking',medium:'TV',by:'Bill Lawrence, Jason Segel & Brett Goldstein',year:'2023',words:"God! Such a good picture of what comes after grief and loss, and how it takes a village to move forward. Each season keeps building on why your small, tight village of friends really matters. Classic Bill Lawrence wholesomeness, and beautiful needle drops.",made:['close','cry']},
+ {title:'The Diplomat',medium:'TV',by:'Debora Cahn',year:'2023',words:"Excellent political writing and acting, for all the foreign policy nerds and Rufus Sewell and Bradley Whitford fans out there.",made:['world','escape']},
+ {title:'The New Abnormal',medium:'Music',by:'The Strokes',year:'2020',again:'on repeat all year',words:"On repeat as an album all year. My favourite band of the year: dreamlike lyrics and vocals from Julian Casablancas across DECADES. This is the album that stuck with me, every single song.",made:['escape','remember']},
+ {title:'SABLE, fABLE',medium:'Music',by:'Bon Iver',year:'2025',again:'on repeat all year',words:"Also on repeat all year. Very different from Bon Iver's earlier albums, but the perfect evening album for when the sun sets at 4pm and it's a quiet night!",made:['calm']},
+ {title:'Call It Fate, Call It Karma',medium:'Music',by:'The Strokes',year:'2020',words:"A bonus Strokes song that feels like it belongs on a romantic film's soundtrack, in the sad middle part where the guy walks alone in the rain.",made:['cry']},
+ {title:'Strange Overtones',medium:'Music',by:'David Byrne & Brian Eno',year:'2008',note:"No words came with this one. It's a warm, bright Byrne and Eno song about writing songs, so it's under feel inspired.",made:['inspired']},
+ {title:'Just Beyond Endless Mountain',medium:'Music',by:'The Tallest Man on Earth',year:'2026',when:'a late entry to the year',words:"I listened to them in high school, on a school bus at 6am in the slowest traffic in the world. The new album is quiet and calm, like their 15-years-ago selves, and I love that some things change and this band stays as it is!!",made:['calm','remember']},
+ {title:'David Bowie',medium:'Music',by:'',year:'',words:"Lots of David Bowie this year: Rebel Rebel, Changes, Absolute Beginners, Oh! You Pretty Things.",note:"Nothing on how it felt, but a year of Bowie singles is a year of singing along, so it's under get moving.",made:['move','remember']},
+ {title:'The Unbearable Lightness of Being',medium:'Book',by:'Milan Kundera',year:'1984',words:"I still think about this book, and how it deals with lightness and heaviness. Its chapters on words misunderstood are some of the best things I've ever read about being bilingual, being from different places and speaking different languages.",made:['think','close']},
+ {title:'Artificial Intimacy',medium:'Book',by:'Sherry Turkle',year:'2026',words:"Everyone at PUBLIC should read this. Who do we become when we talk to machines? She doesn't give an answer, but she makes you realise we are changing who we are as humans when we treat machines like ourselves, in ways small and large!",made:['think','world']},
+ {title:'Walking on the Ceiling',medium:'Book',by:'Ayşegül Savaş',year:'2019',words:"Her best book is The Anthropologists, but both remind me she's my favourite author ever! She's so good at turning small moments and conversations into some of the most distinct voices and reflections of today.",made:['calm','close']},
+ {title:'This Is Water',medium:'Essay',by:'David Foster Wallace',year:'2005',words:"The evergreen essay (or graduation speech) for when you feel a bit lost.",made:['think','calm']},
+ {title:"A Woman's Battles and Transformations",medium:'Event',by:'Édouard Louis, on stage',year:'2026',words:"A hugely intimate play about mothers, family, and everything that falls through the cracks between motherhood and womanhood. It used Scorpions songs to set the 1980s mood, and I listened to Wind of Change obsessively for days after.",made:['close','think']},
+ {title:'Louisiana Museum of Modern Art',medium:'Place',by:'Denmark',year:'2026',place:'louisiana',words:"An excellent day trip.",note:"The words were few, so here's ours: art, sea views and a sculpture garden north of Copenhagen. Under escape for a while and feel inspired.",made:['escape','inspired']},
+ {title:'Jamboree',medium:'Live',by:"Balkan nights, King's Cross",year:'',place:'jamboree',words:"Any and every night they have Balkan music on.",made:['move']},
+ {title:'Ibrahim Maalouf',medium:'Live',by:'in concert',year:'2026',words:"10/10.",made:['move','inspired']},
+ {title:'Arcadia',medium:'Event',by:'Tom Stoppard, at the Tom Stoppard Theatre',year:'1993',when:'over the summer',place:'stoppard',words:"One of my favourite plays of all time: quick and clever, about romanticism vs the Enlightenment, physics and thermodynamics, love, maths, the pursuit of knowledge, art and everything else (the usual stuff). It asks whether we can understand the world through reason, logic and maths, or whether something is fundamentally unpredictable and emotional about being human!",made:['think','inspired']}
 ];
 /* the playlist: one song each, no names */
-const SONGS=[['Too Cool To Be Careless','PAWSA'],['The End Has No End','The Strokes'],['Them Changes','Thundercat'],["Funkier Than a Mosquito's Tweeter",'Nina Simone'],['All Good Things (Come to an End)','Nelly Furtado'],["Choosin' Texas",'Ella Langley'],["Every 1's a Winner",'Hot Chocolate'],['Click Clack Symphony','RAYE & Hans Zimmer'],['Recall (TikTok Version)','gabriawll'],['The Chain','Fleetwood Mac'],['Party 4 U','Charli XCX'],['!Franchesckaar!','Charli XCX'],['Bangarang','Skrillex']];
+const SONGS=[['Too Cool To Be Careless','PAWSA'],['The End Has No End','The Strokes'],['Them Changes','Thundercat'],["Funkier Than a Mosquito's Tweeter",'Nina Simone'],['All Good Things (Come to an End)','Nelly Furtado'],["Choosin' Texas",'Ella Langley'],["Every 1's a Winner",'Hot Chocolate'],['Click Clack Symphony','RAYE & Hans Zimmer'],['Recall (TikTok Version)','gabriawll'],['The Chain','Fleetwood Mac'],['Party 4 U','Charli XCX'],['!Franchesckaar!','Charli XCX'],['Bangarang','Skrillex'],['Fields','RAYE feat. Grandad Michael'],['Music','underscores']];
 /* the opening blaze: lines lifted from the answers, slow at first, then faster and faster */
-const BLAZE=[['La Bola Negra','Literally no words for this one.'],['Tiffany Day at Electric Brixton','Dancing will save the world, we all just need a little party.'],['Norwegian Wood','Toru sucks. The women in this story are top tier.'],['NAZA','A horror film with no sound.'],['Cloud 9','Imagined boundaries on fun are thieves of joy.'],['Sirāt','The eternal cycle is real!!'],['Born in the U.S.A.','Made me feel blue collar.'],['Slow Horses',"Gary Oldman's character is 10/10."],['The harpist outside Tate Modern','Just so dreamy.'],['Beam Cottage','This tops it all!'],['Absurd City','Dystopian fun!'],['Open studios','I wish I could mould clay.'],['EKC Guided Listening Adventure 001','Pure bliss.'],["All That's Left of You",'Made me sob.'],['This Past Weekend','This guy is jokes.'],['San Sebastián','Basque cheesecake.'],['The Mentalist','All-knowing.'],['Minions & Monsters','Full of whimsical joy.'],["Romesh Ranganathan's podcast",'A bit of a giggle.'],["Choosin' Texas","It's just a bop."],['Paranormal Activity','Enthralled.'],['Tokyo','Free & convenient.'],['People Watching','Fired up.'],['The Suburbs','Made me feel nostalgic.'],['La Bola Negra','An emotional punch.'],['You Can See Everything',"I don't even know."],['Berlin on May Day','Freedom, and gratitude for life.'],['The Lake District','Climbing mountains is lots of fun!!'],['A Bride for Rip Van Winkle','Human connection is so important.'],['La Vie: A Year in Rural France','The only viable way of living.'],['Greenfield lesbian bar Last Ditch faces mask-rule backlash','Journalism is incredible.'],['The Invite','Uncomfortable.'],['Stoner','Perspective.'],['Naples','Do you need to know more?']];
+const BLAZE=[['La Bola Negra','Literally no words for this one.'],['Tiffany Day at Electric Brixton','Dancing will save the world, we all just need a little party.'],['Norwegian Wood','Toru sucks. The women in this story are top tier.'],['NAZA','A horror film with no sound.'],['Cloud 9','Imagined boundaries on fun are thieves of joy.'],['Sirāt','The eternal cycle is real!!'],['Born in the U.S.A.','Made me feel blue collar.'],['Slow Horses',"Gary Oldman's character is 10/10."],['Sirāt','Like going to a rave.'],['Andor','Andor should be taught in schools.'],['The harpist outside Tate Modern','Just so dreamy.'],['Beam Cottage','This tops it all!'],['Absurd City','Dystopian fun!'],['Open studios','I wish I could mould clay.'],['EKC Guided Listening Adventure 001','Pure bliss.'],["All That's Left of You",'Made me sob.'],['This Past Weekend','This guy is jokes.'],['San Sebastián','Basque cheesecake.'],['The Mentalist','All-knowing.'],['Minions & Monsters','Full of whimsical joy.'],["Romesh Ranganathan's podcast",'A bit of a giggle.'],["Choosin' Texas","It's just a bop."],['Paranormal Activity','Enthralled.'],['Tokyo','Free & convenient.'],['Hacks','Perfect comedy.'],['Project Hail Mary','Total goosebumps.'],['Ibrahim Maalouf','10/10.'],['People Watching','Fired up.'],['The Suburbs','Made me feel nostalgic.'],['La Bola Negra','An emotional punch.'],['You Can See Everything',"I don't even know."],['Berlin on May Day','Freedom, and gratitude for life.'],['The Lake District','Climbing mountains is lots of fun!!'],['A Bride for Rip Van Winkle','Human connection is so important.'],['La Vie: A Year in Rural France','The only viable way of living.'],['Greenfield lesbian bar Last Ditch faces mask-rule backlash','Journalism is incredible.'],['The Invite','Uncomfortable.'],['Stoner','Perspective.'],['Naples','Do you need to know more?']];
 /* what it did to us: key, “I want to…”, “it made us…” */
 const FEEL=[['close','feel close to people','feel close to people'],['laugh','laugh','laugh'],['cry','have a good cry','cry'],['think','think about life','think'],['world','understand the world','understand the world'],['inspired','feel inspired','feel inspired'],['calm','slow down','slow down'],['escape','escape for a while','escape'],['move','get moving','move'],['remember','feel nostalgic','feel nostalgic'],['uneasy','be unsettled','feel uneasy']];
 const FL=Object.fromEntries(FEEL.map(f=>[f[0],f]));
@@ -1303,7 +1344,7 @@ $('heroNote').innerHTML=`${FORMS} forms, ${picks.length} things, no names.<br>Wh
 
 /* the story: opens with a blaze of everyone's words, then plays the year back */
 const soundPref={get(){try{return localStorage.getItem('pw26-sound')!=='off';}catch(e){return true;}},set(v){try{localStorage.setItem('pw26-sound',v?'on':'off');}catch(e){}}};
-let slides=[],at=0,timer=null,storyOpts={},blazing=false,blazeEnd=null,blazeStop=null,startedSound=false;
+let slides=[],at=0,timer=null,storyOpts={},fromBlaze=false,blazing=false,blazeEnd=null,blazeStop=null,startedSound=false;
 const LONDON=[51.5074,-0.1278];
 const km=(a,b)=>{const R=Math.PI/180,d=Math.sin((b[0]-a[0])*R/2)**2+Math.cos(a[0]*R)*Math.cos(b[0]*R)*Math.sin((b[1]-a[1])*R/2)**2;return 2*6371*Math.asin(Math.sqrt(d));};
 function buildStory(){
@@ -1314,16 +1355,22 @@ function buildStory(){
   s.push(`<p class="k">Mostly</p><p class="mid">${and(top.map(([k,v])=>`${v} ${medLabel(k,v)}`))}.</p>${rest.length?`<p class="who">Plus ${and(rest.map(([k,v])=>`${v===1?'a':v} ${medLabel(k,v)}`))}.</p>`:''}`);
   const ce=countBy(picks,p=>p.made||[]);
   if(ce.length){const max=ce[0][1];s.push(`<p class="k">Reading between the lines, above all it made us</p><p class="mid">${esc(FL[ce[0][0]][2])}.</p><div class="tally">${ce.slice(0,6).map(([k,v],i)=>`<div><span>${esc(FL[k][2])}</span><s class="${i===0?'top':''}" style="width:${v/max*100}%"></s><em>${v}</em></div>`).join('')}</div>`);}
-  const twice=countBy(picks,p=>p.title).filter(([,v])=>v>1).map(([t])=>t);
+  const multi=countBy(picks,p=>p.title).filter(([,v])=>v>1),twice=multi.map(([t])=>t);
   if(twice.length){
-    s.push(`<p class="k">${cap(num(twice.length))} things were picked twice, by different people</p><ul class="again">${twice.map(t=>{const p=picks.find(x=>x.title===t);return `<li><b>${esc(t)}</b><span>${esc(single[p.medium])}</span></li>`;}).join('')}</ul>`);
-    const t=twice.includes('The Invite')?'The Invite':twice[0],pr=picks.filter(p=>p.title===t&&p.words);
-    if(pr.length>1)s.push(`${scv(pr[0])}<p class="k">Same ${esc(single[pr[0].medium])}, two people</p><p class="mid">${esc(t)}</p><div class="pair">${pr.slice(0,2).map(p=>`<div><p class="q">“${esc(firstLine(p.words))}”</p></div>`).join('')}</div>`);
+    s.push(`<p class="k">${cap(num(twice.length))} things were picked more than once, by different people</p><ul class="again">${multi.map(([t,v])=>{const p=picks.find(x=>x.title===t);return `<li><b>${esc(t)}</b><span>${esc(single[p.medium])}${v>2?` · ${num(v)} people`:''}</span></li>`;}).join('')}</ul>`);
+    /* the most-picked thing, in everyone's own words */
+    const [top,tv]=multi[0],tr=picks.filter(p=>p.title===top&&p.words);
+    if(tv>2&&tr.length>2)s.push(`${scv(tr[0])}<p class="k">${cap(num(tr.length))} people, one ${esc(single[tr[0].medium])}</p><p class="mid">${esc(top)}</p><div class="pair three">${tr.map(p=>`<div><p class="q">“${esc(firstLine(p.words,90))}”</p></div>`).join('')}</div>`);
+    const pr=picks.filter(p=>p.title==='The Invite'&&p.words);
+    if(pr.length>1)s.push(`${scv(pr[0])}<p class="k">Same film, opposite nights</p><p class="mid">The Invite</p><div class="pair">${pr.slice(0,2).map(p=>`<div><p class="q">“${esc(firstLine(p.words))}”</p></div>`).join('')}</div>`);
   }
   const ag=picks.filter(p=>p.again);
   if(ag.length)s.push(`<p class="k">Things we kept going back to</p><ul class="again">${ag.map(p=>`<li><b>${esc(p.title)}</b><span>${esc(p.again.replace(/:.*$/,''))}</span></li>`).join('')}</ul>`);
   const mo=countBy(picks.filter(p=>Number.isInteger(p.month)),p=>p.month)[0];
   if(mo&&mo[1]>1)s.push(`<p class="k">The busiest month</p><p class="big">${MONL[mo[0]]}</p><p class="who">${cap(num(mo[1]))} things found us in ${MONL[mo[0]]}.</p>`);
+  /* a theme nobody planned: time going round in circles */
+  const loops=[['Dark','time travel'],['Before the Coffee Gets Cold','time travel'],['Palm Springs','a time loop'],['Exit 8','the eternal cycle'],['Sirāt','the eternal cycle'],['Everything Everywhere All at Once','every possible life']].filter(([t])=>picks.some(p=>p.title===t));
+  if(loops.length>3)s.push(`<p class="k">A theme nobody planned</p><p class="mid">Time kept going round in circles.</p><ul class="again">${loops.map(([t,w])=>`<li><b>${esc(t)}</b><span>${esc(w)}</span></li>`).join('')}</ul>`);
   const old=picks.find(p=>p.age),yrs=picks.filter(p=>/^\d{4}$/.test(p.year)).sort((a,b)=>a.year-b.year),ob=yrs.find(p=>p.medium==='Book')||yrs[0];
   if(old)s.push(`${scv(old)}<p class="k">The oldest thing anyone picked</p><p class="mid">${esc(old.title)}</p><p class="big">${esc(old.age)}</p><p class="who">Give or take. ${ob?`The oldest ${single[ob.medium]}: ${esc(ob.title)}, ${ob.year}.`:''}</p>`);
   else if(yrs.length>1)s.push(`${scv(yrs[0])}<p class="k">Oldest pick</p><p class="mid">${esc(yrs[0].title)}</p><p class="big">${yrs[0].year}</p>`);
@@ -1333,6 +1380,13 @@ function buildStory(){
   ['Tiffany Day at Electric Brixton','Norwegian Wood'].map(t=>picks.find(p=>p.title===t)).filter(Boolean).forEach(p=>s.push(`${scv(p)}<p class="k">${esc(p.title)}</p><p class="q">“${esc(p.words)}”</p>`));
   const short=picks.filter(p=>p.words).sort((a,b)=>a.words.length-b.words.length)[0];
   if(short)s.push(`<p class="k">Shortest review of the year</p><p class="${short.words.length<12?'big':'mid'}">“${esc(short.words)}”</p><p class="who">on ${esc(short.title)}</p>`);
+  /* the word that kept turning up in the answers */
+  const hu=picks.filter(p=>/\bhuman/i.test(p.words||''));
+  if(hu.length>4)s.push(`<p class="k">The word we kept reaching for</p><p class="big">human</p><p class="who">It came up in ${num(hu.length)} answers, from ${esc(hu[0].title)} to ${esc(hu[hu.length-1].title)}. Maybe that's what all of this was about.</p>`);
+  /* band of the year: the one that turned up most across answers and the playlist */
+  const bands=countBy([...picks.filter(p=>p.medium==='Music').map(p=>p.by||p.title),...SONGS.map(x=>x[1])].filter(Boolean),b=>b);
+  if(bands.length&&bands[0][1]>2){const [b,n]=bands[0],their=picks.filter(p=>p.by===b||p.title===b);
+    s.push(`<p class="k">Band of the year</p><p class="big">${esc(b)}</p><p class="who">${cap(num(n))} times across the answers and the playlist: ${esc([...their.map(p=>p.title===b?'rediscovered on a run':p.again?p.title+', '+p.again:p.title),...SONGS.filter(x=>x[1]===b).map(x=>x[0]+' on the playlist')].join('; '))}.</p>`);}
   s.push(`<p class="k">And the soundtrack</p><p class="big">${SONGS.length}</p><p class="mid">songs, from Nina Simone to Charli XCX.</p>`);
   const last=picks.find(p=>p.title==='Some Kind of Heaven');
   if(last)s.push(`<p class="k">The last word</p><p class="big">“${esc(last.words)}”</p><p class="who">on ${esc(last.title)}</p>`);
@@ -1343,6 +1397,8 @@ function buildStory(){
 function show(i){
   at=Math.max(0,Math.min(slides.length-1,i));
   $('slide').innerHTML=slides[at];
+  /* coming out of the blaze, the first slide rises in line by line */
+  $('slide').classList.toggle('enter',fromBlaze);$('bars').classList.toggle('enter',fromBlaze);fromBlaze=false;
   $('bars').innerHTML=slides.map((_,k)=>`<i class="${k<at?'done':''}"><b></b></i>`).join('');
   const now=$('bars').children[at];
   requestAnimationFrame(()=>requestAnimationFrame(()=>now&&now.classList.add('now')));
@@ -1361,7 +1417,7 @@ function blaze(done){
   let k=0,d=1500;
   const clean=()=>{ts.forEach(clearTimeout);blazing=false;blazeEnd=null;blazeStop=null;story.classList.remove('blazing');};
   blazeStop=()=>{clean();layer.remove();};
-  blazeEnd=()=>{clean();layer.classList.add('out');setTimeout(()=>layer.remove(),600);if(soundPref.get())soundCtl.chord();done();};
+  blazeEnd=()=>{clean();layer.classList.add('out');setTimeout(()=>layer.remove(),1500);if(soundPref.get())soundCtl.chord();fromBlaze=true;setTimeout(done,reduceQ.matches?0:650);};
   layer.addEventListener('click',()=>blazeEnd&&blazeEnd());
   (function step(){
     if(!blazing)return;
@@ -1378,7 +1434,7 @@ function blaze(done){
     requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));
     if(!last)ts.push(setTimeout(()=>{el.classList.add('off');ts.push(setTimeout(()=>el.remove(),900));},Math.max(early?d*.92:d*1.8,260)));
     if(soundPref.get())soundCtl.blip(k,n,d);
-    const wait=last?1500:d;k++;d=Math.max(70,d*.82);ts.push(setTimeout(step,wait));
+    const wait=last?2000:d;k++;d=Math.max(70,d*.82);ts.push(setTimeout(step,wait));
   })();
 }
 function openStory(opts={}){
